@@ -63,9 +63,9 @@ export default function Quiz({ lessonId, questions }: Props) {
           ได้ {score}/{total} ข้อ ({percent}%)
         </p>
         <p className="mt-2 text-sm text-slate-600">
-          {percent >= 80
-            ? 'ผ่านเกณฑ์บทนี้ (≥ 80%) — ไปบทถัดไปได้'
-            : 'ยังไม่ถึง 80% — อ่านส่วนที่ผิดแล้วลองใหม่ได้ ไม่จำกัดจำนวนครั้ง'}
+          {percent >= 70
+            ? 'ผ่านเกณฑ์บทนี้ (≥ 70%) — ไปบทถัดไปได้'
+            : 'ยังไม่ถึง 70% — อ่านส่วนที่ผิดแล้วลองใหม่ได้ ไม่จำกัดจำนวนครั้ง'}
         </p>
         {saved === false && (
           <p className="mt-2 text-sm text-amber-700">

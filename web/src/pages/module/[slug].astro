@@ -41,7 +41,7 @@ const found = moduleById(mod.id);
       <p class="text-sm font-semibold text-slate-900">{found?.minutes} นาที · {found?.lessons.length} บท</p>
       <ul class="mt-2 space-y-1 text-sm text-slate-600">
         {mod.lessons.map((l) => (
-          <li>{l.number} {l.title}</li>
+          <li id={l.id} class="scroll-mt-20">{l.number} {l.title}</li>
         ))}
       </ul>
     </div>

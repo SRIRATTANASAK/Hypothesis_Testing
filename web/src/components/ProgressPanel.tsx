@@ -1,5 +1,5 @@
 import { useEffect, useState } from 'react';
-import { clearProgress, loadProgress, markLessonDone, progressPercent } from '../lib/progress';
+import { clearProgress, loadProgress, progressPercent } from '../lib/progress';
 import type { ModuleProgress } from '../lib/progress';
 
 interface Props {
@@ -64,16 +64,6 @@ export default function ProgressPanel({ lessonIds, modules }: Props) {
         })}
       </ul>
       <div className="mt-4 flex flex-wrap gap-2">
-        <button
-          type="button"
-          onClick={() => {
-            const updated = markLessonDone(lessonIds[0] ?? 'demo');
-            setProgress(updated);
-          }}
-          className="rounded-lg border border-slate-300 px-3 py-2 text-sm hover:bg-slate-50"
-        >
-          ทดสอบบันทึกความคืบหน้า
-        </button>
         <button
           type="button"
           onClick={() => {
