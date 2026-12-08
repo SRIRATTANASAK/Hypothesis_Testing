@@ -3,7 +3,7 @@
 หลักสูตร **Manufacturing Hypothesis Testing** — จาก Variation ถึง ANOVA
 แยกออกมาจาก repo `DOE_Training` ตามที่ปะป๊าอนุมัติ (8 ธ.ค. 2026) เพื่อให้แต่ละหลักสูตรโฟกัสเรื่องเดียว
 
-> สถานะ: **แบบร่างเพื่อขออนุมัติ + ยังไม่มี repo บน GitHub** (ต้องสร้าง repo ว่างชื่อ `Hypothesis_Testing` ก่อน push)
+> สถานะ: **แบบร่างเพื่อขออนุมัติ** · repo: `SRIRATTANASAK/Hypothesis_Testing` (สร้าง 8 ธ.ค. 2026)
 
 ## เอกสารในชุดนี้
 

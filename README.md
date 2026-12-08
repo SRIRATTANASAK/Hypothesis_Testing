@@ -8,7 +8,7 @@
 ## สถานะ
 
 - ชุดออกแบบเสร็จแล้ว → [`design/`](design/README.md)
-- **ยังไม่มี repo บน GitHub** — ต้องสร้าง repo ว่างชื่อ `Hypothesis_Testing` ก่อน push ชุดนี้
+- repo GitHub: [`SRIRATTANASAK/Hypothesis_Testing`](https://github.com/SRIRATTANASAK/Hypothesis_Testing) (สร้าง 8 ธ.ค. 2026)
 - ยังไม่เริ่มสร้างเว็บ (`web/` จะเกิดในเฟส 0)
 
 ## ภาพรวมหลักสูตร
