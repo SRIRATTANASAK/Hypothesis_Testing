@@ -1,0 +1,89 @@
+name: Build and verify HT site
+
+# แยก "push โค้ด" ออกจาก "ขึ้นเว็บจริง":
+# job `verify` รันทุก push/PR เพื่อกันเว็บพัง
+# job `deploy` รันเฉพาะ push เข้า main และเฉพาะเมื่อเปิด Pages แล้ว
+# (Settings → Pages → Source = GitHub Actions + ตัวแปร repo PAGES_ENABLED=true)
+# จนกว่าจะอนุมัติ P7 ตัว deploy จะถูก skip ทำให้ workflow เป็นเขียวเสมอ
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: pages-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  verify:
+    name: Test + build web/
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: web
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+          cache-dependency-path: web/package-lock.json
+      - run: npm ci
+      - name: Unit tests and build
+        shell: bash
+        run: |
+          set -o pipefail
+          status=0
+          npm test 2>&1 | tee ci.log || status=1
+          npm run build 2>&1 | tee -a ci.log || status=1
+          exit $status
+      - name: Annotate failure with the log tail
+        if: failure()
+        run: |
+          {
+            echo '### CI log tail'
+            echo '```text'
+            tail -n 60 ci.log || true
+            echo '```'
+          } >> "$GITHUB_STEP_SUMMARY"
+          msg=$(tail -n 25 ci.log | sed 's/%/%25/g' | tr '\n' ' ')
+          echo "::error title=CI log tail::$msg"
+      - name: Upload static site
+        uses: actions/upload-artifact@v4
+        with:
+          name: ht-site
+          path: web/dist
+          retention-days: 7
+
+  deploy:
+    name: Deploy to GitHub Pages
+    if: github.event_name == 'push' && github.ref == 'refs/heads/main' && vars.PAGES_ENABLED == 'true'
+    needs: verify
+    runs-on: ubuntu-latest
+    permissions:
+      pages: write
+      id-token: write
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+          cache-dependency-path: web/package-lock.json
+      - run: npm ci
+        working-directory: web
+      - run: npm run build
+        working-directory: web
+      - uses: actions/configure-pages@v5
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: web/dist
+      - id: deployment
+        uses: actions/deploy-pages@v4
