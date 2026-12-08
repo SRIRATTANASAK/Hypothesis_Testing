@@ -1,0 +1,32 @@
+# Hypothesis Testing Training (Manufacturing Statistics)
+
+หลักสูตรอบรมออนไลน์สำหรับวิศวกรโรงงาน: Variation, Probability, Hypothesis Testing,
+2-Sample t-Test, Paired t-Test และ ANOVA (CRD/RCBD)
+
+โปรเจกต์นี้เป็น **โปรเจกต์แยก** จาก `SRIRATTANASAK/DOE_Training` (ซึ่งเหลือ DOE หลักสูตรเดียว)
+
+## สถานะ
+
+- ชุดออกแบบเสร็จแล้ว → [`design/`](design/README.md)
+- **ยังไม่มี repo บน GitHub** — ต้องสร้าง repo ว่างชื่อ `Hypothesis_Testing` ก่อน push ชุดนี้
+- ยังไม่เริ่มสร้างเว็บ (`web/` จะเกิดในเฟส 0)
+
+## ภาพรวมหลักสูตร
+
+| หัวข้อ | ค่า |
+|---|---|
+| โมดูล | 6 (H1–H6) |
+| บทเรียน | 19 |
+| เวลาเรียน | ≈10.5 ชั่วโมง |
+| ตัวจำลอง | 16 |
+| กลุ่มเป้าหมาย | Manufacturing / Process / Quality / Production / Industrial / CI Engineer |
+
+## รับชุดข้อมูลและสูตรจากที่ไหน
+
+ทุกค่าที่เว็บต้องแสดงถูกคำนวณไว้แล้วด้วย SciPy ใน
+[`design/06_verification_targets.md`](design/06_verification_targets.md) และสร้างซ้ำได้ด้วย
+`python design/tools/ht_reference_values.py`
+
+## ซอร์สเนื้อหา
+
+[`Roadmap_source_modules_1_to_6.md`](Roadmap_source_modules_1_to_6.md) — roadmap ต้นทาง (Module 1–6 คือส่วนของหลักสูตรนี้)
