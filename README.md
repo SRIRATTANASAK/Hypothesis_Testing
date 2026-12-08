@@ -9,7 +9,17 @@
 
 - ชุดออกแบบเสร็จแล้ว → [`design/`](design/README.md)
 - repo GitHub: [`SRIRATTANASAK/Hypothesis_Testing`](https://github.com/SRIRATTANASAK/Hypothesis_Testing) (สร้าง 8 ธ.ค. 2026)
-- ยังไม่เริ่มสร้างเว็บ (`web/` จะเกิดในเฟส 0)
+- P0 เสร็จแล้ว → [`web/`](web/README.md) (โครง Astro 5 + React + Tailwind, ฟอนต์ไทย, `course.ts` 6 โมดูล 19 บท, CI gate `PAGES_ENABLED`)
+
+## การรันเว็บในเครื่อง
+
+```bash
+cd web
+npm ci
+npm test
+npm run build
+npm run check
+```
 
 ## ภาพรวมหลักสูตร
 
