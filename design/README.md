@@ -12,7 +12,7 @@
 | [01_course_design.md](01_course_design.md) | ภาพรวมหลักสูตร 6 โมดูล 19 บท ≈10.5 ชม. · ผลลัพธ์ 5 ข้อ · การวัดผล |
 | [02_module_blueprints.md](02_module_blueprints.md) | พิมพ์เขียวรายโมดูล: บท/เวลา/ตัวจำลอง/ข้อมูล/quiz (16 ตัวจำลอง ≈104 ข้อ) |
 | [03_interaction_specs.md](03_interaction_specs.md) | สเปกตัวจำลอง S01–S16 (ปรับอะไร แสดงอะไร สูตร เกณฑ์ตรวจ) |
-| [04_technical_architecture.md](04_technical_architecture.md) | Astro 5 + React 19 + TS, โครงโฟลเดอร์, URL, มือถือ/การเข้าถึง, deploy Pages |
+| [04_technical_architecture.md](04_technical_architecture.md) | Astro 5 + React 19 + TS, โครงโฟลเดอร์, URL, การเข้าถึง, deploy Pages |
 | [05_implementation_plan.md](05_implementation_plan.md) | แผน 8 เฟส ≈16 วันทำงาน (~3.5–4 สัปดาห์) + เกณฑ์เสร็จ + ความเสี่ยง |
 | [06_verification_targets.md](06_verification_targets.md) | ค่าอ้างอิงจริงจาก SciPy สำหรับตรวจตัวเลข |
 | [tools/](tools/) | `ht_reference_values.py` + ผลรันที่บันทึกไว้ |

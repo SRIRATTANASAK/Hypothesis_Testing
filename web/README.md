@@ -23,7 +23,7 @@ Node ≥ 22 · `base` ของเว็บคือ `/Hypothesis_Testing` (GitH
 | P1 | `lib/stats.ts` + test (2-sample t, Welch/Pooled, tCDF/tQuantile; เหลือ paired t, ANOVA, power) | ทำบางส่วน (H4) |
 | P1.5 | ชุดข้อมูล `data/*.csv` (`ht_machine_ab.csv` เสร็จแล้ว; เหลือชุดอื่น) | ทำบางส่วน (1/9) |
 | P2–P5 | เนื้อหาบทเรียน H1–H3 (ทบทวน), H4 (เสร็จ), H5 (เสร็จ — ไม่มีซิม), H6 (ยังไม่เริ่ม) | ทำบางส่วน |
-| P6 | QA มือถือ/a11y/Lighthouse/ตรวจตัวเลข | ยังไม่เริ่ม |
+| P6 | QA a11y/Lighthouse/ตรวจตัวเลข | ยังไม่เริ่ม |
 | P7 | เปิด GitHub Pages จริง | ยังไม่อนุมัติ |
 
 ## โครงไฟล์

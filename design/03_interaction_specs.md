@@ -1,6 +1,6 @@
 # Hypothesis Testing Course — 03 สเปกตัวจำลอง (S01–S16)
 
-หลักการร่วม: คำนวณจริงในเบราว์เซอร์ (`src/lib/stats.ts`) · seed คงที่ + ปุ่มสุ่มใหม่แยก · มีปุ่มค่าตั้งต้นและคำอธิบาย "กำลังดูอะไร" · ค่าที่แสดงต้องตรง [06_verification_targets.md](06_verification_targets.md) · มือถือปุ่ม ≥44 px
+หลักการร่วม: คำนวณจริงในเบราว์เซอร์ (`src/lib/stats.ts`) · seed คงที่ + ปุ่มสุ่มใหม่แยก · มีปุ่มค่าตั้งต้นและคำอธิบาย "กำลังดูอะไร" · ค่าที่แสดงต้องตรง [06_verification_targets.md](06_verification_targets.md) · ปุ่ม ≥44×44 px
 
 ---
 
