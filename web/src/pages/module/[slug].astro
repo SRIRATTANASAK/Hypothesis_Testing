@@ -1,6 +1,7 @@
 ---
 import Layout from '../../layouts/Layout.astro';
 import H4Lessons from '../../components/H4Lessons.astro';
+import H5Lessons from '../../components/H5Lessons.astro';
 import { MODULES, moduleById } from '../../lib/course';
 import { modulePath, withBase } from '../../lib/urls';
 
@@ -113,6 +114,8 @@ const quizSum = mod.lessons.reduce((s, l) => s + l.quizCount, 0);
       </div>
     ) : mod.id === 'h4' ? (
       <H4Lessons lessons={mod.lessons} />
+    ) : mod.id === 'h5' ? (
+      <H5Lessons lessons={mod.lessons} />
     ) : (
       <>
         <div class="mt-4 rounded-xl border border-amber-300 bg-amber-50 p-4">

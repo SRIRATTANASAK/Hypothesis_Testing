@@ -330,3 +330,62 @@ export function pooledT(a: readonly number[], b: readonly number[]): TwoSampleRe
     { n: b.length, mean: mean(b), sd: sdSample(b) },
   );
 }
+
+export interface PairedResult {
+  n: number;
+  meanDiff: number;
+  sdDiff: number;
+  se: number;
+  t: number;
+  df: number;
+  p: number;
+  ci: [number, number];
+}
+
+export function pairedFromSummary(
+  meanDiff: number,
+  sdDiff: number,
+  n: number,
+): PairedResult {
+  if (!Number.isFinite(n) || n < 2) {
+    throw new Error(`pairedFromSummary: n must be >= 2, got ${n}`);
+  }
+  if (!Number.isFinite(sdDiff) || sdDiff <= 0) {
+    throw new Error(`pairedFromSummary: sdDiff must be > 0, got ${sdDiff}`);
+  }
+  if (!Number.isFinite(meanDiff)) {
+    throw new Error(`pairedFromSummary: meanDiff must be finite, got ${meanDiff}`);
+  }
+
+  const df = n - 1;
+  const se = sdDiff / Math.sqrt(n);
+  const t = meanDiff / se;
+  const p = twoSidedP(t, df);
+  const tCrit = tQuantile(0.975, df);
+  const ci: [number, number] = [meanDiff - tCrit * se, meanDiff + tCrit * se];
+
+  return { n, meanDiff, sdDiff, se, t, df, p, ci };
+}
+
+export function pairedT(
+  before: readonly number[],
+  after: readonly number[],
+): PairedResult {
+  if (before.length !== after.length) {
+    throw new Error(
+      `pairedT: arrays must have equal length, got ${before.length} and ${after.length}`,
+    );
+  }
+  if (before.length < 2) {
+    throw new Error(`pairedT: n must be >= 2, got ${before.length}`);
+  }
+
+  const diffs: number[] = [];
+  for (let i = 0; i < before.length; i++) {
+    diffs.push(after[i] - before[i]);
+  }
+
+  const mDiff = mean(diffs);
+  const sDiff = sdSample(diffs);
+  return pairedFromSummary(mDiff, sDiff, diffs.length);
+}
