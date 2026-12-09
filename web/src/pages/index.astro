@@ -55,64 +55,19 @@ const moduleEnSubtitles: Record<string, string> = {
       </div>
 
       <div class="lg:col-span-4">
-        <div class="max-h-48 overflow-hidden rounded-xl border border-slate-700 bg-slate-950 p-3">
-          <svg
-            viewBox="0 0 360 160"
-            class="h-40 w-full"
-            role="img"
-            aria-labelledby="hero-svg-title"
-          >
-            <title id="hero-svg-title" lang="th">
-              แผนภาพไลน์ผลิตและเส้นโค้งการแจกแจงปกติพร้อมพื้นที่ปฏิเสธสมมติฐาน
-            </title>
-            <defs>
-              <clipPath id="rejection-clip">
-                <rect x="282" y="0" width="70" height="130" />
-              </clipPath>
-            </defs>
-            <rect x="0" y="0" width="360" height="160" fill="#020617" rx="8" />
-
-            <!-- Production line (left third) -->
-            <g data-part="production-line">
-              <rect x="42" y="64" width="32" height="22" rx="3" fill="#334155" stroke="#475569" stroke-width="2" />
-              <line x1="58" y1="86" x2="58" y2="104" stroke="#0ea5e9" stroke-width="2" />
-              <polygon points="53,102 63,102 58,109" fill="#0ea5e9" />
-              <line x1="14" y1="124" x2="100" y2="124" stroke="#475569" stroke-width="3" stroke-linecap="round" />
-              <rect x="22" y="112" width="12" height="10" rx="2" fill="#475569" />
-              <rect x="52" y="112" width="12" height="10" rx="2" fill="#0ea5e9" />
-              <rect x="80" y="112" width="12" height="10" rx="2" fill="#475569" />
-              <rect x="104" y="116" width="10" height="8" rx="1" fill="#334155" />
-              <rect x="104" y="106" width="10" height="8" rx="1" fill="#475569" />
-              <text x="14" y="24" fill="#94a3b8" font-size="10" font-family="sans-serif">
-                Production Line
-              </text>
-            </g>
-
-            <!-- Normal curve + clipped rejection region -->
-            <line x1="124" y1="128" x2="346" y2="128" stroke="#334155" stroke-width="2" />
-            <line x1="246" y1="24" x2="246" y2="128" stroke="#475569" stroke-dasharray="4 4" stroke-width="1.5" />
-            <path
-              d="M 126 128 C 165 128, 190 95, 210 58 C 226 28, 236 24, 246 24 C 256 24, 266 28, 282 58 C 302 95, 322 128, 344 128 L 344 128 L 126 128 Z"
-              fill="#f59e0b"
-              fill-opacity="0.45"
-              clip-path="url(#rejection-clip)"
-            />
-            <path
-              id="normal-curve"
-              d="M 126 128 C 165 128, 190 95, 210 58 C 226 28, 236 24, 246 24 C 256 24, 266 28, 282 58 C 302 95, 322 128, 344 128"
-              fill="none"
-              stroke="#0ea5e9"
-              stroke-width="3"
-            />
-            <circle cx="246" cy="24" r="4" fill="#0ea5e9" />
-            <circle data-dot="alpha" cx="282" cy="58" r="4" fill="#f59e0b" />
-            <text x="132" y="24" fill="#94a3b8" font-size="10" font-family="sans-serif">
-              Process Distribution
-            </text>
-            <text x="344" y="146" text-anchor="end" fill="#fbbf24" font-size="10" font-family="sans-serif">
-              α = 0.05 · rejection region
-            </text>
-          </svg>
+        <div class="overflow-hidden rounded-xl border border-slate-700 bg-slate-900">
+          <img
+            src={withBase('/images/hero-line.webp')}
+            width="1536"
+            height="864"
+            loading="eager"
+            decoding="async"
+            alt="วิศวกรสองคนยืนดูแดชบอร์ดบนแท็บเล็ตข้างไลน์ผลิต CNC ในโรงงาน"
+            class="h-48 w-full object-cover"
+          />
+          <p class="bg-slate-900/80 px-3 py-2 text-[11px] leading-snug text-slate-300">
+            ไลน์ผลิต CNC จริง: ติดตามค่าเฉลี่ยและ Variation เพื่อตัดสินใจจากข้อมูล
+          </p>
         </div>
       </div>
     </div>
