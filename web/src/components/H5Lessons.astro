@@ -2,6 +2,7 @@
 import { H5_LESSONS } from '../content/lessons/h5';
 import type { Lesson } from '../lib/course';
 import Quiz from './Quiz';
+import FigPaired from './figures/FigPaired.astro';
 
 interface Props {
   lessons: readonly Lesson[];
@@ -77,6 +78,8 @@ function formatEnTerms(text: string): string {
               ))}
             </ol>
           </section>
+
+          {content.id === 'h5-1' && <FigPaired />}
 
           {/* 5. Note (no sim) */}
           <p class="rounded-xl border border-slate-200 bg-white px-4 py-3 text-sm text-slate-600" set:html={formatEnTerms(content.sim.note)} />

@@ -1,0 +1,26 @@
+---
+/** หางของการแจกแจง t อ้วนกว่า z และผอมลงเมื่อ df มากขึ้น */
+---
+<figure class="fig">
+  <div class="fig-frame">
+    <svg viewBox="0 0 600 200" role="img" aria-label="การแจกแจง t เทียบ normal เมื่อจำนวนองศาอิสระต่างกัน">
+      <rect x="30" y="16" width="540" height="150" rx="10" fill="#f8fafc" stroke="#e2e8f0" />
+      <line x1="300" y1="24" x2="300" y2="158" stroke="#cbd5e1" stroke-width="1" stroke-dasharray="4 4" />
+      <path d="M70 156 C150 156 180 46 300 46 C420 46 450 156 530 156"
+        fill="none" stroke="#f59e0b" stroke-width="2.5" class="fig-pop" />
+      <path d="M100 156 C190 156 215 62 300 62 C385 62 410 156 500 156"
+        fill="none" stroke="#0369a1" stroke-width="2.5" class="fig-pop" style="animation-delay:500ms" />
+      <g class="fig-pop" style="animation-delay:900ms">
+        <text x="70" y="40" class="fig-label" fill="#b45309">t ที่ df น้อย</text>
+        <text x="70" y="56" class="fig-note">หางอ้วน · ค่าวิกฤตไกลกว่า</text>
+        <text x="70" y="86" class="fig-label" fill="#0369a1">t ที่ df มาก (ใกล้ z)</text>
+        <text x="70" y="102" class="fig-note">หางผอม · ค่าวิกฤตใกล้ z</text>
+      </g>
+      <text x="300" y="182" text-anchor="middle" class="fig-note">ยิ่งตัวอย่างใหญ่ หางยิ่งผอม จึงตัดสินใจได้คมขึ้น</text>
+    </svg>
+  </div>
+  <figcaption class="fig-cap">
+    จำนวนคู่หรือขนาดตัวอย่างเปลี่ยนรูปทรงของ t จึงเปลี่ยนค่าวิกฤตและ p-value —
+    นี่คือเหตุผลที่ df ต้องรายงานคู่กับค่า t เสมอ
+  </figcaption>
+</figure>

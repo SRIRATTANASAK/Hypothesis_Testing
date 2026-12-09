@@ -3,6 +3,8 @@ import type { LessonContent } from '../content/lessons/h4';
 import SimTwoSampleLine from './SimTwoSampleLine';
 import SimWelchToggle from './SimWelchToggle';
 import Quiz from './Quiz';
+import FigTDist from './figures/FigTDist.astro';
+import FigPaired from './figures/FigPaired.astro';
 
 interface Props {
   lesson: LessonContent;
@@ -53,6 +55,9 @@ function formatEnTerms(text: string): string {
       ))}
     </div>
   </section>
+
+  {lesson.id === 'h4-1' && <FigTDist />}
+  {lesson.id.startsWith('h5') && <FigPaired />}
 
   {/* 4. Example */}
   <section id={`${lesson.id}-example`} class="rounded-xl border border-slate-200 bg-slate-50 p-4">
