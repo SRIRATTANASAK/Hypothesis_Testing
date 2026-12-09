@@ -65,6 +65,22 @@ describe('lessons/h4.ts — Round 2 content & computed numbers', () => {
     expect(ex3).toContain(roundedP);
   });
 
+  it('has quiz counts 5/6/5 with valid single-answer items', () => {
+    expect(H4_LESSONS['h4-1'].quiz).toHaveLength(5);
+    expect(H4_LESSONS['h4-2'].quiz).toHaveLength(6);
+    expect(H4_LESSONS['h4-3'].quiz).toHaveLength(5);
+
+    for (const l of lessons) {
+      for (const q of l.quiz) {
+        expect(q.choices.length).toBeGreaterThanOrEqual(4);
+        expect(Number.isInteger(q.answer)).toBe(true);
+        expect(q.answer).toBeGreaterThanOrEqual(0);
+        expect(q.answer).toBeLessThan(q.choices.length);
+        expect(q.why.trim().length).toBeGreaterThan(0);
+      }
+    }
+  });
+
   it('never contains "accept H0", "accept H1", or alpha (α)', () => {
     const allText = JSON.stringify(H4_LESSONS).toLowerCase();
     expect(allText).not.toContain('accept h0');
