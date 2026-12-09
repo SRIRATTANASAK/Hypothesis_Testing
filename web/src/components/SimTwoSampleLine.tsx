@@ -214,27 +214,29 @@ export default function SimTwoSampleLine() {
       </div>
 
       {/* Visually hidden accessible table */}
-      <table className="sr-only">
-        <caption>ผลลัพธ์ 2-Sample Welch t-test ปัจจุบัน</caption>
-        <thead>
-          <tr>
-            <th>diff</th>
-            <th>t</th>
-            <th>df</th>
-            <th>p</th>
-            <th>CI95</th>
-          </tr>
-        </thead>
-        <tbody>
-          <tr>
-            <td>{res.diff.toFixed(4)}</td>
-            <td>{res.t.toFixed(4)}</td>
-            <td>{res.df.toFixed(4)}</td>
-            <td>{res.p.toFixed(6)}</td>
-            <td>[{res.ci[0].toFixed(4)}, {res.ci[1].toFixed(4)}]</td>
-          </tr>
-        </tbody>
-      </table>
+      <div className="sr-only">
+        <table>
+          <caption>ผลลัพธ์ 2-Sample Welch t-test ปัจจุบัน</caption>
+          <thead>
+            <tr>
+              <th>diff</th>
+              <th>t</th>
+              <th>df</th>
+              <th>p</th>
+              <th>CI95</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>{res.diff.toFixed(4)}</td>
+              <td>{res.t.toFixed(4)}</td>
+              <td>{res.df.toFixed(4)}</td>
+              <td>{res.p.toFixed(6)}</td>
+              <td>[{res.ci[0].toFixed(4)}, {res.ci[1].toFixed(4)}]</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
     </div>
   );
 }
