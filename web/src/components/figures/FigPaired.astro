@@ -1,25 +1,33 @@
 ---
 /** การจับคู่: วัดชิ้นเดิมสองครั้ง แล้วดูผลต่างรายคู่ */
-const rows = [40, 68, 96, 124, 152, 180];
+const pairs = [
+  { y: 40, delta: 6 },
+  { y: 66, delta: -3 },
+  { y: 92, delta: 2 },
+  { y: 118, delta: -5 },
+  { y: 144, delta: 1 },
+  { y: 170, delta: -4 },
+];
 ---
 <figure class="fig">
   <div class="fig-frame">
-    <svg viewBox="0 0 600 210" role="img" aria-label="การวัดชิ้นงานเดิมก่อนและหลัง แล้ววิเคราะห์ผลต่างรายคู่">
-      <text x="86" y="20" text-anchor="middle" class="fig-label">ก่อน</text>
-      <text x="470" y="20" text-anchor="middle" class="fig-label">หลัง</text>
-      {rows.map((y, i) => (
+    <svg viewBox="0 0 600 215" role="img" aria-label="การวัดชิ้นงานเดิมก่อนและหลัง แล้ววิเคราะห์ผลต่างรายคู่">
+      <text x="92" y="18" text-anchor="middle" class="fig-label">ก่อน</text>
+      <text x="470" y="18" text-anchor="middle" class="fig-label">หลัง</text>
+      {pairs.map((p, i) => (
         <g>
-          <circle cx="86" cy={y} r="7" fill="#94a3b8" class="fig-pop" style={`animation-delay:${i * 110}ms`} />
-          <text x="60" y={y + 4} text-anchor="middle" class="fig-note">ชิ้น {i + 1}</text>
-          <path d={`M96 ${y} L456 ${y + (i % 2 === 0 ? 12 : -8)}`} stroke="#0ea5e9" stroke-width="1.6"
+          <text x="46" y={p.y + 3} text-anchor="middle" class="fig-note">ชิ้น {i + 1}</text>
+          <circle cx="92" cy={p.y} r="6" fill="#94a3b8" class="fig-pop" style={`animation-delay:${i * 110}ms`} />
+          <path d={`M100 ${p.y} L462 ${p.y + p.delta}`} stroke="#0ea5e9" stroke-width="1.5"
             class="fig-draw" style={`animation-delay:${600 + i * 130}ms`} />
-          <circle cx="470" cy={y + (i % 2 === 0 ? 12 : -8)} r="7" fill="#0369a1" class="fig-pop" style={`animation-delay:${700 + i * 130}ms`} />
+          <circle cx="470" cy={p.y + p.delta} r="6" fill="#0369a1" class="fig-pop" style={`animation-delay:${700 + i * 130}ms`} />
         </g>
       ))}
-      <text x="278" y="202" text-anchor="middle" class="fig-note">เส้นเอียงน้อย = ผลต่างสม่ำเสมอ · เส้นเอียงมาก = ต้องดูทีละคู่ ไม่ใช่เทียบค่าเฉลี่ยกลุ่ม</text>
+      <text x="300" y="204" text-anchor="middle" class="fig-note">แต่ละเส้นคือหนึ่งคู่ · เราวิเคราะห์ “ผลต่าง” ของแต่ละเส้น ไม่ใช่ค่าเฉลี่ยสองกลุ่ม</text>
     </svg>
   </div>
   <figcaption class="fig-cap">
-    การจับคู่ตัดความผันผวนระหว่างชิ้นออกไป เพราะเราดู “ผลต่างของชิ้นเดียวกัน” ทุกเส้นจึงเป็นข้อมูลหนึ่งคู่
+    การจับคู่ตัดความผันผวนระหว่างชิ้นออกไป เพราะเราดูผลต่างของชิ้นเดียวกัน
+    เส้นที่เอียงมากบอกว่าชิ้นนั้นเปลี่ยนมาก ส่วนเส้นที่เกือบราบบอกว่าแทบไม่เปลี่ยน
   </figcaption>
 </figure>
