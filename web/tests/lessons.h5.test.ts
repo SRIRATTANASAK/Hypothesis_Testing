@@ -1,7 +1,9 @@
 import { describe, expect, it } from 'vitest';
 import { H5_LESSONS } from '../src/content/lessons/h5';
+import { BEFORE_AFTER_DATA } from '../src/lib/data';
+import { pairedT, welchT } from '../src/lib/stats';
 
-describe('lessons/h5.ts — Round 1 structure', () => {
+describe('lessons/h5.ts — Round 2 full content, quiz & guards', () => {
   const lessons = [H5_LESSONS['h5-1'], H5_LESSONS['h5-2']];
 
   it('exports 2 lessons with 8 non-empty blocks and 3 objectives each', () => {
@@ -26,11 +28,76 @@ describe('lessons/h5.ts — Round 1 structure', () => {
     }
   });
 
-  it('never contains S12, accept H0/H1, or alpha (α)', () => {
+  it('has quiz counts 5/5 with valid single-answer items and non-empty explanations', () => {
+    expect(H5_LESSONS['h5-1'].quiz).toHaveLength(5);
+    expect(H5_LESSONS['h5-2'].quiz).toHaveLength(5);
+
+    for (const l of lessons) {
+      for (const q of l.quiz) {
+        expect(q.choices.length).toBeGreaterThanOrEqual(4);
+        expect(Number.isInteger(q.answer)).toBe(true);
+        expect(q.answer).toBeGreaterThanOrEqual(0);
+        expect(q.answer).toBeLessThan(q.choices.length);
+        expect(q.why.trim().length).toBeGreaterThan(0);
+      }
+    }
+  });
+
+  it('never contains forbidden strings across any text block', () => {
+    const forbidden = [
+      'accept h0',
+      'accept h1',
+      'α',
+      'wilcoxon',
+      'sign test',
+      'mann-whitney',
+      'จับคู่ดีกว่าเสมอ',
+      'ผิดเสมอ',
+      's12',
+    ];
     const allText = JSON.stringify(H5_LESSONS).toLowerCase();
-    expect(allText).not.toContain('s12');
-    expect(allText).not.toContain('accept h0');
-    expect(allText).not.toContain('accept h1');
-    expect(allText).not.toContain('α');
+    for (const term of forbidden) {
+      expect(allText).not.toContain(term);
+    }
+  });
+
+  it('has no uncomputed 4-to-6-decimal literals in any text block', () => {
+    const { before, after } = BEFORE_AFTER_DATA;
+    const p = pairedT(before, after);
+    const w = welchT(after, before);
+    const allowed = new Set([
+      p.meanDiff.toFixed(4),
+      p.sdDiff.toFixed(4),
+      p.t.toFixed(4),
+      p.ci[0].toFixed(4),
+      p.ci[1].toFixed(4),
+      w.t.toFixed(4),
+      w.df.toFixed(4),
+      w.p.toFixed(4),
+      w.ci[0].toFixed(4),
+      w.ci[1].toFixed(4),
+      '0.000001', // descriptive "น้อยกว่า 0.000001 (≈ 1.5e−9)"
+      '95',
+      '0',
+    ]);
+
+    for (const l of lessons) {
+      const texts = [
+        l.hook,
+        ...l.objectives,
+        ...l.concept.paragraphs,
+        ...l.concept.formulas,
+        ...l.example.steps,
+        l.exercise.guided,
+        l.exercise.independent,
+        ...l.summary.bullets,
+      ];
+      for (const t of texts) {
+        const matches = t.match(/-?\d+\.\d{4,6}/g) ?? [];
+        for (const m of matches) {
+          expect(allowed.has(m)).toBe(true);
+        }
+      }
+    }
   });
 });
