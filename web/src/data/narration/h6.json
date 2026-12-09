@@ -1,0 +1,44 @@
+{
+ "module": "h6",
+ "code": "H6",
+ "title": "ANOVA · CRD · RCBD — เปรียบเทียบหลายกลุ่ม",
+ "pageId": "h6",
+ "screens": [
+  {
+   "index": 0,
+   "title": "เริ่มบทเรียน",
+   "displayScriptTh": "ยินดีต้อนรับสู่โมดูล H6 เรื่อง ANOVA · CRD · RCBD — เปรียบเทียบหลายกลุ่ม โมดูลนี้มี 4 หน้า เปรียบเทียบหลายกลุ่มด้วย One-Way ANOVA, CRD, RCBD และเลือกวิธีทดสอบให้เหมาะกับปัญหาโรงงาน",
+   "ttsCleanTh": "ยินดีต้อนรับสู่โมดูล H6 เรื่อง ANOVA · CRD · RCBD เปรียบเทียบหลายกลุ่ม โมดูลนี้มี สี่ หน้า เปรียบเทียบหลายกลุ่มด้วย One-Way ANOVA, CRD, RCBD และเลือกวิธีทดสอบให้เหมาะกับปัญหาโรงงาน",
+   "seconds": 15,
+   "audioId": "AUD-H6-01",
+   "audioFile": "/audio/h6/AUD-H6-01.mp3"
+  },
+  {
+   "index": 1,
+   "title": "หน้า 2",
+   "displayScriptTh": "หน้า 2 บทเรียนเต็มกำลังสร้าง (เฟส 2–5) หน้านี้มีโครงและรายชื่อบทแล้ว แต่เนื้อหา 8 บล็อก ตัวจำลอง และ quiz ยังไม่ถูกเขียน — จะทยอยเปิดตามลำดับ H1 → H6",
+   "ttsCleanTh": "หน้า สอง บทเรียนเต็มกำลังสร้าง (เฟส สอง ถึง ห้า) หน้านี้มีโครงและรายชื่อบทแล้ว แต่เนื้อหา แปด บล็อก ตัวจำลอง และ quiz ยังไม่ถูกเขียน จะทยอยเปิดตามลำดับ H1 → H6",
+   "seconds": 12,
+   "audioId": "AUD-H6-02",
+   "audioFile": "/audio/h6/AUD-H6-02.mp3"
+  },
+  {
+   "index": 2,
+   "title": "หน้า 3",
+   "displayScriptTh": "หน้า 3 100 นาที · 4 บท 6.1 One-Way ANOVA และการแตก variance 6.2 CRD และ noise ที่ซ่อนอยู่ 6.3 RCBD และการลด experimental error 6.4 เลือกวิธีไหนดี (decision guide)",
+   "ttsCleanTh": "หน้า สาม หนึ่งร้อย นาที · สี่ บท หก จุด หนึ่ง One-Way ANOVA และการแตก variance หก จุด สอง CRD และ noise ที่ซ่อนอยู่ หก จุด สาม RCBD และการลด experimental error หก จุด สี่ เลือกวิธีไหนดี (decision guide)",
+   "seconds": 14,
+   "audioId": "AUD-H6-03",
+   "audioFile": "/audio/h6/AUD-H6-03.mp3"
+  },
+  {
+   "index": 3,
+   "title": "หน้า 4",
+   "displayScriptTh": "หน้า 4 ข้อมูลและตัวจำลองของโมดูลนี้ ตัวจำลอง: S13, S14, S15, S16 ไฟล์ข้อมูล: ht_three_machines.csv, ht_crd_shift.csv, ht_rcbd.csv quiz รวม: 22 ข้อ",
+   "ttsCleanTh": "หน้า สี่ ข้อมูลและตัวจำลองของโมดูลนี้ ตัวจำลอง: S13, S14, S15, S16 ไฟล์ข้อมูล: ht_three_machines.csv, ht_crd_shift.csv, ht_rcbd.csv quiz รวม: ยี่สิบสอง ข้อ",
+   "seconds": 12,
+   "audioId": "AUD-H6-04",
+   "audioFile": "/audio/h6/AUD-H6-04.mp3"
+  }
+ ]
+}

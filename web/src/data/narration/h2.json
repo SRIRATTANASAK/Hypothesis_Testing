@@ -1,0 +1,44 @@
+{
+ "module": "h2",
+ "code": "H2",
+ "title": "Probability — ความน่าจะเป็นและการแจกแจง",
+ "pageId": "h2",
+ "screens": [
+  {
+   "index": 0,
+   "title": "เริ่มบทเรียน",
+   "displayScriptTh": "ยินดีต้อนรับสู่โมดูล H2 เรื่อง Probability — ความน่าจะเป็นและการแจกแจง โมดูลนี้มี 4 หน้า อธิบายความน่าจะเป็นและการแจกแจงที่ใช้ในโรงงาน (Normal, Binomial, Poisson) และหลักการสุ่มตัวอย่าง",
+   "ttsCleanTh": "ยินดีต้อนรับสู่โมดูล H2 เรื่อง Probability ความน่าจะเป็นและการแจกแจง โมดูลนี้มี สี่ หน้า อธิบายความน่าจะเป็นและการแจกแจงที่ใช้ในโรงงาน (Normal, Binomial, Poisson) และหลักการสุ่มตัวอย่าง",
+   "seconds": 15,
+   "audioId": "AUD-H2-01",
+   "audioFile": "/audio/h2/AUD-H2-01.mp3"
+  },
+  {
+   "index": 1,
+   "title": "หน้า 2",
+   "displayScriptTh": "หน้า 2 สรุปประเด็นทบทวน ความน่าจะเป็นพื้นฐานและ First Pass Yield population กับ sample และเหตุผลที่ต้องสุ่มตัวอย่าง Normal / Binomial / Poisson เลือกตามชนิดข้อมูล CLT ทำให้การกระจายของค่าเฉลี่ยตัวอย่างใกล้ปกติ เมื่อขนาดตัวอย่างมากพอ",
+   "ttsCleanTh": "หน้า สอง สรุปประเด็นทบทวน ความน่าจะเป็นพื้นฐานและ First Pass Yield population กับ sample และเหตุผลที่ต้องสุ่มตัวอย่าง Normal / Binomial / Poisson เลือกตามชนิดข้อมูล CLT ทำให้การกระจายของค่าเฉลี่ยตัวอย่างใกล้ปกติ เมื่อขนาดตัวอย่างมากพอ",
+   "seconds": 19,
+   "audioId": "AUD-H2-02",
+   "audioFile": "/audio/h2/AUD-H2-02.mp3"
+  },
+  {
+   "index": 2,
+   "title": "หน้า 3",
+   "displayScriptTh": "หน้า 3 เนื้อหาหลักของบทนี้สอนอยู่ในหลักสูตรก่อนหน้า — SPC_Training หน้านี้เป็นบททบทวนอย่างย่อ ถ้าต้องการเรียนเนื้อหาเต็ม กรุณากลับไปเรียนที่หลักสูตร SPC_Training ตามลิงก์ด้านล่าง",
+   "ttsCleanTh": "หน้า สาม เนื้อหาหลักของบทนี้สอนอยู่ในหลักสูตรก่อนหน้า SPC_Training หน้านี้เป็นบททบทวนอย่างย่อ ถ้าต้องการเรียนเนื้อหาเต็ม กรุณากลับไปเรียนที่หลักสูตร SPC_Training ตามลิงก์ด้านล่าง",
+   "seconds": 15,
+   "audioId": "AUD-H2-03",
+   "audioFile": "/audio/h2/AUD-H2-03.mp3"
+  },
+  {
+   "index": 3,
+   "title": "หน้า 4",
+   "displayScriptTh": "หน้า 4 ลิงก์ตรงไปยังบทเรียนในหลักสูตร SPC_Training (เปิดหลักสูตรอื่น) Probability พื้นฐาน & sampling (SPC M2L2-S01) ↗ Population vs Sample (SPC M2L2-S04) ↗ Normal distribution (SPC M2L3-S02) ↗ Binomial (SPC M2L3-S05) ↗ Poisson (SPC …",
+   "ttsCleanTh": "หน้า สี่ ลิงก์ตรงไปยังบทเรียนในหลักสูตร SPC_Training (เปิดหลักสูตรอื่น) Probability พื้นฐาน & sampling (SPC M2L2-S01) ↗ Population vs Sample (SPC M2L2-S04) ↗ Normal distribution (SPC M2L3-S02) ↗ Binomial (SPC M2L3-S05) ↗ Poisson (SPC …",
+   "seconds": 19,
+   "audioId": "AUD-H2-04",
+   "audioFile": "/audio/h2/AUD-H2-04.mp3"
+  }
+ ]
+}

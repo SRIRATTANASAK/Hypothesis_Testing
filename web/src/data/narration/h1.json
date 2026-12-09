@@ -1,0 +1,44 @@
+{
+ "module": "h1",
+ "code": "H1",
+ "title": "Variation & Cost — ความผันผวนและต้นทุนคุณภาพ",
+ "pageId": "h1",
+ "screens": [
+  {
+   "index": 0,
+   "title": "เริ่มบทเรียน",
+   "displayScriptTh": "ยินดีต้อนรับสู่โมดูล H1 เรื่อง Variation & Cost — ความผันผวนและต้นทุนคุณภาพ โมดูลนี้มี 4 หน้า แยก common cause กับ special cause ด้วย run chart และประเมินต้นทุนความผันผวน (COPQ) ได้",
+   "ttsCleanTh": "ยินดีต้อนรับสู่โมดูล H1 เรื่อง Variation & Cost ความผันผวนและต้นทุนคุณภาพ โมดูลนี้มี สี่ หน้า แยก common cause กับ special cause ด้วย run chart และประเมินต้นทุนความผันผวน (COPQ) ได้",
+   "seconds": 15,
+   "audioId": "AUD-H1-01",
+   "audioFile": "/audio/h1/AUD-H1-01.mp3"
+  },
+  {
+   "index": 1,
+   "title": "หน้า 2",
+   "displayScriptTh": "หน้า 2 สรุปประเด็นทบทวน variation แบ่งเป็น common cause และ special cause การปรับแก้ที่ต้นเหตุเป็น common cause ทำให้ผลแย่ลง (tampering) COPQ คือต้นทุนที่เกิดจากความผันผวน แยกสองชนิดนี้ได้ก่อนจึงจะเลือกเครื่องมือทางสถิติถูก",
+   "ttsCleanTh": "หน้า สอง สรุปประเด็นทบทวน variation แบ่งเป็น common cause และ special cause การปรับแก้ที่ต้นเหตุเป็น common cause ทำให้ผลแย่ลง (tampering) COPQ คือต้นทุนที่เกิดจากความผันผวน แยกสองชนิดนี้ได้ก่อนจึงจะเลือกเครื่องมือทางสถิติถูก",
+   "seconds": 19,
+   "audioId": "AUD-H1-02",
+   "audioFile": "/audio/h1/AUD-H1-02.mp3"
+  },
+  {
+   "index": 2,
+   "title": "หน้า 3",
+   "displayScriptTh": "หน้า 3 เนื้อหาหลักของบทนี้สอนอยู่ในหลักสูตรก่อนหน้า — SPC_Training หน้านี้เป็นบททบทวนอย่างย่อ ถ้าต้องการเรียนเนื้อหาเต็ม กรุณากลับไปเรียนที่หลักสูตร SPC_Training ตามลิงก์ด้านล่าง",
+   "ttsCleanTh": "หน้า สาม เนื้อหาหลักของบทนี้สอนอยู่ในหลักสูตรก่อนหน้า SPC_Training หน้านี้เป็นบททบทวนอย่างย่อ ถ้าต้องการเรียนเนื้อหาเต็ม กรุณากลับไปเรียนที่หลักสูตร SPC_Training ตามลิงก์ด้านล่าง",
+   "seconds": 15,
+   "audioId": "AUD-H1-03",
+   "audioFile": "/audio/h1/AUD-H1-03.mp3"
+  },
+  {
+   "index": 3,
+   "title": "หน้า 4",
+   "displayScriptTh": "หน้า 4 ลิงก์ตรงไปยังบทเรียนในหลักสูตร SPC_Training (เปิดหลักสูตรอื่น) Common vs Special cause (SPC M2L1-S02) ↗ Cost of Poor Quality — COPQ (SPC M1L1-S03) ↗",
+   "ttsCleanTh": "หน้า สี่ ลิงก์ตรงไปยังบทเรียนในหลักสูตร SPC_Training (เปิดหลักสูตรอื่น) Common vs Special cause (SPC M2L1-S02) ↗ Cost of Poor Quality COPQ (SPC M1L1-S03) ↗",
+   "seconds": 13,
+   "audioId": "AUD-H1-04",
+   "audioFile": "/audio/h1/AUD-H1-04.mp3"
+  }
+ ]
+}
