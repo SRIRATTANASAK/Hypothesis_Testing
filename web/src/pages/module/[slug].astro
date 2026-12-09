@@ -15,29 +15,31 @@ const found = moduleById(mod.id);
 const quizSum = mod.lessons.reduce((s, l) => s + l.quizCount, 0);
 ---
 
-<Layout title={`${mod.code} — ${mod.title}`}>
-  <section class="rounded-2xl border border-slate-800 bg-slate-900 p-5">
-    <nav aria-label="เส้นทาง" class="text-xs text-slate-300">
-      <a href={withBase('/')} class="hover:text-white hover:underline">หน้าแรก</a>
-      <span aria-hidden="true"> / </span>
-      <a href={withBase('/path')} class="hover:text-white hover:underline">แผนการเรียน</a>
-      <span aria-hidden="true"> / </span>
-      <span class="font-semibold text-sky-300">{mod.code}</span>
-    </nav>
+<Layout title={`${mod.code} — ${mod.title}`} tone="stage">
+  <section data-dark-band class="relative left-1/2 -mt-6 w-screen -translate-x-1/2 bg-slate-950 text-white sm:-mt-8">
+    <div class="mx-auto max-w-7xl px-4 py-5">
+      <nav aria-label="เส้นทาง" class="text-xs text-slate-300">
+        <a href={withBase('/')} class="hover:text-white hover:underline">หน้าแรก</a>
+        <span aria-hidden="true"> / </span>
+        <a href={withBase('/path')} class="hover:text-white hover:underline">แผนการเรียน</a>
+        <span aria-hidden="true"> / </span>
+        <span class="font-semibold text-sky-300">{mod.code}</span>
+      </nav>
 
-    <h1 class="mt-2 text-2xl font-extrabold text-white sm:text-3xl">
-      {mod.code} — {mod.title}
-    </h1>
-    <div class="mt-3 flex flex-wrap items-center gap-2 text-xs">
-      <span class="rounded-md bg-slate-800 px-2.5 py-1 font-medium text-slate-300">
-        {found?.lessons.length} บท
-      </span>
-      <span class="rounded-md bg-slate-800 px-2.5 py-1 font-medium text-slate-300">
-        {found?.minutes} นาที
-      </span>
-      <span class="rounded-md bg-slate-800 px-2.5 py-1 font-medium text-slate-300">
-        quiz {quizSum} ข้อ
-      </span>
+      <h1 class="mt-2 text-2xl font-extrabold text-white sm:text-3xl">
+        {mod.code} — {mod.title}
+      </h1>
+      <div class="mt-3 flex flex-wrap items-center gap-2 text-xs">
+        <span class="rounded-md bg-slate-800 px-2.5 py-1 font-medium text-slate-300">
+          {found?.lessons.length} บท
+        </span>
+        <span class="rounded-md bg-slate-800 px-2.5 py-1 font-medium text-slate-300">
+          {found?.minutes} นาที
+        </span>
+        <span class="rounded-md bg-slate-800 px-2.5 py-1 font-medium text-slate-300">
+          quiz {quizSum} ข้อ
+        </span>
+      </div>
     </div>
   </section>
 
@@ -90,7 +92,10 @@ const quizSum = mod.lessons.reduce((s, l) => s + l.quizCount, 0);
       </div>
     </div>
 
-    <div class="mt-6 flex flex-wrap items-center justify-between gap-3 border-t border-slate-200 pt-4 text-sm">
+  </div>
+
+  <nav data-bottom-nav aria-label="นำทางโมดูล" class="relative left-1/2 mt-8 w-screen -translate-x-1/2 border-t border-slate-200 bg-white">
+    <div class="mx-auto flex max-w-7xl items-center justify-between gap-3 px-4 py-3 text-sm">
       <a
         href={prev ? modulePath(prev.slug) : withBase('/')}
         class="inline-flex min-h-11 items-center rounded-lg border border-slate-300 bg-white px-4 py-2 font-medium text-slate-700 hover:bg-slate-50"
@@ -115,5 +120,5 @@ const quizSum = mod.lessons.reduce((s, l) => s + l.quizCount, 0);
         )
       }
     </div>
-  </div>
+  </nav>
 </Layout>
