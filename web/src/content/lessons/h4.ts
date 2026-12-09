@@ -1,5 +1,5 @@
 import { MACHINE_AB_DATA } from '../../lib/data';
-import { mean, pooledT, sdSample, tCdf, welchT } from '../../lib/stats';
+import { mean, pooledT, sdSample, twoSidedP, welchT } from '../../lib/stats';
 
 export interface LessonContent {
   id: 'h4-1' | 'h4-2' | 'h4-3';
@@ -39,7 +39,7 @@ const sdB = sdSample(b);
 const welch = welchT(a, b);
 const pooled = pooledT(a, b);
 const welchRoundedDf = Math.floor(welch.df);
-const welchRoundedP = 2 * (1 - tCdf(Math.abs(welch.t), welchRoundedDf));
+const welchRoundedP = twoSidedP(welch.t, welchRoundedDf);
 
 export const H4_COMPUTED = {
   nA: a.length,
@@ -77,7 +77,7 @@ export const H4_LESSONS: Record<'h4-1' | 'h4-2' | 'h4-3', LessonContent> = {
       ],
       formulas: [
         'H0: μA − μB = 0   vs   Ha: μA − μB ≠ 0',
-        'CI95 = (x̄A − x̄B) ± t_(α/2, df) · SE',
+        'CI95 = (x̄A − x̄B) ± t_crit · SE',
       ],
     },
     example: {
@@ -114,7 +114,7 @@ export const H4_LESSONS: Record<'h4-1' | 'h4-2' | 'h4-3', LessonContent> = {
     code: '4.2',
     title: 'Virtual Production Line: เครื่อง A vs เครื่อง B (S10)',
     hook:
-      'เมื่อได้ค่า t = −4.9193 และ p = 0.000458 แล้ว เราควรสั่งปรับเครื่องจักรทันทีเลยหรือไม่?',
+      'เมื่อได้ค่า t ติดลบชัดเจนและค่า p น้อยมากแล้ว เราควรสั่งปรับเครื่องจักรทันทีเลยหรือไม่?',
     objectives: [
       'คำนวณและอ่านค่า t, df, p-value และ CI95 จากชุดข้อมูลเครื่อง A และ B ด้วยวิธี Welch ได้',
       'แยกแยะความแตกต่างระหว่าง "มีนัยสำคัญทางสถิติ" กับ "สำคัญในทางปฏิบัติ" โดยเทียบกับสเปกกระบวนการ (Process spec)',
@@ -123,8 +123,8 @@ export const H4_LESSONS: Record<'h4-1' | 'h4-2' | 'h4-3', LessonContent> = {
     concept: {
       paragraphs: [
         'ในการทดสอบสมมติฐานด้วยข้อมูลจริงจากสายการผลิต เราคำนวณค่าสถิติ t จากอัตราส่วนระหว่างผลต่างของค่าเฉลี่ยกับความคลาดเคลื่อนมาตรฐาน (SE) ยิ่งผลต่างของค่าเฉลี่ยมากหรือ SE น้อย ค่า |t| จะยิ่งสูงและค่า p-value จะยิ่งลดลง',
-        'อย่างไรก็ตาม "มีนัยสำคัญทางสถิติไม่ได้แปลว่าสำคัญในทางปฏิบัติ" (Significant is not the same as important) แม้ค่า p-value จะต่ำมากจนปฏิเสธ H0 ได้ แต่การตัดสินใจปรับเครื่องจักรต้องนำขนาดผลต่าง (เช่น −0.5500 mm) ไปเทียบกับขีดจำกัดสเปกของกระบวนการ (Process spec) และต้นทุนการปรับตั้งเสมอ',
-        'หมายเหตุ: บทนี้มุ่งเน้นการแปลผลค่า t และ CI เทียบกับสเปกกระบวนการ ส่วนกรณีที่ p-value ใกล้เคียง α จะไปเรียนละเอียดในบท H6.4',
+        `อย่างไรก็ตาม "มีนัยสำคัญทางสถิติไม่ได้แปลว่าสำคัญในทางปฏิบัติ" (Significant is not the same as important) แม้ค่า p-value จะต่ำมากจนปฏิเสธ H0 ได้ แต่การตัดสินใจปรับเครื่องจักรต้องนำขนาดผลต่าง (เช่น ${f4(welch.diff)} mm) ไปเทียบกับขีดจำกัดสเปกของกระบวนการ (Process spec) และต้นทุนการปรับตั้งเสมอ ก่อนสรุปผล ต้องยืนยันว่าระบบวัด (Gauge) มีความสามารถพอ และวัดทั้งสองกลุ่มด้วยวิธีเดียวกัน — ความเพี้ยนของเครื่องวัดจะทำให้มองข้ามความต่าง ไม่ได้สร้างความต่างปลอม`,
+        'หมายเหตุ: บทนี้มุ่งเน้นการแปลผลค่า t และ CI เทียบกับสเปกกระบวนการ ส่วนเกณฑ์การตัดสินใจกรณีค่าอยู่ที่ขอบจะกล่าวถึงในบท H6.4',
       ],
       formulas: [
         't = (x̄A − x̄B) / SE_Welch',
@@ -154,7 +154,7 @@ export const H4_LESSONS: Record<'h4-1' | 'h4-2' | 'h4-3', LessonContent> = {
       bullets: [
         `ชุดข้อมูลเครื่อง A vs B ให้ Welch t = ${f4(welch.t)}, df = ${f4(welch.df)}, p = ${f6(welch.p)}`,
         'มีนัยสำคัญทางสถิติไม่ได้แปลว่าสำคัญในทางปฏิบัติ ต้องเทียบขนาดผลต่าง (mm) กับ Process spec เสมอ',
-        'เครื่องหมายของผลต่าง (A − B = −0.5500 mm) บอกทิศทางว่ากลุ่มใดมีค่าเฉลี่ยสูงกว่าหรือต่ำกว่า',
+        `เครื่องหมายของผลต่าง (A − B = ${f4(welch.diff)} mm) บอกทิศทางว่ากลุ่มใดมีค่าเฉลี่ยสูงกว่าหรือต่ำกว่า`,
       ],
       keywords: ['Welch t-test', 'p-value', 'Statistical vs Practical', 'Process spec', 'S10'],
     },

@@ -205,7 +205,7 @@ export function sdSample(x: readonly number[]): number {
  * Two-sided p-value for Student's t distribution computed directly from
  * regularized incomplete beta with x = df / (df + t^2), never 1 - cdf.
  */
-function twoSidedTailsP(t: number, df: number): number {
+export function twoSidedP(t: number, df: number): number {
   if (!Number.isFinite(df) || df <= 0) {
     throw new Error(`df must be > 0, got ${df}`);
   }
@@ -289,7 +289,7 @@ export function welchFromSummary(g1: GroupSummary, g2: GroupSummary): TwoSampleR
   const df =
     ((v1 + v2) * (v1 + v2)) /
     ((v1 * v1) / (g1.n - 1) + (v2 * v2) / (g2.n - 1));
-  const p = twoSidedTailsP(t, df);
+  const p = twoSidedP(t, df);
   const tCrit = tQuantile(0.975, df);
   const ci: [number, number] = [diff - tCrit * se, diff + tCrit * se];
 
@@ -317,7 +317,7 @@ export function pooledFromSummary(g1: GroupSummary, g2: GroupSummary): TwoSample
 
   const diff = g1.mean - g2.mean;
   const t = diff / se;
-  const p = twoSidedTailsP(t, df);
+  const p = twoSidedP(t, df);
   const tCrit = tQuantile(0.975, df);
   const ci: [number, number] = [diff - tCrit * se, diff + tCrit * se];
 

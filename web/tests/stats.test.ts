@@ -7,6 +7,7 @@ import {
   sdSample,
   tCdf,
   tQuantile,
+  twoSidedP,
   welchFromSummary,
   welchT,
 } from '../src/lib/stats';
@@ -47,6 +48,7 @@ describe('stats.ts — SciPy 1.16.2 reference targets (section 0)', () => {
     expect(res.ci[0]).toBeCloseTo(-0.7961, 4);
     expect(res.ci[1]).toBeCloseTo(-0.3039, 4);
     expect(res.df).not.toBe(11);
+    expect(Math.abs(twoSidedP(res.t, 10) - 0.000605443)).toBeLessThanOrEqual(1e-9);
   });
 
   it('computes Pooled t, df, p, diff, and CI95 within tolerances', () => {

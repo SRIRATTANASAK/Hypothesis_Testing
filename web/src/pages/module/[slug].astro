@@ -1,7 +1,6 @@
 ---
 import Layout from '../../layouts/Layout.astro';
-import LessonBlocks from '../../components/LessonBlocks.astro';
-import { H4_LESSONS } from '../../content/lessons/h4';
+import H4Lessons from '../../components/H4Lessons.astro';
 import { MODULES, moduleById } from '../../lib/course';
 import { modulePath, withBase } from '../../lib/urls';
 
@@ -41,26 +40,7 @@ const quizSum = mod.lessons.reduce((s, l) => s + l.quizCount, 0);
               {mod.recap.minutes} นาที
             </span>
           </>
-        ) : mod.id === 'h4' ? (
-      <div class="mt-6 space-y-10">
-        {mod.lessons.map((l) => {
-          const content = H4_LESSONS[l.id as keyof typeof H4_LESSONS];
-          return (
-            <article id={l.id} class="rounded-2xl border border-slate-200 bg-slate-50/50 p-4 sm:p-6">
-              <div class="mb-4 flex flex-wrap items-center justify-between gap-2 border-b border-slate-200 pb-3">
-                <h2 class="text-lg font-extrabold text-slate-900 sm:text-xl">
-                  {content?.code ?? l.id} — {l.title}
-                </h2>
-                <span class="rounded-md bg-slate-800 px-2.5 py-1 text-xs font-medium text-white">
-                  {l.minutes} นาที
-                </span>
-              </div>
-              {content && <LessonBlocks lesson={content} />}
-            </article>
-          );
-        })}
-      </div>
-    ) : (
+        ) : (
           <>
             <span class="rounded-md bg-slate-800 px-2.5 py-1 font-medium text-slate-300">
               {found?.lessons.length} บท
@@ -132,24 +112,7 @@ const quizSum = mod.lessons.reduce((s, l) => s + l.quizCount, 0);
         </div>
       </div>
     ) : mod.id === 'h4' ? (
-      <div class="mt-6 space-y-10">
-        {mod.lessons.map((l) => {
-          const content = H4_LESSONS[l.id as keyof typeof H4_LESSONS];
-          return (
-            <article id={l.id} class="rounded-2xl border border-slate-200 bg-slate-50/50 p-4 sm:p-6">
-              <div class="mb-4 flex flex-wrap items-center justify-between gap-2 border-b border-slate-200 pb-3">
-                <h2 class="text-lg font-extrabold text-slate-900 sm:text-xl">
-                  {content?.code ?? l.id} — {l.title}
-                </h2>
-                <span class="rounded-md bg-slate-800 px-2.5 py-1 text-xs font-medium text-white">
-                  {l.minutes} นาที
-                </span>
-              </div>
-              {content && <LessonBlocks lesson={content} />}
-            </article>
-          );
-        })}
-      </div>
+      <H4Lessons lessons={mod.lessons} />
     ) : (
       <>
         <div class="mt-4 rounded-xl border border-amber-300 bg-amber-50 p-4">
@@ -218,26 +181,7 @@ const quizSum = mod.lessons.reduce((s, l) => s + l.quizCount, 0);
           >
             หน้าถัดไป: {next.code} →
           </a>
-        ) : mod.id === 'h4' ? (
-      <div class="mt-6 space-y-10">
-        {mod.lessons.map((l) => {
-          const content = H4_LESSONS[l.id as keyof typeof H4_LESSONS];
-          return (
-            <article id={l.id} class="rounded-2xl border border-slate-200 bg-slate-50/50 p-4 sm:p-6">
-              <div class="mb-4 flex flex-wrap items-center justify-between gap-2 border-b border-slate-200 pb-3">
-                <h2 class="text-lg font-extrabold text-slate-900 sm:text-xl">
-                  {content?.code ?? l.id} — {l.title}
-                </h2>
-                <span class="rounded-md bg-slate-800 px-2.5 py-1 text-xs font-medium text-white">
-                  {l.minutes} นาที
-                </span>
-              </div>
-              {content && <LessonBlocks lesson={content} />}
-            </article>
-          );
-        })}
-      </div>
-    ) : (
+        ) : (
           <a
             href={withBase('/path')}
             class="inline-flex min-h-11 items-center rounded-lg bg-sky-600 px-4 py-2 font-semibold text-white hover:bg-sky-500"

@@ -1,0 +1,30 @@
+---
+import LessonBlocks from './LessonBlocks.astro';
+import { H4_LESSONS } from '../content/lessons/h4';
+import type { Lesson } from '../lib/course';
+
+interface Props {
+  lessons: readonly Lesson[];
+}
+
+const { lessons } = Astro.props;
+---
+
+<div class="mt-6 space-y-10">
+  {lessons.map((l) => {
+    const content = H4_LESSONS[l.id as keyof typeof H4_LESSONS];
+    return (
+      <article id={l.id} class="rounded-2xl border border-slate-200 bg-slate-50/50 p-4 sm:p-6">
+        <div class="mb-4 flex flex-wrap items-center justify-between gap-2 border-b border-slate-200 pb-3">
+          <h2 class="text-lg font-extrabold text-slate-900 sm:text-xl">
+            {content?.code ?? l.id} — {l.title}
+          </h2>
+          <span class="rounded-md bg-slate-800 px-2.5 py-1 text-xs font-medium text-white">
+            {l.minutes} นาที
+          </span>
+        </div>
+        {content && <LessonBlocks lesson={content} />}
+      </article>
+    );
+  })}
+</div>

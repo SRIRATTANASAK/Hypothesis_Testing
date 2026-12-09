@@ -1,7 +1,7 @@
 import { describe, expect, it } from 'vitest';
 import { H4_LESSONS } from '../src/content/lessons/h4';
 import { MACHINE_AB_DATA } from '../src/lib/data';
-import { mean, pooledT, sdSample, tCdf, welchT } from '../src/lib/stats';
+import { mean, pooledT, sdSample, twoSidedP, welchT } from '../src/lib/stats';
 
 describe('lessons/h4.ts — Round 2 content & computed numbers', () => {
   const lessons = [H4_LESSONS['h4-1'], H4_LESSONS['h4-2'], H4_LESSONS['h4-3']];
@@ -42,7 +42,7 @@ describe('lessons/h4.ts — Round 2 content & computed numbers', () => {
     const sB = sdSample(b).toFixed(4);
     const w = welchT(a, b);
     const p = pooledT(a, b);
-    const roundedP = (2 * (1 - tCdf(Math.abs(w.t), Math.floor(w.df)))).toFixed(6);
+    const roundedP = twoSidedP(w.t, Math.floor(w.df)).toFixed(6);
 
     const ex1 = H4_LESSONS['h4-1'].example.steps.join(' ');
     expect(ex1).toContain(mA);
@@ -65,9 +65,57 @@ describe('lessons/h4.ts — Round 2 content & computed numbers', () => {
     expect(ex3).toContain(roundedP);
   });
 
-  it('never contains "accept H0" or "accept H1"', () => {
+  it('never contains "accept H0", "accept H1", or alpha (α)', () => {
     const allText = JSON.stringify(H4_LESSONS).toLowerCase();
     expect(allText).not.toContain('accept h0');
     expect(allText).not.toContain('accept h1');
+    expect(allText).not.toContain('α');
+  });
+
+  it('has no uncomputed 4-to-6-decimal literals in any text block', () => {
+    const a = MACHINE_AB_DATA.a;
+    const b = MACHINE_AB_DATA.b;
+    const w = welchT(a, b);
+    const p = pooledT(a, b);
+    const allowed = new Set([
+      mean(a).toFixed(4),
+      sdSample(a).toFixed(4),
+      mean(b).toFixed(4),
+      sdSample(b).toFixed(4),
+      w.diff.toFixed(4),
+      Math.abs(w.diff).toFixed(4),
+      w.t.toFixed(4),
+      w.df.toFixed(4),
+      w.p.toFixed(6),
+      w.ci[0].toFixed(4),
+      w.ci[1].toFixed(4),
+      p.t.toFixed(4),
+      p.p.toFixed(6),
+      p.ci[0].toFixed(4),
+      p.ci[1].toFixed(4),
+      twoSidedP(w.t, Math.floor(w.df)).toFixed(6),
+      '95',
+      '2.0',
+      '0',
+    ]);
+
+    for (const l of lessons) {
+      const texts = [
+        l.hook,
+        ...l.objectives,
+        ...l.concept.paragraphs,
+        ...l.concept.formulas,
+        ...l.example.steps,
+        l.exercise.guided,
+        l.exercise.independent,
+        ...l.summary.bullets,
+      ];
+      for (const t of texts) {
+        const matches = t.match(/-?\d+\.\d{4,6}/g) ?? [];
+        for (const m of matches) {
+          expect(allowed.has(m)).toBe(true);
+        }
+      }
+    }
   });
 });
