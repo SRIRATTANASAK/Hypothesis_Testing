@@ -16,6 +16,8 @@ from pathlib import Path
 
 from bs4 import BeautifulSoup
 
+from narration_style import compose
+
 ROOT = Path(__file__).resolve().parent
 DIST = ROOT / "web" / "dist"
 OUT = ROOT / "web" / "src" / "data" / "narration"
@@ -89,6 +91,10 @@ def tts_clean(text: str) -> str:
         ("÷", " หาร "),
         ("%", " เปอร์เซ็นต์ "),
         ("²", " กำลังสอง "),
+        ("³", " กำลังสาม "),
+        ("⁴", " กำลังสี่ "),
+        ("⁵", " กำลังห้า "),
+        ("⁻", " กำลังลบ "),
         ("√", " รากที่สอง "),
         ("Σ", " ซิกมา "),
         ("±", " บวกลบ "),
@@ -97,9 +103,13 @@ def tts_clean(text: str) -> str:
         ("=", " เท่ากับ "),
         ("–", " ถึง "),
         ("—", " "),
+        ("⇒", " แปลว่า "),
+        ("→", " ไปยัง "),
+        ("≥", " มากกว่าหรือเท่ากับ "),
     ]:
         out = out.replace(src, dst)
     out = re.sub(r"(?<=\d)-(?=\d)", " ถึง ", out)
+    out = re.sub(r"(?<=\d)\s*,\s*(?=\d{3}\b)", "", out)
     out = re.sub(r"\b\d+(?:\.\d+)?\b", lambda m: thai_number(m.group(0)), out)
     out = re.sub(r"\s+", " ", out)
     return clean(out)
@@ -192,6 +202,8 @@ def build_screens(html: str):
                 "body": clean(" ".join(text_of(el) for el in elements)),
                 "prose": prose,
                 "table_prose": clean(" ".join(cells[:8])),
+                "table_cells": cells[:8],
+                "table_rows": [[text_of(c) for c in row.find_all(["td", "th"])] for row in el.find_all("tr")][:8],
                 "island": any(el.name == "astro-island" for el in elements),
                 "has_table": any("".join(str(el) for el in elements).count("<table") for _ in [0]),
             }
@@ -238,38 +250,60 @@ def excerpt(text: str, limit: int) -> str:
     return (window[:cut] if cut > 80 else window).strip() + " …"
 
 
-def narrate(screens, module_code: str, module_title: str):
+LESSON_HOOKS = {
+    "h1": "ยินดีต้อนรับเข้าสู่หลักสูตร Hypothesis Testing หลักสูตรนี้สอนให้คุณตัดสินใจจากข้อมูล ไม่ใช่จากความรู้สึก เริ่มจากพื้นฐานที่สุดก่อน คือความผันผวนของกระบวนการและต้นทุนที่ซ่อนอยู่เมื่อคุณภาพไม่นิ่ง",
+    "h2": "ยินดีต้อนรับเข้าสู่โมดูล H2 เรื่องความน่าจะเป็นและการแจกแจง บทนี้ปูพื้นว่าทำไมข้อมูลจากโรงงานถึงมีรูปร่างที่คาดเดาได้ และทำไมเราถึงต้องรู้จักการแจกแจงก่อนคิดเรื่องทดสอบสมมติฐาน",
+    "h3": "ยินดีต้อนรับเข้าสู่โมดูล H3 เรื่องสมมติฐานและ p-value บทนี้จะทำให้คุณตีความ p-value ได้อย่างถูกต้อง ว่ามันบอกอะไร และไม่บอกอะไร ซึ่งเป็นจุดที่คนพลาดมากที่สุด",
+    "h4": "ยินดีต้อนรับเข้าสู่โมดูล H4 เรื่อง 2-Sample t-test การเปรียบเทียบสองกลุ่มอิสระ บทนี้พาคุณตั้งแต่แนวคิด ข้อสมมติ ช่วงความเชื่อมั่น ไปจนถึงการอ่านผลและเขียนสรุปให้คนอื่นเข้าใจ",
+    "h5": "ยินดีต้อนรับเข้าสู่โมดูล H5 เรื่อง Paired t-test การทดสอบแบบจับคู่ บทนี้จะทำให้คุณเห็นว่าทำไมการวัดของเดิมซ้ำสองครั้ง ถึงให้คำตอบที่ไวและตรงกว่าการเทียบสองกลุ่มแบบอิสระ",
+    "h6": "ยินดีต้อนรับเข้าสู่โมดูล H6 เรื่อง ANOVA, CRD และ RCBD การเปรียบเทียบมากกว่าสองกลุ่ม บทนี้พาคุณไปถึงเครื่องมือที่ใช้เมื่อกลุ่มเปรียบเทียบมีตั้งแต่สามกลุ่มขึ้นไป และการวางแผนแบบบล็อก",
+}
+
+
+def classify(screen: dict, index: int) -> str:
+    title = screen["title"]
+    if index == 0:
+        return "open"
+    if screen.get("island"):
+        return "sim"
+    if screen.get("has_table") and len(screen.get("table_cells") or []) >= 3 and len(screen.get("prose") or "") < 120:
+        return "table"
+    if "แบบทดสอบ" in title or "Quiz" in title or "ทดสอบ" in title:
+        return "quiz"
+    if "แบบฝึกหัด" in title or "Workshop" in title:
+        return "workout"
+    if "สรุป" in title or "ทบทวน" in title:
+        return "summary"
+    return "concept"
+
+
+def narrate(screens, module_code: str, module_title: str) -> list[dict]:
     out = []
+    hook = LESSON_HOOKS.get(module_code.lower(), "")
+    if not hook:
+        hook = f"ยินดีต้อนรับเข้าสู่โมดูล {module_code} เรื่อง {module_title} โมดูลนี้มี {len(screens)} หน้า"
     for i, screen in enumerate(screens):
         title = screen["title"] or f"หน้า {i + 1}"
         if i == 0:
             title = "เริ่มบทเรียน"
-        prose = screen.get("prose") or screen["body"]
-        if screen["title"] and prose.startswith(screen["title"]):
-            prose = prose[len(screen["title"]):].strip()
-        prose = clean(prose) or screen.get("table_prose", "")
-        if i == 0:
-            script = f"ยินดีต้อนรับสู่โมดูล {module_code} เรื่อง {module_title} โมดูลนี้มี {len(screens)} หน้า {excerpt(prose, 180)}"
-        elif screen["island"]:
-            script = f"หน้านี้เป็นตัวจำลอง {title} ลองเลื่อนสไลเดอร์หรือแก้ค่าตามที่หน้าจอแนะนำ แล้วดูว่าผลลัพธ์เปลี่ยนไปอย่างไร"
-        elif "quiz" in title.lower() or "แบบทดสอบ" in title:
-            script = "ถึงเวลาเช็กความเข้าใจ ลองตอบคำถามบนหน้าจอก่อนดูเฉลย ผิดไม่เป็นไร ย้อนกลับไปอ่านหน้าที่เกี่ยวข้องได้"
-        elif "แบบฝึกหัด" in title:
-            script = f"แบบฝึกหัดชุดนี้ คือส่วน {title} ลองทำบนหน้าจอก่อน แล้วค่อยกดดูเฉลย"
-        elif "สรุป" in title:
-            script = f"สรุปท้ายบท {title} {excerpt(prose, 240)}"
-        else:
-            picked = excerpt(prose, 230)
-            if not picked:
-                picked = "ดูภาพและตารางบนหน้าจอประกอบคำอธิบาย"
-            if screen.get("has_table"):
-                picked = f"{picked} ตัวเลขทั้งหมดอยู่ในตารางบนหน้าจอ"
-            script = f"{title} {picked}".strip()
+        kind = classify(screen, i)
+        body = screen.get("prose") or ""
+        if screen.get("title") and body.startswith(screen["title"]):
+            body = body[len(screen["title"]):].strip()
+        if not body:
+            body = screen.get("table_prose") or screen["body"]
+        next_title = screens[i + 1]["title"] if i + 1 < len(screens) else ""
+        script = compose(
+            kind=kind,
+            title=screen["title"] or title,
+            body=body,
+            table_cells=screen.get("table_cells") or [],
+            table_rows=screen.get("table_rows") or [],
+            next_title=next_title,
+            hook=hook,
+            topic=screen["title"] if screen["title"] and "ท้ายบท" not in screen["title"] else module_title,
+        )
         script = clean(script)
-        if len(script) > 300:
-            cut = script[:300]
-            stop = max(cut.rfind(". "), cut.rfind("? "), cut.rfind("! "))
-            script = cut[: stop + 1] if stop > 160 else cut.rstrip() + "…"
         seconds = max(6, min(150, round(len(script) / 12)))
         out.append(
             {

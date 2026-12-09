@@ -7,35 +7,35 @@
   {
    "index": 0,
    "title": "เริ่มบทเรียน",
-   "displayScriptTh": "ยินดีต้อนรับสู่โมดูล H3 เรื่อง Hypothesis & p-value — สมมติฐานและการตีความ โมดูลนี้มี 4 หน้า ตั้ง H0/H1 อ่าน p-value อย่างถูกต้อง และแยกนัยสำคัญทางสถิติกับทางธุรกิจ รวมถึงเข้าใจ Power",
-   "ttsCleanTh": "ยินดีต้อนรับสู่โมดูล H3 เรื่อง Hypothesis & p-value สมมติฐานและการตีความ โมดูลนี้มี สี่ หน้า ตั้ง H0/H1 อ่าน p-value อย่างถูกต้อง และแยกนัยสำคัญทางสถิติกับทางธุรกิจ รวมถึงเข้าใจ Power",
-   "seconds": 15,
+   "displayScriptTh": "ยินดีต้อนรับเข้าสู่โมดูล H3 เรื่องสมมติฐานและ p-value บทนี้จะทำให้คุณตีความ p-value ได้อย่างถูกต้อง ว่ามันบอกอะไร และไม่บอกอะไร ซึ่งเป็นจุดที่คนพลาดมากที่สุด",
+   "ttsCleanTh": "ยินดีต้อนรับเข้าสู่โมดูล H3 เรื่องสมมติฐานและ p-value บทนี้จะทำให้คุณตีความ p-value ได้อย่างถูกต้อง ว่ามันบอกอะไร และไม่บอกอะไร ซึ่งเป็นจุดที่คนพลาดมากที่สุด",
+   "seconds": 13,
    "audioId": "AUD-H3-01",
    "audioFile": "/audio/h3/AUD-H3-01.mp3"
   },
   {
    "index": 1,
    "title": "หน้า 2",
-   "displayScriptTh": "หน้า 2 สรุปประเด็นทบทวน H0 และ H1 คืออะไร Type I error (α) กับ Type II error (β) p-value บอกอะไร และไม่ได้บอกขนาดของผล นัยสำคัญทางสถิติไม่เท่ากับนัยสำคัญทางธุรกิจ · power คือโอกาสจับผลต่างได้จริงเมื่อมีอยู่ ทิศทางของ Ha กำหนดวิธีนับ …",
-   "ttsCleanTh": "หน้า สอง สรุปประเด็นทบทวน H0 และ H1 คืออะไร Type I error (α) กับ Type II error (β) p-value บอกอะไร และไม่ได้บอกขนาดของผล นัยสำคัญทางสถิติไม่เท่ากับนัยสำคัญทางธุรกิจ · power คือโอกาสจับผลต่างได้จริงเมื่อมีอยู่ ทิศทางของ Ha กำหนดวิธีนับ …",
-   "seconds": 20,
+   "displayScriptTh": "สรุปประเด็นทบทวน H0 และ H1 คืออะไร Type I error (α) กับ Type II error (β) p-value บอกอะไร และไม่ได้บอกขนาดของผล นัยสำคัญทางสถิติไม่เท่ากับนัยสำคัญทางธุรกิจ, power คือโอกาสจับผลต่างได้จริงเมื่อมีอยู่ ทิศทางของ Ha กำหนดวิธีนับ p-value: ทางเดียว (ซ้ายหรือขวา) หรือสองทาง ต้องเลือกก่อนเก็บข้อมูล",
+   "ttsCleanTh": "สรุปประเด็นทบทวน H0 และ H1 คืออะไร Type I error (α) กับ Type II error (β) p-value บอกอะไร และไม่ได้บอกขนาดของผล นัยสำคัญทางสถิติไม่เท่ากับนัยสำคัญทางธุรกิจ, power คือโอกาสจับผลต่างได้จริงเมื่อมีอยู่ ทิศทางของ Ha กำหนดวิธีนับ p-value: ทางเดียว (ซ้ายหรือขวา) หรือสองทาง ต้องเลือกก่อนเก็บข้อมูล",
+   "seconds": 24,
    "audioId": "AUD-H3-02",
    "audioFile": "/audio/h3/AUD-H3-02.mp3"
   },
   {
    "index": 2,
    "title": "หน้า 3",
-   "displayScriptTh": "หน้า 3 เนื้อหาหลักของบทนี้สอนอยู่ในหลักสูตรก่อนหน้า — SPC_Training หน้านี้เป็นบททบทวนอย่างย่อ ถ้าต้องการเรียนเนื้อหาเต็ม กรุณากลับไปเรียนที่หลักสูตร SPC_Training ตามลิงก์ด้านล่าง",
-   "ttsCleanTh": "หน้า สาม เนื้อหาหลักของบทนี้สอนอยู่ในหลักสูตรก่อนหน้า SPC_Training หน้านี้เป็นบททบทวนอย่างย่อ ถ้าต้องการเรียนเนื้อหาเต็ม กรุณากลับไปเรียนที่หลักสูตร SPC_Training ตามลิงก์ด้านล่าง",
-   "seconds": 15,
+   "displayScriptTh": "เนื้อหาหลักของบทนี้สอนอยู่ในหลักสูตรก่อนหน้า SPC_Training บททบทวนอย่างย่อ ถ้าต้องการเรียนเนื้อหาเต็ม กรุณากลับไปเรียนที่หลักสูตร SPC_Training ตามลิงก์ด้านล่าง",
+   "ttsCleanTh": "เนื้อหาหลักของบทนี้สอนอยู่ในหลักสูตรก่อนหน้า SPC_Training บททบทวนอย่างย่อ ถ้าต้องการเรียนเนื้อหาเต็ม กรุณากลับไปเรียนที่หลักสูตร SPC_Training ตามลิงก์ด้านล่าง",
+   "seconds": 13,
    "audioId": "AUD-H3-03",
    "audioFile": "/audio/h3/AUD-H3-03.mp3"
   },
   {
    "index": 3,
    "title": "หน้า 4",
-   "displayScriptTh": "หน้า 4 ลิงก์ตรงไปยังบทเรียนในหลักสูตร SPC_Training (เปิดหลักสูตรอื่น) H0 / H1 (SPC M3L3-S01) ↗ Alpha — Type I error (SPC M3L3-S02) ↗ Beta & Power (SPC M3L3-S03) ↗ p-value (SPC M3L3-S04) ↗ Statistical vs Practical significance (SPC …",
-   "ttsCleanTh": "หน้า สี่ ลิงก์ตรงไปยังบทเรียนในหลักสูตร SPC_Training (เปิดหลักสูตรอื่น) H0 / H1 (SPC M3L3-S01) ↗ Alpha Type I error (SPC M3L3-S02) ↗ Beta & Power (SPC M3L3-S03) ↗ p-value (SPC M3L3-S04) ↗ Statistical vs Practical significance (SPC …",
+   "displayScriptTh": "ลิงก์ตรงไปยังบทเรียนในหลักสูตร SPC_Training (เปิดหลักสูตรอื่น) H0 / H1 (SPC M3L3-S01) ↗ Alpha Type I error (SPC M3L3-S02) ↗ Beta & Power (SPC M3L3-S03) ↗ p-value (SPC M3L3-S04) ↗ Statistical vs Practical significance (SPC M3L3-S05) ↗",
+   "ttsCleanTh": "ลิงก์ตรงไปยังบทเรียนในหลักสูตร SPC_Training (เปิดหลักสูตรอื่น) H0 / H1 (SPC M3L3-S01) ↗ Alpha Type I error (SPC M3L3-S02) ↗ Beta & Power (SPC M3L3-S03) ↗ p-value (SPC M3L3-S04) ↗ Statistical vs Practical significance (SPC M3L3-S05) ↗",
    "seconds": 19,
    "audioId": "AUD-H3-04",
    "audioFile": "/audio/h3/AUD-H3-04.mp3"
