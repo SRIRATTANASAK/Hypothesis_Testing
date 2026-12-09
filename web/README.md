@@ -1,6 +1,6 @@
 # web — เว็บหลักสูตร Hypothesis Testing (Astro 5 + React 19 + TypeScript)
 
-เว็บ static เรียน Manufacturing Hypothesis Testing 6 โมดูล (H1–H6) · ไม่มี backend · ไม่มีคีย์/ค่าบริการในนี้
+เว็บ static เรียน Manufacturing Hypothesis Testing 6 โมดูล (H1–H6) · ธีมเข้ม slate-950 + ฟอนต์ Noto Sans Thai ร่วมหน้าตากับ SPC_Training · ไม่มี backend · ไม่มีคีย์/ค่าบริการในนี้
 
 ## คำสั่งที่ใช้
 

@@ -1,23 +1,25 @@
 ---
-import '@fontsource/ibm-plex-sans-thai/400.css';
-import '@fontsource/ibm-plex-sans-thai/600.css';
-import '@fontsource/ibm-plex-sans/400.css';
-import '@fontsource/ibm-plex-sans/600.css';
+import '@fontsource/noto-sans-thai/400.css';
+import '@fontsource/noto-sans-thai/500.css';
+import '@fontsource/noto-sans-thai/600.css';
+import '@fontsource/noto-sans-thai/700.css';
+import '@fontsource/noto-sans-thai/800.css';
 import '../styles/global.css';
-import { withBase } from '../lib/urls';
+import { modulePath, withBase } from '../lib/urls';
 
 interface Props {
   title: string;
   description?: string;
 }
 
-const { title, description = 'หลักสูตร Hypothesis Testing สำหรับวิศวกรโรงงาน: variation → probability → p-value → t-test → paired t → ANOVA' } = Astro.props;
+const {
+  title,
+  description = 'หลักสูตร Hypothesis Testing สำหรับวิศวกรโรงงาน: variation → probability → p-value → t-test → paired t → ANOVA',
+} = Astro.props;
 
-const nav = [
-  { href: withBase('/'), label: 'หน้าแรก' },
-  { href: withBase('/path'), label: 'แผนการเรียน' },
-];
 const currentPath = Astro.url.pathname.replace(/\/$/, '');
+const pathHref = withBase('/path');
+const h1Href = modulePath('h1');
 ---
 
 <!doctype html>
@@ -32,57 +34,59 @@ const currentPath = Astro.url.pathname.replace(/\/$/, '');
     <meta property="og:description" content={description} />
     <meta property="og:type" content="website" />
   </head>
-  <body class="min-h-screen">
-    <a
-      href="#main"
-      class="sr-only focus:not-sr-only focus:absolute focus:left-4 focus:top-4 focus:z-50 focus:rounded-lg focus:bg-sky-700 focus:px-4 focus:py-2 focus:text-white"
-    >
-      ข้ามไปเนื้อหาหลัก
-    </a>
-    <header class="no-print border-b border-slate-200 bg-white">
-      <div class="mx-auto flex max-w-5xl flex-wrap items-center justify-between gap-3 px-4 py-3">
-        <a href={withBase('/')} class="text-base font-semibold text-slate-900">
-          Hypothesis Testing <span class="text-sky-700">for Manufacturing</span>
-        </a>
-        <nav aria-label="เมนูหลัก">
-          <ul class="flex items-center gap-1 text-sm">
-            {
-              nav.map((item) => {
-                const active = currentPath === item.href.replace(/\/$/, '');
-                return (
-                  <li>
-                    <a
-                      href={item.href}
-                      aria-current={active ? 'page' : undefined}
-                      class:list={[
-                        'rounded-lg px-3 py-2',
-                        active ? 'bg-sky-50 font-semibold text-sky-800' : 'text-slate-600 hover:bg-slate-50',
-                      ]}
-                    >
-                      {item.label}
-                    </a>
-                  </li>
-                );
-              })
-            }
-          </ul>
-        </nav>
-      </div>
-    </header>
-    <main id="main" class="mx-auto max-w-5xl px-4 py-8">
-      <slot />
-    </main>
-    <footer class="no-print mt-12 border-t border-slate-200 bg-white">
-      <div class="mx-auto max-w-5xl px-4 py-6 text-sm text-slate-500">
-        <p>หลักสูตร Hypothesis Testing 6 โมดูล (H1–H6) · เรียนในเบราว์เซอร์ ไม่ต้องติดตั้งโปรแกรม · ไม่มีค่าใช้จ่าย</p>
-        <p class="mt-1">
-          หลักสูตรต่อยอด:
-          <a class="text-sky-700 underline" href="https://github.com/SRIRATTANASAK/DOE_Training">
-            หลักสูตรออกแบบการทดลอง (Design of Experiments)
+  <body class="min-h-screen bg-slate-950 text-slate-100 antialiased">
+    <div class="min-h-screen bg-slate-950 text-white">
+      <a
+        href="#main"
+        class="sr-only focus:not-sr-only focus:absolute focus:left-4 focus:top-4 focus:z-50 focus:rounded-lg focus:bg-sky-600 focus:px-4 focus:py-2 focus:text-white"
+      >
+        ข้ามไปเนื้อหาหลัก
+      </a>
+      <header class="no-print sticky top-0 z-20 border-b border-slate-800 bg-slate-900/90 backdrop-blur">
+        <div class="mx-auto flex max-w-7xl items-center justify-between gap-2 px-4 py-3">
+          <a href={withBase('/')} class="flex items-center gap-3 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-sky-500">
+            <span class="rounded-lg bg-sky-600 px-3 py-1 text-xs font-extrabold tracking-wider text-white">
+              HYPOTHESIS TESTING
+            </span>
+            <span class="hidden text-sm font-semibold text-slate-300 sm:inline">
+              SRIRATTANASAK Manufacturing Academy
+            </span>
           </a>
-        </p>
-        <p class="mt-1">สถานะ: กำลังสร้าง (เฟส 0 เสร็จแล้ว · บทเรียนเต็มอยู่ในเฟส 2–5)</p>
-      </div>
-    </footer>
+          <nav aria-label="เมนูหลัก" class="flex items-center gap-2">
+            <a
+              href={pathHref}
+              aria-current={currentPath === pathHref.replace(/\/$/, '') ? 'page' : undefined}
+              class="inline-flex min-h-11 items-center rounded-lg bg-sky-600 px-3.5 py-2 text-xs font-semibold text-white hover:bg-sky-500 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-sky-500 sm:text-sm"
+            >
+              แผนการเรียน
+            </a>
+            <a
+              href={h1Href}
+              aria-current={currentPath === h1Href.replace(/\/$/, '') ? 'page' : undefined}
+              class="inline-flex min-h-11 items-center rounded-lg bg-amber-500 px-3.5 py-2 text-xs font-bold text-slate-950 hover:bg-amber-400 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-amber-500 sm:text-sm"
+            >
+              เริ่ม H1
+            </a>
+          </nav>
+        </div>
+      </header>
+      <main id="main" class="mx-auto max-w-7xl px-4 py-6 sm:py-8">
+        <slot />
+      </main>
+      <footer class="no-print mt-12 border-t border-slate-800 bg-slate-950">
+        <div class="mx-auto max-w-7xl px-4 py-6 text-xs text-slate-400">
+          <p>
+            หลักสูตร Hypothesis Testing 6 โมดูล (H1–H6) · ปูพื้นฐานสถิติโรงงานตั้งแต่ Variation ถึง ANOVA, CRD, RCBD · เรียนในเบราว์เซอร์ ไม่ต้องติดตั้งโปรแกรม
+          </p>
+          <p class="mt-1">
+            หลักสูตรต่อยอด:
+            <a class="text-sky-400 underline hover:text-sky-300" href="https://github.com/SRIRATTANASAK/DOE_Training">
+              หลักสูตรออกแบบการทดลอง (Design of Experiments)
+            </a>
+          </p>
+          <p class="mt-1">สถานะ: กำลังสร้าง (เฟส 0 เสร็จแล้ว · บทเรียนเต็มอยู่ในเฟส 2–5)</p>
+        </div>
+      </footer>
+    </div>
   </body>
 </html>

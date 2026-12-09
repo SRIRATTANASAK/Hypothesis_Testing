@@ -1,118 +1,228 @@
 ---
 import Layout from '../layouts/Layout.astro';
-import ProgressPanel from '../components/ProgressPanel';
-import Quiz from '../components/Quiz';
-import { MODULES, OUTCOMES, TOTAL_LESSONS, TOTAL_SIMS, QUIZ_TOTAL, ALL_LESSONS, TOTAL_HOURS, LESSON_HOURS } from '../lib/course';
-import { withBase } from '../lib/urls';
+import {
+  MODULES,
+  OUTCOMES,
+  TOTAL_LESSONS,
+  QUIZ_TOTAL,
+  TOTAL_HOURS,
+} from '../lib/course';
+import { modulePath, withBase } from '../lib/urls';
 
-const demoQuestions = [
-  {
-    id: 'q-pvalue',
-    question: 'p-value = 0.03 หมายถึงอะไร',
-    choices: [
-      'ความน่าจะเป็นที่สมมติฐานว่าง (H0) เป็นจริง เท่ากับ 3%',
-      'ถ้า H0 เป็นจริง ความน่าจะเป็นการเห็นข้อมูลสุดขั้วเท่านี้หรือกว่านี้ ≈ 3%',
-      'มีตัวอย่างผิด 3% ในชุดข้อมูล',
-      'ขนาด effect คือ 3% ของค่าเฉลี่ย',
-    ],
-    answer: 1,
-    why: 'p-value คือความน่าจะเป็นของข้อมูล (หรือข้อมูลที่สุดขั้วกว่า) ภายใต้สมมติฐานว่า H0 จริง ไม่ใช่ความน่าจะเป็นที่ H0 จริง และไม่ใช่ขนาด effect',
-  },
-];
-
-const panelModules = MODULES.map((m) => ({
-  id: m.id,
-  code: m.code,
-  title: m.title,
-  lessonIds: m.lessons.map((l) => l.id),
-}));
+const moduleEnSubtitles: Record<string, string> = {
+  H1: 'Variation & Cost of Poor Quality',
+  H2: 'Probability & Distributions',
+  H3: 'Hypothesis Testing & p-value',
+  H4: '2-Sample t-Test & CI',
+  H5: 'Paired t-Test',
+  H6: 'ANOVA · CRD · RCBD',
+};
 ---
 
 <Layout title="หลักสูตร Hypothesis Testing สำหรับวิศวกรโรงงาน">
-  <section class="rounded-2xl bg-white p-6 shadow-sm ring-1 ring-slate-200 sm:p-8">
-    <p class="text-sm font-semibold uppercase tracking-wide text-sky-700">หลักสูตรออนไลน์ · ฟรี</p>
-    <h1 class="mt-2 text-3xl font-bold leading-tight text-slate-900 sm:text-4xl">
-      Manufacturing Hypothesis Testing
-    </h1>
-    <p class="mt-3 max-w-2xl text-slate-600">
-      จากความผันผวน (<span lang="en">Variation</span>) ถึง <span lang="en">ANOVA</span> —
-      เรียนด้วยข้อมูลไลน์ประกอบชิ้นงานจริง เล่นตัวจำลองในเบราว์เซอร์ เพื่อแยกเหตุบังเอิญออกจากความต่างจริง
-    </p>
-    <dl class="mt-6 grid grid-cols-2 gap-3 sm:grid-cols-4">
-      <div class="rounded-xl bg-slate-50 p-4">
-        <dt class="text-xs text-slate-500">โมดูล</dt>
-        <dd class="text-2xl font-semibold text-slate-900">{MODULES.length}</dd>
+  <section class="rounded-2xl border border-slate-800 bg-slate-900 p-5 shadow-lg sm:p-6">
+    <div class="grid items-center gap-6 lg:grid-cols-12">
+      <div class="lg:col-span-8">
+        <div class="flex flex-wrap items-center gap-2">
+          <span class="rounded-full bg-sky-600/20 px-3 py-1 text-xs font-semibold text-sky-300 ring-1 ring-sky-500/40">
+            Curriculum Hub • {MODULES.length} Modules ({TOTAL_LESSONS} Lessons)
+          </span>
+          <span class="rounded-full bg-amber-500/15 px-3 py-1 text-xs font-semibold text-amber-300 ring-1 ring-amber-500/40">
+            หลักสูตรพื้นฐานสำหรับวิศวกรโรงงาน
+          </span>
+        </div>
+        <h1 class="mt-3 text-2xl font-extrabold tracking-tight text-white sm:text-3xl">
+          Hypothesis Testing &amp; Manufacturing Statistics
+        </h1>
+        <p class="mt-2 max-w-2xl text-sm leading-relaxed text-slate-300">
+          เรียนรู้สถิติโรงงานตั้งแต่ความผันผวน (Variation) ความน่าจะเป็น การอ่าน p-value อย่างถูกต้อง
+          ไปจนถึง 2-Sample t, Paired t และ ANOVA ด้วยข้อมูลไลน์ประกอบชิ้นงานจริงในเบราว์เซอร์
+        </p>
+        <div class="mt-5 flex flex-wrap items-center gap-3">
+          <a
+            href={modulePath('h1')}
+            class="inline-flex min-h-11 items-center rounded-xl bg-sky-600 px-5 py-2.5 text-sm font-semibold text-white hover:bg-sky-500 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-sky-500"
+          >
+            เริ่มเรียน H1 (1.1)
+          </a>
+          <a
+            href={withBase('/path')}
+            class="inline-flex min-h-11 items-center rounded-xl bg-amber-500 px-5 py-2.5 text-sm font-bold text-slate-950 hover:bg-amber-400 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-amber-500"
+          >
+            ดูแผนการเรียน
+          </a>
+        </div>
       </div>
-      <div class="rounded-xl bg-slate-50 p-4">
-        <dt class="text-xs text-slate-500">บทเรียน</dt>
-        <dd class="text-2xl font-semibold text-slate-900">{TOTAL_LESSONS}</dd>
+
+      <div class="lg:col-span-4">
+        <div class="max-h-48 overflow-hidden rounded-xl border border-slate-700 bg-slate-950 p-3">
+          <svg
+            viewBox="0 0 360 160"
+            class="h-40 w-full"
+            role="img"
+            aria-labelledby="hero-svg-title"
+          >
+            <title id="hero-svg-title" lang="th">
+              แผนภาพไลน์ผลิตและเส้นโค้งการแจกแจงปกติสำหรับทดสอบสมมติฐาน
+            </title>
+            <rect x="0" y="0" width="360" height="160" fill="#020617" rx="8" />
+            <line x1="20" y1="130" x2="340" y2="130" stroke="#334155" stroke-width="2" />
+            <line x1="180" y1="22" x2="180" y2="130" stroke="#475569" stroke-dasharray="4 4" stroke-width="1.5" />
+            <path
+              d="M 28 128 C 75 128, 105 95, 130 58 C 150 28, 165 24, 180 24 C 195 24, 210 28, 230 58 C 255 95, 285 128, 332 128"
+              fill="none"
+              stroke="#0ea5e9"
+              stroke-width="3"
+            />
+            <path
+              d="M 255 95 C 275 118, 300 128, 332 128 L 255 128 Z"
+              fill="#f59e0b"
+              fill-opacity="0.45"
+            />
+            <circle cx="180" cy="24" r="4" fill="#0ea5e9" />
+            <circle cx="272" cy="112" r="4" fill="#f59e0b" />
+            <text x="24" y="24" fill="#94a3b8" font-size="11" font-family="sans-serif">
+              Process Distribution · α = 0.05
+            </text>
+            <text x="258" y="146" fill="#fbbf24" font-size="10" font-family="sans-serif">
+              p-value tail
+            </text>
+          </svg>
+        </div>
       </div>
-      <div class="rounded-xl bg-slate-50 p-4">
-        <dt class="text-xs text-slate-500">เวลาเรียน</dt>
-        <dd class="text-2xl font-semibold text-slate-900">≈{TOTAL_HOURS} ชม.</dd>
-        <dd class="mt-1 text-xs text-slate-500">บทเรียน {LESSON_HOURS} + แบบฝึกหัด</dd>
+    </div>
+  </section>
+
+  <section class="mt-6" aria-label="สรุปโครงสร้างหลักสูตร">
+    <dl class="grid grid-cols-2 gap-3 lg:grid-cols-4">
+      <div class="rounded-xl border border-slate-800 bg-slate-900 p-4">
+        <dt class="text-xs text-slate-400">โมดูล</dt>
+        <dd class="mt-1 text-xl font-extrabold text-white">{MODULES.length} โมดูล</dd>
       </div>
-      <div class="rounded-xl bg-slate-50 p-4">
-        <dt class="text-xs text-slate-500">ตัวจำลอง</dt>
-        <dd class="text-2xl font-semibold text-slate-900">{TOTAL_SIMS}</dd>
+      <div class="rounded-xl border border-slate-800 bg-slate-900 p-4">
+        <dt class="text-xs text-slate-400">บทเรียน</dt>
+        <dd class="mt-1 text-xl font-extrabold text-white">{TOTAL_LESSONS} บท</dd>
+      </div>
+      <div class="rounded-xl border border-slate-800 bg-slate-900 p-4">
+        <dt class="text-xs text-slate-400">แบบทดสอบ</dt>
+        <dd class="mt-1 text-xl font-extrabold text-white">{QUIZ_TOTAL} ข้อ</dd>
+      </div>
+      <div class="rounded-xl border border-slate-800 bg-slate-900 p-4">
+        <dt class="text-xs text-slate-400">เวลาเรียนรวม</dt>
+        <dd class="mt-1 text-xl font-extrabold text-white">{TOTAL_HOURS} ชั่วโมง</dd>
       </div>
     </dl>
-    <div class="mt-6 flex flex-wrap items-center gap-3">
-      <a
-        href={withBase('/path')}
-        class="rounded-xl bg-sky-700 px-5 py-3 text-sm font-semibold text-white hover:bg-sky-800 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-sky-700"
-      >
-        เริ่มเรียน
+  </section>
+
+  <section class="mt-8" aria-labelledby="modules-heading">
+    <div class="flex items-baseline justify-between gap-2">
+      <h2 id="modules-heading" class="text-lg font-extrabold text-white sm:text-xl">
+        โมดูลทั้งหมด ({MODULES.length} โมดูล)
+      </h2>
+      <a href={withBase('/path')} class="text-xs font-semibold text-sky-400 hover:text-sky-300">
+        ดูแผนการเรียนทั้งหมด →
       </a>
     </div>
-    <p class="mt-4 text-sm text-slate-500">
-      เหมาะกับวิศวกรกระบวนการ/คุณภาพและหัวหน้าไลน์ ·
-      มี {QUIZ_TOTAL} ข้อเช็กความเข้าใจ · ไม่ต้องติดตั้งโปรแกรม ไม่มีค่าใช้จ่าย
-    </p>
+    <div class="mt-4 grid grid-cols-1 gap-4 md:grid-cols-2 lg:grid-cols-3">
+      {
+        MODULES.map((m) => {
+          const firstLesson = m.lessons[0]?.id ?? '';
+          const lessonIdsJson = JSON.stringify(m.lessons.map((l) => l.id));
+          return (
+            <article
+              data-module-card={m.code}
+              data-lesson-ids={lessonIdsJson}
+              class="flex flex-col justify-between rounded-2xl border border-slate-800 bg-slate-900 p-5 transition-colors"
+            >
+              <div>
+                <div class="flex flex-wrap items-center justify-between gap-2">
+                  <div class="flex items-center gap-2">
+                    <span class="rounded-md bg-sky-600 px-2.5 py-0.5 text-xs font-extrabold text-white">
+                      {m.code}
+                    </span>
+                    <span class="rounded-md bg-slate-800 px-2 py-0.5 text-xs font-medium text-slate-300">
+                      {m.lessons.length} บท
+                    </span>
+                  </div>
+                  <span class="rounded-md border border-slate-700 bg-slate-800 px-2.5 py-0.5 text-xs font-semibold text-amber-300">
+                    กำลังสร้าง
+                  </span>
+                </div>
+                <h3 class="mt-3 text-base font-extrabold text-white">{m.title}</h3>
+                <p class="mt-0.5 text-xs font-medium text-sky-300">{moduleEnSubtitles[m.code] ?? m.code}</p>
+                <p class="mt-2 text-xs leading-relaxed text-slate-300">{m.goal}</p>
+              </div>
+
+              <div class="mt-4">
+                <div class="flex items-center justify-between text-xs text-slate-300">
+                  <span data-progress-label>ความคืบหน้า: 0/{m.lessons.length} บท</span>
+                  <span>{m.minutes} นาที</span>
+                </div>
+                <div class="mt-1.5 h-1.5 w-full overflow-hidden rounded-full bg-slate-800">
+                  <div data-progress-bar class="h-full rounded-full bg-sky-500" style="width: 0%" />
+                </div>
+                <div class="mt-4 grid grid-cols-2 gap-2">
+                  <a
+                    href={modulePath(m.slug)}
+                    class="inline-flex min-h-11 items-center justify-center rounded-xl bg-sky-600 px-3 py-2 text-xs font-semibold text-white hover:bg-sky-500 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-sky-500"
+                  >
+                    เริ่มเรียน
+                  </a>
+                  <a
+                    href={modulePath(m.slug, firstLesson)}
+                    class="inline-flex min-h-11 items-center justify-center rounded-xl border border-slate-700 bg-slate-800 px-3 py-2 text-xs font-semibold text-slate-200 hover:bg-slate-700 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-sky-500"
+                  >
+                    ดูรายละเอียด
+                  </a>
+                </div>
+              </div>
+            </article>
+          );
+        })
+      }
+    </div>
   </section>
 
   <section class="mt-8" aria-labelledby="outcomes">
-    <h2 id="outcomes" class="text-xl font-semibold text-slate-900">เรียนจบแล้วทำอะไรได้ (5 ข้อ)</h2>
-    <ul class="mt-3 grid gap-3 sm:grid-cols-2">
+    <h2 id="outcomes" class="text-lg font-extrabold text-white sm:text-xl">
+      เรียนจบแล้วทำอะไรได้ (5 ข้อ)
+    </h2>
+    <ul class="mt-3 grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
       {
         OUTCOMES.map((o) => (
-          <li class="rounded-xl border border-slate-200 bg-white p-4">
-            <p class="text-xs font-semibold text-sky-700">{o.code}</p>
-            <p class="mt-1 text-sm font-medium text-slate-900">{o.text}</p>
-            <p class="mt-1 text-xs text-slate-500">วัดที่: {o.where}</p>
+          <li class="rounded-xl border border-slate-800 bg-slate-900 p-4">
+            <p class="text-xs font-bold text-sky-300">{o.code}</p>
+            <p class="mt-1 text-sm font-medium text-white">{o.text}</p>
+            <p class="mt-1 text-xs text-slate-400">วัดที่: {o.where}</p>
           </li>
         ))
       }
     </ul>
   </section>
 
-  <section class="mt-8" aria-labelledby="progress">
-    <h2 id="progress" class="text-xl font-semibold text-slate-900">ความคืบหน้าของคุณ</h2>
-    <div class="mt-3">
-      <ProgressPanel
-        client:load
-        lessonIds={ALL_LESSONS.map((l) => l.id)}
-        modules={panelModules}
-      />
-    </div>
-  </section>
-
-  <section class="mt-8" aria-labelledby="quiz-demo">
-    <h2 id="quiz-demo" class="text-xl font-semibold text-slate-900">ตัวอย่างข้อเช็กความเข้าใจ</h2>
-    <p class="mt-1 text-sm text-slate-600">
-      ระบบ quiz ใช้ได้จริงแล้ว — คะแนนเก็บในเครื่องผู้เรียน (ตัวอย่าง 1 ข้อ)
-    </p>
-    <div class="mt-3">
-      <Quiz client:load lessonId="demo" questions={demoQuestions} />
-    </div>
-  </section>
-
-  <section class="mt-8" aria-labelledby="scope">
-    <h2 id="scope" class="text-xl font-semibold text-slate-900">ขอบเขตของหลักสูตร</h2>
-    <ul class="mt-2 list-disc space-y-1 pl-5 text-sm text-slate-600">
-      <li>ปูพื้นฐานสถิติโรงงานตั้งแต่ความผันผวน (<span lang="en">Variation</span>) จนถึง <span lang="en">ANOVA, CRD, RCBD</span></li>
-      <li>การออกแบบการทดลองขั้นสูง (<span lang="en">Multi-factor Experiment Design, RSM</span>) อยู่ในหลักสูตรต่อยอดแยกต่างหาก</li>
-      <li>ไม่ต้องใช้ซอฟต์แวร์สถิติเสียเงิน — คำนวณในหน้าเว็บและ notebook เสริม</li>
-    </ul>
-  </section>
+  <script>
+    try {
+      const raw = localStorage.getItem('ht-training:v1');
+      if (raw) {
+        const parsed = JSON.parse(raw);
+        const doneSet = new Set(Array.isArray(parsed?.lessons) ? parsed.lessons : []);
+        document.querySelectorAll('[data-module-card]').forEach((card) => {
+          const ids = JSON.parse(card.getAttribute('data-lesson-ids') || '[]') as string[];
+          const done = ids.filter((id: string) => doneSet.has(id)).length;
+          const total = ids.length;
+          const pct = total > 0 ? Math.round((done / total) * 100) : 0;
+          const label = card.querySelector('[data-progress-label]');
+          const bar = card.querySelector('[data-progress-bar]');
+          if (label) label.textContent = `ความคืบหน้า: ${done}/${total} บท`;
+          if (bar) bar.setAttribute('style', `width: ${pct}%`);
+          if (done > 0) {
+            card.classList.remove('border-slate-800');
+            card.classList.add('border-sky-500/60');
+          }
+        });
+      }
+    } catch {
+      // Ignore storage errors
+    }
+  </script>
 </Layout>
