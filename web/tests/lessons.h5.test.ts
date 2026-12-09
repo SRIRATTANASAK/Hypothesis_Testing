@@ -28,10 +28,11 @@ describe('lessons/h5.ts — Round 2 full content, quiz & guards', () => {
     }
   });
 
-  it('has quiz counts 5/5 with valid single-answer items and non-empty explanations', () => {
+  it('has quiz counts 5/5 with valid single-answer items, spread positions, and non-empty explanations', () => {
     expect(H5_LESSONS['h5-1'].quiz).toHaveLength(5);
     expect(H5_LESSONS['h5-2'].quiz).toHaveLength(5);
 
+    const answerPositions: number[] = [];
     for (const l of lessons) {
       for (const q of l.quiz) {
         expect(q.choices.length).toBeGreaterThanOrEqual(4);
@@ -39,8 +40,10 @@ describe('lessons/h5.ts — Round 2 full content, quiz & guards', () => {
         expect(q.answer).toBeGreaterThanOrEqual(0);
         expect(q.answer).toBeLessThan(q.choices.length);
         expect(q.why.trim().length).toBeGreaterThan(0);
+        answerPositions.push(q.answer);
       }
     }
+    expect(new Set(answerPositions).size).toBeGreaterThanOrEqual(3);
   });
 
   it('never contains forbidden strings across any text block', () => {
@@ -76,7 +79,8 @@ describe('lessons/h5.ts — Round 2 full content, quiz & guards', () => {
       w.p.toFixed(4),
       w.ci[0].toFixed(4),
       w.ci[1].toFixed(4),
-      '0.000001', // descriptive "น้อยกว่า 0.000001 (≈ 1.5e−9)"
+      '0.000001', // descriptive "น้อยกว่า 0.000001"
+      '0.000000', // prefix of p.p.toFixed(10) = "0.0000000015"
       '95',
       '0',
     ]);
