@@ -1,0 +1,604 @@
+/**
+ * Lesson player for the Hypothesis Testing course, laid out like the SPC and
+ * DOE courses: a bar across the top of the module page with the course name,
+ * the current screen title, the progress of the module, a contents drawer, a
+ * resources menu, the transport controls, the narration time bar and the
+ * caption line. Colours stay in the light DOE palette the owner prefers.
+ *
+ * The module pages are written as one long document, so the player groups the
+ * existing blocks into screens at runtime: the module goal first, then each
+ * lesson block (hook, objectives, concept, example, simulator, quiz). Nothing
+ * is restructured, so with JavaScript off the page still reads in full.
+ *
+ * The speech is not recorded yet, so playback runs a virtual clock with an
+ * estimated duration per screen; real files plug in through
+ * `<audio data-slide-audio="n">` and the same clock drives them.
+ */
+
+type Group = {
+  elements: HTMLElement[];
+  title: string;
+  caption: string;
+};
+
+const MODE_KEY = 'ht-deck-mode';
+const POS_KEY = (module: string) => `ht-deck:${module}`;
+const PLAYER_KEY = 'ht-deck-player';
+
+/** Narration pace used to estimate a screen duration until real audio exists. */
+const CHARS_PER_SECOND = 12;
+const MIN_SLIDE_SECONDS = 6;
+const MAX_SLIDE_SECONDS = 150;
+
+const SPEEDS = [1, 1.25, 1.5, 0.75];
+
+const SKIP = ['SCRIPT', 'STYLE', 'TEMPLATE', 'LINK'];
+
+function textOf(el: Element | null): string {
+  return (el?.textContent ?? '').replace(/\s+/g, ' ').trim();
+}
+
+/** One readable caption: the first sentences of the screen, capped for two lines. */
+function trimCaption(text: string): string {
+  const clean = text.replace(/\s+/g, ' ').trim();
+  if (clean.length <= 200) return clean;
+  const window = clean.slice(0, 200);
+  const cut = Math.max(
+    window.lastIndexOf('. '),
+    window.lastIndexOf('? '),
+    window.lastIndexOf('! '),
+    window.lastIndexOf(' — '),
+  );
+  return cut > 80 ? window.slice(0, cut + 1) : `${window.trimEnd()}…`;
+}
+
+function kids(el: Element): HTMLElement[] {
+  return (Array.from(el.children) as HTMLElement[]).filter((child) => !SKIP.includes(child.tagName));
+}
+
+/** Title of a block: its own heading, else the first heading inside it. */
+function titleOf(el: HTMLElement, fallback: string): string {
+  const own = el.matches('h1, h2, h3, h4') ? el : el.querySelector('h1, h2, h3, h4');
+  const bold = own ? null : el.querySelector('p.font-semibold, strong, p.font-bold');
+  const text = textOf(own) || textOf(bold);
+  return (text || textOf(el).slice(0, 60) || fallback).slice(0, 90);
+}
+
+function hasHeading(el: HTMLElement): boolean {
+  return el.matches('h1, h2, h3, h4') || !!el.querySelector('h1, h2, h3, h4');
+}
+
+/**
+ * Group the children of a wrapper into screens: a child with a heading starts a
+ * screen, and the children that follow it (a loose paragraph, for example) stay
+ * with that screen until the next heading.
+ */
+function chunk(el: HTMLElement): HTMLElement[][] {
+  const parts = kids(el);
+  const headed = parts.filter(hasHeading).length;
+  if (headed < 2) {
+    /* Recap pages are a stack of cards without headings: each card is a screen. */
+    const cards = parts.filter((part) => textOf(part).length > 60);
+    return cards.length >= 2 && cards.length === parts.length ? parts.map((part) => [part]) : [parts];
+  }
+  const chunks: HTMLElement[][] = [];
+  for (const part of parts) {
+    if (hasHeading(part) || chunks.length === 0) chunks.push([part]);
+    else chunks[chunks.length - 1]!.push(part);
+  }
+  return chunks;
+}
+
+function buildGroups(deck: HTMLElement): Group[] {
+  const groups: Group[] = [];
+  const push = (elements: HTMLElement[], title?: string) => {
+    const list = elements.filter((el) => el.tagName !== 'SCRIPT' && el.tagName !== 'STYLE');
+    if (list.length === 0) return;
+    const text = list.map((el) => textOf(el)).join(' ');
+    if (!text) return;
+    groups.push({
+      elements: list,
+      title: title ?? titleOf(list[0]!, 'เนื้อหา'),
+      caption: trimCaption(text),
+    });
+  };
+
+  const children = kids(deck);
+  const intro: HTMLElement[] = [];
+  const body: HTMLElement[] = [];
+  for (const child of children) {
+    if (body.length === 0 && intro.length === 0 && child.tagName === 'P') intro.push(child);
+    else body.push(child);
+  }
+  push(intro, 'เริ่มบทเรียน');
+
+  const addArticle = (article: HTMLElement) => {
+    const parts = kids(article);
+    const head = parts[0] && !parts[0].matches('section') && !!parts[0].querySelector('h2') ? parts[0] : null;
+    const blocks = parts.filter((part) => part !== head);
+    let first = true;
+    for (const block of blocks) {
+      const screens = block.matches('section') || block.tagName === 'ASTRO-ISLAND' ? [[block]] : chunk(block);
+      for (const screen of screens) {
+        const elements = first && head ? [head, ...screen] : screen;
+        push(elements);
+        first = false;
+      }
+    }
+    if (first) push([article]);
+  };
+
+  for (const el of body) {
+    if (el.tagName === 'ARTICLE') {
+      addArticle(el);
+      continue;
+    }
+    const articles = Array.from(el.children).filter((child) => child.tagName === 'ARTICLE') as HTMLElement[];
+    if (articles.length > 0) {
+      articles.forEach(addArticle);
+      continue;
+    }
+    for (const part of chunk(el)) push(part);
+  }
+
+  return groups;
+}
+
+function secondsFor(group: Group): number {
+  const raw = group.caption.length / CHARS_PER_SECOND;
+  return Math.max(MIN_SLIDE_SECONDS, Math.min(MAX_SLIDE_SECONDS, Math.round(raw)));
+}
+
+function clock(seconds: number): string {
+  const s = Math.max(0, Math.round(seconds || 0));
+  return `${Math.floor(s / 60)}:${String(s % 60).padStart(2, '0')}`;
+}
+
+declare global {
+  interface Window {
+    __htDeckInit?: boolean;
+  }
+}
+
+export function initDeck() {
+  if (window.__htDeckInit) return;
+  const deck = document.querySelector<HTMLElement>('[data-deck]');
+  if (!deck) return;
+  window.__htDeckInit = true;
+  document.querySelectorAll('#lesson-player').forEach((el) => el.remove());
+
+  const moduleId = deck.dataset.deck ?? '';
+  const groups = buildGroups(deck);
+  if (groups.length < 2) return;
+
+  /* Wrappers between the deck and its screens: hidden again when every child is
+     hidden, so an empty card outline never stays on the page. */
+  const depthOf = (el: HTMLElement) => {
+    let d = 0;
+    let p = el.parentElement;
+    while (p) {
+      d += 1;
+      p = p.parentElement;
+    }
+    return d;
+  };
+  const wrappers = new Set<HTMLElement>();
+  for (const group of groups) {
+    for (const el of group.elements) {
+      let parent = el.parentElement;
+      while (parent && parent !== deck) {
+        wrappers.add(parent);
+        parent = parent.parentElement;
+      }
+    }
+  }
+  const wrappersDeepFirst = [...wrappers].sort((a, b) => depthOf(b) - depthOf(a));
+
+  const heading = textOf(document.querySelector('h1'));
+  const codeMatch = heading.match(/\bH\d\b/);
+  const moduleCode = codeMatch ? codeMatch[0] : moduleId.toUpperCase();
+  const base = import.meta.env.BASE_URL.endsWith('/') ? import.meta.env.BASE_URL : `${import.meta.env.BASE_URL}/`;
+
+  /* ------------------------------------------------------------- player UI */
+  const player = document.createElement('header');
+  player.id = 'lesson-player';
+  player.className = 'lp no-print';
+  player.setAttribute('aria-label', 'เครื่องเล่นบทเรียน');
+  player.innerHTML = `
+    <div class="lp-head">
+      <div class="lp-inner">
+        <a class="lp-brand" href="${base}">Hypothesis <span>Testing</span></a>
+        <span class="lp-sep" aria-hidden="true">|</span>
+        <span class="lp-code">${moduleCode ? `โมดูล ${moduleCode}` : ''}</span>
+        <span class="lp-title" data-lp-title></span>
+        <span class="lp-hint" data-lp-nosound>ยังไม่มีไฟล์เสียง</span>
+        <div class="lp-spacer"></div>
+        <div class="lp-progress" role="group" aria-label="ความคืบหน้าของบทเรียน">
+          <div class="lp-progress-track"><div class="lp-progress-fill" data-lp-fill></div></div>
+          <span class="lp-progress-count"><span data-lp-count>1 / 1</span></span>
+        </div>
+        <button type="button" class="lp-btn" data-lp-toc aria-expanded="false">☰ สารบัญ</button>
+        <button type="button" class="lp-btn" data-lp-res aria-expanded="false">Resources</button>
+      </div>
+    </div>
+
+    <div class="lp-controls">
+      <div class="lp-inner">
+        <button type="button" class="lp-play" data-lp-play aria-label="เล่นเสียงบรรยาย">
+          <span data-lp-icon>▶</span>
+        </button>
+        <span class="lp-dur" data-lp-dur>(0:06)</span>
+        <span class="lp-sep" aria-hidden="true"></span>
+        <button type="button" class="lp-mini" data-lp-back aria-label="ถอยหลัง 10 วินาที">«10</button>
+        <button type="button" class="lp-mini" data-lp-fwd aria-label="ไปข้างหน้า 10 วินาที">10»</button>
+        <button type="button" class="lp-mini" data-lp-restart aria-label="เริ่มใหม่">⟲</button>
+        <button type="button" class="lp-mini lp-mute" data-lp-mute aria-label="ปิดเสียง">🔊</button>
+        <input type="range" class="lp-vol" data-lp-vol min="0" max="100" step="5" value="80" aria-label="ระดับเสียง" />
+        <span class="lp-volnum" data-lp-volnum>80%</span>
+        <div class="lp-spacer"></div>
+        <button type="button" class="lp-btn" data-lp-auto aria-pressed="true">AUTO ON</button>
+        <button type="button" class="lp-btn" data-lp-speed aria-label="ความเร็วการเล่น">1x</button>
+        <button type="button" class="lp-btn" data-lp-mode>อ่านแบบยาว</button>
+        <button type="button" class="lp-btn" data-lp-cc aria-pressed="true">CC ON</button>
+      </div>
+    </div>
+
+    <div class="lp-seek">
+      <div class="lp-inner">
+        <button type="button" class="lp-mini" data-lp-prev aria-label="หน้าก่อนหน้า">‹</button>
+        <input type="range" class="lp-range" data-lp-range min="0" max="1000" value="0" aria-label="ตำแหน่งการบรรยาย" />
+        <button type="button" class="lp-mini" data-lp-next aria-label="หน้าถัดไป">›</button>
+        <span class="lp-time" data-lp-time>0:00 / 0:06</span>
+      </div>
+    </div>
+
+    <div class="lp-cc" data-lp-ccbox>
+      <div class="lp-inner">
+        <p class="lp-cc-text" data-lp-cctext aria-live="polite"></p>
+      </div>
+    </div>
+
+    <div class="lp-panel" data-panel-toc hidden>
+      <div class="lp-inner lp-panel-inner">
+        <div class="lp-panel-col">
+          <p class="lp-panel-title">หน้าย่อยของโมดูลนี้ (${groups.length})</p>
+          <ol class="lp-toc" data-lp-toc-list></ol>
+        </div>
+        <div class="lp-panel-col">
+          <p class="lp-panel-title">หลักสูตร</p>
+          <ul class="lp-links">
+            <li><a href="${base}">หน้าแรก</a></li>
+            <li><a href="${base}path/">แผนการเรียน H1–H6</a></li>
+            <li><a href="https://srirattanasak.github.io/DOE_Training/">หลักสูตร DOE Training</a></li>
+            <li><a href="https://srirattanasak.github.io/SPC_Training/">หลักสูตร SPC Training</a></li>
+          </ul>
+        </div>
+      </div>
+    </div>
+
+    <div class="lp-panel" data-panel-res hidden>
+      <div class="lp-inner lp-panel-inner">
+        <div class="lp-panel-col">
+          <p class="lp-panel-title">ไปที่อื่น</p>
+          <ul class="lp-links">
+            <li><a href="${base}path/">ลำดับการเรียนที่แนะนำ</a></li>
+            <li><a href="https://srirattanasak.github.io/DOE_Training/plan-sheet/">ใบวางแผนการทดลอง (DOE)</a></li>
+            <li><a href="https://srirattanasak.github.io/DOE_Training/glossary/">คำศัพท์และตัวย่อ (DOE)</a></li>
+            <li><a href="https://srirattanasak.github.io/DOE_Training/certificate/">ใบประกาศ (DOE)</a></li>
+          </ul>
+        </div>
+        <div class="lp-panel-col">
+          <p class="lp-panel-title">ปุ่มลัด</p>
+          <ul class="lp-links">
+            <li>← → เปลี่ยนหน้า</li>
+            <li>PageUp / PageDown เปลี่ยนหน้า</li>
+            <li>Home / End ไปหน้าแรก–หน้าสุดท้าย</li>
+            <li>ลิงก์ <code>#s3</code> เปิดตรงหน้าที่ต้องการได้</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  `.trim();
+  document.body.prepend(player);
+  document.body.classList.add('deck-active');
+
+  const $ = <T extends HTMLElement>(sel: string) => player.querySelector<T>(sel)!;
+  const playButton = $<HTMLButtonElement>('[data-lp-play]');
+  const icon = $<HTMLElement>('[data-lp-icon]');
+  const durEl = $<HTMLElement>('[data-lp-dur]');
+  const titleEl = $<HTMLElement>('[data-lp-title]');
+  const noSound = $<HTMLElement>('[data-lp-nosound]');
+  const progressFill = $<HTMLElement>('[data-lp-fill]');
+  const countEl = $<HTMLElement>('[data-lp-count]');
+  const tocBtn = $<HTMLButtonElement>('[data-lp-toc]');
+  const resBtn = $<HTMLButtonElement>('[data-lp-res]');
+  const tocPanel = $<HTMLElement>('[data-panel-toc]');
+  const resPanel = $<HTMLElement>('[data-panel-res]');
+  const tocList = $<HTMLElement>('[data-lp-toc-list]');
+  const muteBtn = $<HTMLButtonElement>('[data-lp-mute]');
+  const volRange = $<HTMLInputElement>('[data-lp-vol]');
+  const volNum = $<HTMLElement>('[data-lp-volnum]');
+  const autoBtn = $<HTMLButtonElement>('[data-lp-auto]');
+  const speedBtn = $<HTMLButtonElement>('[data-lp-speed]');
+  const ccBtn = $<HTMLButtonElement>('[data-lp-cc]');
+  const modeBtn = $<HTMLButtonElement>('[data-lp-mode]');
+  const backBtn = $<HTMLButtonElement>('[data-lp-back]');
+  const fwdBtn = $<HTMLButtonElement>('[data-lp-fwd]');
+  const restartBtn = $<HTMLButtonElement>('[data-lp-restart]');
+  const prevBtn = $<HTMLButtonElement>('[data-lp-prev]');
+  const nextBtn = $<HTMLButtonElement>('[data-lp-next]');
+  const range = $<HTMLInputElement>('[data-lp-range]');
+  const timeEl = $<HTMLElement>('[data-lp-time]');
+  const ccBox = $<HTMLElement>('[data-lp-ccbox]');
+  const ccText = $<HTMLElement>('[data-lp-cctext]');
+
+  /* ---------------------------------------------------------------- state */
+  const saved = JSON.parse(localStorage.getItem(PLAYER_KEY) ?? '{}') as {
+    volume?: number;
+    muted?: boolean;
+    auto?: boolean;
+    speed?: number;
+    cc?: boolean;
+    mode?: 'slide' | 'long';
+  };
+
+  let slideMode = saved.mode !== 'long';
+  let volume = typeof saved.volume === 'number' ? saved.volume : 80;
+  let muted = saved.muted === true;
+  let auto = saved.auto !== false;
+  let speed = typeof saved.speed === 'number' ? saved.speed : 1;
+  let cc = saved.cc !== false;
+  let playing = false;
+  let elapsed = 0;
+
+  const stored = Number(localStorage.getItem(POS_KEY(moduleId)) ?? '');
+  let index = Number.isFinite(stored) && stored >= 1 && stored <= groups.length ? stored - 1 : 0;
+  const hash = Number(location.hash.replace('#s', ''));
+  if (Number.isFinite(hash) && hash >= 1 && hash <= groups.length) index = hash - 1;
+
+  const duration = () => secondsFor(groups[index]!);
+
+  function persist() {
+    localStorage.setItem(
+      PLAYER_KEY,
+      JSON.stringify({ volume, muted, auto, speed, cc, mode: slideMode ? 'slide' : 'long' }),
+    );
+  }
+
+  /* --------------------------------------------------------------- render */
+  function paintControls() {
+    const total = duration();
+    icon.textContent = playing ? '❚❚' : '▶';
+    playButton.setAttribute('aria-label', playing ? 'หยุดเสียงบรรยาย' : 'เล่นเสียงบรรยาย');
+    playButton.classList.toggle('is-playing', playing);
+    durEl.textContent = `(${clock(total)})`;
+    range.value = String(Math.round((elapsed / total) * 1000));
+    timeEl.textContent = `${clock(elapsed)} / ${clock(total)}`;
+    titleEl.textContent = groups[index]?.title ?? heading;
+    titleEl.title = groups[index]?.title ?? '';
+    countEl.textContent = `${index + 1} / ${groups.length}`;
+    progressFill.style.width = `${((index + 1) / groups.length) * 100}%`;
+    volNum.textContent = `${muted ? 0 : volume}%`;
+    volRange.value = String(muted ? 0 : volume);
+    muteBtn.textContent = muted || volume === 0 ? '🔇' : '🔊';
+    autoBtn.textContent = auto ? 'AUTO ON' : 'AUTO OFF';
+    autoBtn.setAttribute('aria-pressed', String(auto));
+    speedBtn.textContent = `${speed}x`;
+    ccBtn.textContent = cc ? 'CC ON' : 'CC OFF';
+    ccBtn.setAttribute('aria-pressed', String(cc));
+    ccBox.hidden = !cc;
+    ccText.textContent = groups[index]?.caption ?? '';
+    prevBtn.disabled = index === 0;
+    nextBtn.disabled = index === groups.length - 1;
+    ccText.parentElement?.parentElement?.classList.toggle('lp-cc-empty', !groups[index]?.caption);
+    [...tocList.children].forEach((li, i) => {
+      li.classList.toggle('is-current', i === index);
+      const btn = li.querySelector('button');
+      if (btn) btn.setAttribute('aria-current', i === index ? 'true' : 'false');
+    });
+  }
+
+  function paintSlides() {
+    deck!.classList.toggle('deck-on', slideMode);
+    groups.forEach((group, i) => {
+      const active = !slideMode || i === index;
+      for (const el of group.elements) {
+        if (active) {
+          el.hidden = false;
+          el.removeAttribute('aria-hidden');
+          if (slideMode) el.setAttribute('data-deck-reveal', '');
+          else el.removeAttribute('data-deck-reveal');
+        } else {
+          el.hidden = true;
+          el.setAttribute('aria-hidden', 'true');
+          el.removeAttribute('data-deck-reveal');
+        }
+      }
+    });
+    for (const wrapper of wrappersDeepFirst) {
+      const parts = kids(wrapper);
+      wrapper.hidden = parts.length > 0 && parts.every((part) => part.hidden);
+    }
+    player.classList.toggle('lp-long', !slideMode);
+    modeBtn.textContent = slideMode ? 'อ่านแบบยาว' : 'อ่านทีละหน้า';
+    document.body.classList.toggle('deck-long', !slideMode);
+  }
+
+  function paint() {
+    paintSlides();
+    paintControls();
+    document.body.style.paddingTop = `${player.getBoundingClientRect().height}px`;
+  }
+
+  /* ------------------------------------------------------------- playback */
+  let raf = 0;
+  let last = 0;
+
+  function tick(now: number) {
+    if (!playing) return;
+    const dt = last ? (now - last) / 1000 : 0;
+    last = now;
+    elapsed = Math.min(duration(), elapsed + dt * speed);
+    paintControls();
+    if (elapsed >= duration()) {
+      if (auto && index < groups.length - 1) {
+        go(index + 1, { keepPlaying: true });
+      } else {
+        stop();
+        return;
+      }
+    }
+    raf = requestAnimationFrame(tick);
+  }
+
+  function start() {
+    if (playing) return;
+    if (elapsed >= duration()) elapsed = 0;
+    playing = true;
+    last = 0;
+    paintControls();
+    raf = requestAnimationFrame(tick);
+  }
+
+  function stop() {
+    playing = false;
+    cancelAnimationFrame(raf);
+    paintControls();
+  }
+
+  function go(next: number, options: { keepPlaying?: boolean } = {}) {
+    const clamped = Math.max(0, Math.min(groups.length - 1, next));
+    if (clamped === index) return;
+    index = clamped;
+    elapsed = 0;
+    localStorage.setItem(POS_KEY(moduleId), String(index + 1));
+    history.replaceState(null, '', `#s${index + 1}`);
+    paint();
+    window.scrollTo({
+      top: 0,
+      behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth',
+    });
+    if (!options.keepPlaying) stop();
+  }
+
+  function setPanel(which: 'toc' | 'res' | null) {
+    const openToc = which === 'toc';
+    const openRes = which === 'res';
+    tocPanel.hidden = !openToc;
+    resPanel.hidden = !openRes;
+    tocBtn.setAttribute('aria-expanded', String(openToc));
+    resBtn.setAttribute('aria-expanded', String(openRes));
+    tocBtn.classList.toggle('is-open', openToc);
+    resBtn.classList.toggle('is-open', openRes);
+    document.body.style.paddingTop = `${player.getBoundingClientRect().height}px`;
+  }
+
+  /* ----------------------------------------------------------- contents */
+  groups.forEach((group, i) => {
+    const li = document.createElement('li');
+    const btn = document.createElement('button');
+    btn.type = 'button';
+    btn.innerHTML = `<span class="lp-toc-num">${i + 1}</span><span>${group.title || 'หน้า ' + (i + 1)}</span>`;
+    btn.addEventListener('click', () => {
+      setPanel(null);
+      go(i);
+    });
+    li.appendChild(btn);
+    tocList.appendChild(li);
+  });
+
+  /* --------------------------------------------------------------- events */
+  playButton.addEventListener('click', () => (playing ? stop() : start()));
+  backBtn.addEventListener('click', () => {
+    elapsed = Math.max(0, elapsed - 10);
+    paintControls();
+  });
+  fwdBtn.addEventListener('click', () => {
+    elapsed = Math.min(duration(), elapsed + 10);
+    paintControls();
+  });
+  restartBtn.addEventListener('click', () => {
+    elapsed = 0;
+    paintControls();
+    if (!playing) start();
+  });
+  range.addEventListener('input', () => {
+    elapsed = (Number(range.value) / 1000) * duration();
+    paintControls();
+  });
+  volRange.addEventListener('input', () => {
+    volume = Number(volRange.value);
+    muted = volume === 0;
+    persist();
+    paintControls();
+  });
+  muteBtn.addEventListener('click', () => {
+    muted = !muted;
+    if (!muted && volume === 0) volume = 60;
+    persist();
+    paintControls();
+  });
+  autoBtn.addEventListener('click', () => {
+    auto = !auto;
+    persist();
+    paintControls();
+  });
+  speedBtn.addEventListener('click', () => {
+    speed = SPEEDS[(SPEEDS.indexOf(speed) + 1) % SPEEDS.length] ?? 1;
+    persist();
+    paintControls();
+  });
+  ccBtn.addEventListener('click', () => {
+    cc = !cc;
+    persist();
+    paintControls();
+  });
+  modeBtn.addEventListener('click', () => {
+    slideMode = !slideMode;
+    persist();
+    paint();
+  });
+  prevBtn.addEventListener('click', () => go(index - 1));
+  nextBtn.addEventListener('click', () => go(index + 1));
+  tocBtn.addEventListener('click', () => setPanel(tocPanel.hidden ? 'toc' : null));
+  resBtn.addEventListener('click', () => setPanel(resPanel.hidden ? 'res' : null));
+
+  document.addEventListener('keydown', (event) => {
+    if (event.metaKey || event.ctrlKey || event.altKey) return;
+    const target = event.target as HTMLElement | null;
+    if (target && (target.isContentEditable || /^(INPUT|TEXTAREA|SELECT)$/.test(target.tagName))) return;
+    if (event.key === 'Escape') {
+      setPanel(null);
+      return;
+    }
+    if (event.key === 'ArrowRight' || event.key === 'PageDown') {
+      event.preventDefault();
+      go(index + 1);
+    } else if (event.key === 'ArrowLeft' || event.key === 'PageUp') {
+      event.preventDefault();
+      go(index - 1);
+    } else if (event.key === 'Home') {
+      event.preventDefault();
+      go(0);
+    } else if (event.key === 'End') {
+      event.preventDefault();
+      go(groups.length - 1);
+    }
+  });
+
+  let resizeTimer = 0;
+  window.addEventListener('resize', () => {
+    window.clearTimeout(resizeTimer);
+    resizeTimer = window.setTimeout(paint, 150);
+  });
+
+  paint();
+  setPanel(null);
+  if (deck.querySelector('audio[data-slide-audio]')) noSound.hidden = true;
+}
+
+if (document.readyState === 'loading') {
+  document.addEventListener('DOMContentLoaded', initDeck, { once: true });
+} else {
+  initDeck();
+}

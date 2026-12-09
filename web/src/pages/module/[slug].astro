@@ -58,7 +58,7 @@ const quizSum = mod.lessons.reduce((s, l) => s + l.quizCount, 0);
     </div>
   </section>
 
-  <div data-stage class="mt-5 rounded-2xl bg-white p-5 text-slate-900 shadow-sm sm:p-6">
+  <div data-stage data-deck={mod.slug} class="mt-5 rounded-2xl bg-white p-5 text-slate-900 shadow-sm sm:p-6">
     <p class="max-w-3xl text-sm leading-relaxed text-slate-700">{mod.goal}</p>
 
     {mod.recap ? (
@@ -196,3 +196,8 @@ const quizSum = mod.lessons.reduce((s, l) => s + l.quizCount, 0);
     </div>
   </nav>
 </Layout>
+
+<script>
+  import { initDeck } from '../../scripts/deck';
+  initDeck();
+</script>

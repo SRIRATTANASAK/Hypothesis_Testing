@@ -46,7 +46,7 @@ const h1Href = modulePath('h1');
       >
         ข้ามไปเนื้อหาหลัก
       </a>
-      <header class="no-print sticky top-0 z-20 border-b border-slate-800 bg-slate-900/90 backdrop-blur">
+      <header class="site-header no-print sticky top-0 z-20 border-b border-slate-800 bg-slate-900/90 backdrop-blur">
         <div class="mx-auto flex max-w-7xl items-center justify-between gap-2 px-4 py-3">
           <a href={withBase('/')} class="flex items-center gap-3 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-sky-500">
             <span class="rounded-lg bg-sky-600 px-3 py-1 text-xs font-extrabold tracking-wider text-white">
@@ -77,7 +77,7 @@ const h1Href = modulePath('h1');
       <main id="main" class="mx-auto max-w-7xl px-4 py-6 sm:py-8">
         <slot />
       </main>
-      <footer class:list={['no-print border-t', isStage ? 'border-slate-200 bg-white' : 'mt-12 border-slate-800 bg-slate-950']}>
+      <footer class:list={['site-footer no-print border-t', isStage ? 'border-slate-200 bg-white' : 'mt-12 border-slate-800 bg-slate-950']}>
         <div class:list={['mx-auto max-w-7xl px-4 py-6 text-xs', isStage ? 'text-slate-500' : 'text-slate-400']}>
           <p>
             หลักสูตร Hypothesis Testing 6 โมดูล (H1–H6) · ปูพื้นฐานสถิติโรงงานตั้งแต่ Variation ถึง ANOVA, CRD, RCBD · เรียนในเบราว์เซอร์ ไม่ต้องติดตั้งโปรแกรม
