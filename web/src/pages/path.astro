@@ -1,6 +1,6 @@
 ---
 import Layout from '../layouts/Layout.astro';
-import { MODULES, TOTAL_LESSONS, TOTAL_SIMS, TOTAL_HOURS, LESSON_HOURS } from '../lib/course';
+import { MODULES, TOTAL_LESSONS, TOTAL_SIMS, TOTAL_HOURS } from '../lib/course';
 import { modulePath } from '../lib/urls';
 ---
 
@@ -10,7 +10,7 @@ import { modulePath } from '../lib/urls';
       แผนการเรียน Hypothesis Testing ({MODULES.length} โมดูล)
     </h1>
     <p class="mt-2 max-w-2xl text-sm leading-relaxed text-slate-300">
-      {TOTAL_LESSONS} บท · ≈{TOTAL_HOURS} ชั่วโมง (บทเรียน {LESSON_HOURS} ชม. + แบบฝึกหัด) · {TOTAL_SIMS} ตัวจำลอง — เรียนตามลำดับตั้งแต่ H1 ถึง H6 ได้เลย
+      {TOTAL_LESSONS} บท · ≈{TOTAL_HOURS} ชั่วโมง · {TOTAL_SIMS} ตัวจำลอง — เนื้อหาใหม่ H4–H6 ส่วน H1–H3 เป็นบททบทวนที่เชื่อมไปหลักสูตร SPC_Training
     </p>
   </section>
 
@@ -30,25 +30,53 @@ import { modulePath } from '../lib/urls';
               <p class="mt-1 max-w-2xl text-sm text-slate-300">{m.goal}</p>
             </div>
             <p class="shrink-0 rounded-lg border border-slate-700 bg-slate-800 px-3 py-1 text-xs font-medium text-slate-300">
-              {m.lessons.length} บท · {m.minutes} นาที
+              {m.recap ? `ทบทวน · ${m.recap.minutes} นาที` : `${m.lessons.length} บท · ${m.minutes} นาที`}
             </p>
           </div>
-          <ul class="mt-4 divide-y divide-slate-800">
-            {m.lessons.map((l) => (
-              <li class="flex flex-wrap items-center justify-between gap-2 py-2.5">
-                <a
-                  href={modulePath(m.slug, l.id)}
-                  class="text-sm font-medium text-sky-300 hover:text-sky-200 hover:underline"
-                >
-                  {l.number} {l.title}
-                </a>
-                <span class="text-xs text-slate-400">
-                  {l.minutes} นาที · {l.quizCount} ข้อ
-                  {l.sims.length > 0 && ` · ตัวจำลอง ${l.sims.join(', ')}`}
-                </span>
-              </li>
-            ))}
-          </ul>
+          {m.recap ? (
+            <div class="mt-4 space-y-3">
+              <p class="rounded-lg border border-amber-500/40 bg-amber-500/10 px-3 py-2 text-xs font-medium text-amber-300">
+                เนื้อหาหลักเรียนที่หลักสูตร SPC_Training
+              </p>
+              <ul class="list-disc space-y-1 pl-5 text-sm text-slate-300">
+                {m.recap.bullets.slice(0, 4).map((b) => (
+                  <li>{b}</li>
+                ))}
+              </ul>
+              <ul class="space-y-1.5 pt-1">
+                {m.recap.spcRefs.map((ref) => (
+                  <li>
+                    <a
+                      data-spc-ref
+                      href={ref.url}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      class="inline-flex min-h-11 items-center text-sm font-medium text-sky-300 hover:text-sky-200 hover:underline"
+                    >
+                      {ref.label} ↗
+                    </a>
+                  </li>
+                ))}
+              </ul>
+            </div>
+          ) : (
+            <ul class="mt-4 divide-y divide-slate-800">
+              {m.lessons.map((l) => (
+                <li class="flex flex-wrap items-center justify-between gap-2 py-2.5">
+                  <a
+                    href={modulePath(m.slug, l.id)}
+                    class="text-sm font-medium text-sky-300 hover:text-sky-200 hover:underline"
+                  >
+                    {l.number} {l.title}
+                  </a>
+                  <span class="text-xs text-slate-400">
+                    {l.minutes} นาที · {l.quizCount} ข้อ
+                    {l.sims.length > 0 && ` · ตัวจำลอง ${l.sims.join(', ')}`}
+                  </span>
+                </li>
+              ))}
+            </ul>
+          )}
         </li>
       ))
     }

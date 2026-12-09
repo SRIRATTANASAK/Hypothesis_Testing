@@ -19,6 +19,11 @@ export interface Module {
   goal: string;
   minutes: number;
   lessons: Lesson[];
+  recap?: {
+    minutes: number;
+    bullets: string[];
+    spcRefs: { label: string; url: string }[];
+  };
 }
 
 export const MODULES: Module[] = [
@@ -28,36 +33,27 @@ export const MODULES: Module[] = [
     code: 'H1',
     title: 'Variation & Cost — ความผันผวนและต้นทุนคุณภาพ',
     goal: 'แยก common cause กับ special cause ด้วย run chart และประเมินต้นทุนความผันผวน (COPQ) ได้',
-    minutes: 60,
-    lessons: [
-      {
-        id: 'h1-1',
-        number: '1.1',
-        title: 'Voice of Process vs Voice of Opinion',
-        minutes: 20,
-        sims: [],
-        data: 'ht_dice_runs.csv',
-        quizCount: 5,
-      },
-      {
-        id: 'h1-2',
-        number: '1.2',
-        title: 'Common vs Special cause',
-        minutes: 20,
-        sims: ['S01'],
-        data: 'ht_dice_runs.csv',
-        quizCount: 5,
-      },
-      {
-        id: 'h1-3',
-        number: '1.3',
-        title: 'Cost of Poor Quality (COPQ)',
-        minutes: 20,
-        sims: ['S02'],
-        data: 'ht_copq.csv',
-        quizCount: 5,
-      },
-    ],
+    minutes: 10,
+    lessons: [],
+    recap: {
+      minutes: 10,
+      bullets: [
+        'variation แบ่งเป็น common cause และ special cause',
+        'การปรับแก้ที่ต้นเหตุเป็น common cause ทำให้ผลแย่ลง (tampering)',
+        'COPQ คือต้นทุนที่เกิดจากความผันผวน',
+        'แยกสองชนิดนี้ได้ก่อนจึงจะเลือกเครื่องมือทางสถิติถูก',
+      ],
+      spcRefs: [
+        {
+          label: 'Common vs Special cause (SPC M2L1-S02)',
+          url: 'https://srirattanasak.github.io/SPC_Training/module-02/M2L1-S02/',
+        },
+        {
+          label: 'Cost of Poor Quality — COPQ (SPC M1L1-S03)',
+          url: 'https://srirattanasak.github.io/SPC_Training/module-01/M1L1-S03/',
+        },
+      ],
+    },
   },
   {
     id: 'h2',
@@ -65,45 +61,43 @@ export const MODULES: Module[] = [
     code: 'H2',
     title: 'Probability — ความน่าจะเป็นและการแจกแจง',
     goal: 'อธิบายความน่าจะเป็นและการแจกแจงที่ใช้ในโรงงาน (Normal, Binomial, Poisson) และหลักการสุ่มตัวอย่าง',
-    minutes: 80,
-    lessons: [
-      {
-        id: 'h2-1',
-        number: '2.1',
-        title: 'Probability พื้นฐาน',
-        minutes: 20,
-        sims: ['S03'],
-        data: null,
-        quizCount: 5,
-      },
-      {
-        id: 'h2-2',
-        number: '2.2',
-        title: 'Normal / Binomial / Poisson',
-        minutes: 20,
-        sims: ['S04'],
-        data: 'ht_defect_counts.csv',
-        quizCount: 6,
-      },
-      {
-        id: 'h2-3',
-        number: '2.3',
-        title: 'Red Bead (sampling)',
-        minutes: 20,
-        sims: ['S05'],
-        data: null,
-        quizCount: 5,
-      },
-      {
-        id: 'h2-4',
-        number: '2.4',
-        title: 'Law of Large Numbers',
-        minutes: 20,
-        sims: ['S06'],
-        data: null,
-        quizCount: 5,
-      },
-    ],
+    minutes: 10,
+    lessons: [],
+    recap: {
+      minutes: 10,
+      bullets: [
+        'ความน่าจะเป็นพื้นฐานและ First Pass Yield',
+        'population กับ sample และเหตุผลที่ต้องสุ่มตัวอย่าง',
+        'Normal / Binomial / Poisson เลือกตามชนิดข้อมูล',
+        'CLT ทำให้การกระจายของค่าเฉลี่ยตัวอย่างใกล้ปกติ เมื่อขนาดตัวอย่างมากพอ',
+      ],
+      spcRefs: [
+        {
+          label: 'Probability พื้นฐาน & sampling (SPC M2L2-S01)',
+          url: 'https://srirattanasak.github.io/SPC_Training/module-02/M2L2-S01/',
+        },
+        {
+          label: 'Population vs Sample (SPC M2L2-S04)',
+          url: 'https://srirattanasak.github.io/SPC_Training/module-02/M2L2-S04/',
+        },
+        {
+          label: 'Normal distribution (SPC M2L3-S02)',
+          url: 'https://srirattanasak.github.io/SPC_Training/module-02/M2L3-S02/',
+        },
+        {
+          label: 'Binomial (SPC M2L3-S05)',
+          url: 'https://srirattanasak.github.io/SPC_Training/module-02/M2L3-S05/',
+        },
+        {
+          label: 'Poisson (SPC M2L3-S06)',
+          url: 'https://srirattanasak.github.io/SPC_Training/module-02/M2L3-S06/',
+        },
+        {
+          label: 'Central Limit Theorem (SPC M2L4-S02)',
+          url: 'https://srirattanasak.github.io/SPC_Training/module-02/M2L4-S02/',
+        },
+      ],
+    },
   },
   {
     id: 'h3',
@@ -111,36 +105,39 @@ export const MODULES: Module[] = [
     code: 'H3',
     title: 'Hypothesis & p-value — สมมติฐานและการตีความ',
     goal: 'ตั้ง H0/H1 อ่าน p-value อย่างถูกต้อง และแยกนัยสำคัญทางสถิติกับทางธุรกิจ รวมถึงเข้าใจ Power',
-    minutes: 75,
-    lessons: [
-      {
-        id: 'h3-1',
-        number: '3.1',
-        title: 'H0/H1 และ Type I–II',
-        minutes: 25,
-        sims: ['S07'],
-        data: null,
-        quizCount: 6,
-      },
-      {
-        id: 'h3-2',
-        number: '3.2',
-        title: 'p-value ที่ถูกและที่ถูกพูดผิด',
-        minutes: 25,
-        sims: ['S08'],
-        data: null,
-        quizCount: 8,
-      },
-      {
-        id: 'h3-3',
-        number: '3.3',
-        title: 'Statistical vs Practical + Power',
-        minutes: 25,
-        sims: ['S09'],
-        data: 'ht_fill_volume.csv',
-        quizCount: 6,
-      },
-    ],
+    minutes: 10,
+    lessons: [],
+    recap: {
+      minutes: 10,
+      bullets: [
+        'H0 และ H1 คืออะไร',
+        'Type I error (α) กับ Type II error (β)',
+        'p-value บอกอะไร และไม่ได้บอกขนาดของผล',
+        'นัยสำคัญทางสถิติไม่เท่ากับนัยสำคัญทางธุรกิจ · power คือโอกาสจับผลต่างได้จริงเมื่อมีอยู่',
+      ],
+      spcRefs: [
+        {
+          label: 'H0 / H1 (SPC M3L3-S01)',
+          url: 'https://srirattanasak.github.io/SPC_Training/module-03/M3L3-S01/',
+        },
+        {
+          label: 'Alpha — Type I error (SPC M3L3-S02)',
+          url: 'https://srirattanasak.github.io/SPC_Training/module-03/M3L3-S02/',
+        },
+        {
+          label: 'Beta & Power (SPC M3L3-S03)',
+          url: 'https://srirattanasak.github.io/SPC_Training/module-03/M3L3-S03/',
+        },
+        {
+          label: 'p-value (SPC M3L3-S04)',
+          url: 'https://srirattanasak.github.io/SPC_Training/module-03/M3L3-S04/',
+        },
+        {
+          label: 'Statistical vs Practical significance (SPC M3L3-S05)',
+          url: 'https://srirattanasak.github.io/SPC_Training/module-03/M3L3-S05/',
+        },
+      ],
+    },
   },
   {
     id: 'h4',
@@ -258,30 +255,30 @@ export const MODULES: Module[] = [
 export const ALL_LESSONS: Lesson[] = MODULES.flatMap((m) => m.lessons);
 export const TOTAL_LESSONS = ALL_LESSONS.length;
 export const TOTAL_MINUTES = MODULES.reduce((sum, m) => sum + m.minutes, 0);
-export const TOTAL_SIMS = 16; // ตาม design/02_module_blueprints.md (ออกแบบ 16 ตัว, เฟสแรกสร้าง 9 ตัวหลัก S01–S09)
-/** เวลาแบบฝึกหัดเสริมที่ไม่นับในเวลาแต่ละบท (ปรับให้รวมเป็น 630 นาที = 10.5 ชม.) */
-export const PRACTICE_MINUTES = 190;
-/** เวลาเรียนรวมทั้งหลักสูตร ≈ 10.5 ชม. */
-export const TOTAL_HOURS = Math.round(((TOTAL_MINUTES + PRACTICE_MINUTES) / 60) * 10) / 10;
-/** เวลาเฉพาะบทเรียน (ไม่รวมแบบฝึกหัด) ≈ 7.3 ชม. */
-export const LESSON_HOURS = Math.round((TOTAL_MINUTES / 60) * 10) / 10;
+export const TOTAL_SIMS = 7; // ในแคตตาล็อกเหลือ S10–S16 (S01–S09 ถูกตัดออกเพราะ H1–H3 เป็นบททบทวน)
+/** เวลาแบบฝึกหัดเสริม (H1–H3 เป็นบททบทวน 30 นาที, H4–H6 225 นาที = 255 นาที) */
+export const PRACTICE_MINUTES = 0;
+/** เวลาเรียนรวมทั้งหลักสูตร ≈ 4.25 ชม. */
+export const TOTAL_HOURS = Math.round((TOTAL_MINUTES / 60) * 100) / 100;
+/** เวลาเฉพาะบทเรียน ≈ 4.25 ชม. */
+export const LESSON_HOURS = Math.round((TOTAL_MINUTES / 60) * 100) / 100;
 export const QUIZ_TOTAL = ALL_LESSONS.reduce((sum, l) => sum + l.quizCount, 0);
 
 export const OUTCOMES = [
   {
     code: 'L1',
     text: 'แยก common cause กับ special cause และประเมินต้นทุนความผันผวนได้',
-    where: 'H1 quiz + run chart sim + COPQ calculator',
+    where: 'ทบทวนที่ H1 (recap) · วัดผลจริงในหลักสูตร SPC_Training M2L1 + M1L1-S03',
   },
   {
     code: 'L2',
     text: 'อธิบายความน่าจะเป็นและการแจกแจงที่ใช้ในโรงงาน (normal/binomial/Poisson)',
-    where: 'H2 quiz + distribution explorer',
+    where: 'ทบทวนที่ H2 (recap) · วัดผลจริงในหลักสูตร SPC_Training M2L2–M2L4',
   },
   {
     code: 'L3',
     text: 'อ่าน p-value อย่างถูกต้อง และแยกนัยสำคัญทางสถิติกับทางธุรกิจ',
-    where: 'H3 quiz ชุด "ตีความผิด 8 แบบ"',
+    where: 'ทบทวนที่ H3 (recap) · วัดผลจริงในหลักสูตร SPC_Training M3L3',
   },
   {
     code: 'L4',
