@@ -121,7 +121,7 @@ const moduleEnSubtitles: Record<string, string> = {
                       {m.code}
                     </span>
                     <span class="rounded-md bg-slate-800 px-2 py-0.5 text-xs font-medium text-slate-300">
-                      {m.recap ? 'ทบทวน' : `${m.lessons.length} บท`}
+                      {m.recap ? `${m.minutes} นาที` : `${m.lessons.length} บท`}
                     </span>
                   </div>
                   {m.recap ? (
