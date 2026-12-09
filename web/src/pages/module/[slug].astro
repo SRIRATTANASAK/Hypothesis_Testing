@@ -18,17 +18,17 @@ const quizSum = mod.lessons.reduce((s, l) => s + l.quizCount, 0);
 ---
 
 <Layout title={`${mod.code} — ${mod.title}`} tone="stage">
-  <section data-dark-band class="relative left-1/2 -mt-6 w-screen -translate-x-1/2 bg-slate-950 text-white sm:-mt-8">
+  <section data-dark-band class="relative left-1/2 -mt-6 w-screen -translate-x-1/2 border-b border-slate-200 bg-white text-slate-900 sm:-mt-8">
     <div class="mx-auto max-w-7xl px-4 py-5">
-      <nav aria-label="เส้นทาง" class="text-xs text-slate-300">
-        <a href={withBase('/')} class="hover:text-white hover:underline">หน้าแรก</a>
+      <nav aria-label="เส้นทาง" class="text-xs text-slate-600">
+        <a href={withBase('/')} class="hover:text-slate-900 hover:underline">หน้าแรก</a>
         <span aria-hidden="true"> / </span>
-        <a href={withBase('/path')} class="hover:text-white hover:underline">แผนการเรียน</a>
+        <a href={withBase('/path')} class="hover:text-slate-900 hover:underline">แผนการเรียน</a>
         <span aria-hidden="true"> / </span>
-        <span class="font-semibold text-sky-300">{mod.code}</span>
+        <span class="font-semibold text-sky-700">{mod.code}</span>
       </nav>
 
-      <h1 class="mt-2 text-2xl font-extrabold text-white sm:text-3xl">
+      <h1 class="mt-2 text-2xl font-extrabold text-slate-900 sm:text-3xl">
         {mod.code} — {mod.title}
       </h1>
       <div class="mt-3 flex flex-wrap items-center gap-2 text-xs">
@@ -37,19 +37,19 @@ const quizSum = mod.lessons.reduce((s, l) => s + l.quizCount, 0);
             <span class="rounded-md bg-sky-600 px-2.5 py-1 font-semibold text-white">
               ทบทวน
             </span>
-            <span class="rounded-md bg-slate-800 px-2.5 py-1 font-medium text-slate-300">
+            <span class="rounded-md bg-slate-100 px-2.5 py-1 font-medium text-slate-600">
               {mod.recap.minutes} นาที
             </span>
           </>
         ) : (
           <>
-            <span class="rounded-md bg-slate-800 px-2.5 py-1 font-medium text-slate-300">
+            <span class="rounded-md bg-slate-100 px-2.5 py-1 font-medium text-slate-600">
               {found?.lessons.length} บท
             </span>
-            <span class="rounded-md bg-slate-800 px-2.5 py-1 font-medium text-slate-300">
+            <span class="rounded-md bg-slate-100 px-2.5 py-1 font-medium text-slate-600">
               {found?.minutes} นาที
             </span>
-            <span class="rounded-md bg-slate-800 px-2.5 py-1 font-medium text-slate-300">
+            <span class="rounded-md bg-slate-100 px-2.5 py-1 font-medium text-slate-600">
               quiz {quizSum} ข้อ
             </span>
           </>

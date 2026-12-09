@@ -16,7 +16,7 @@ interface Props {
 const {
   title,
   description = 'หลักสูตร Hypothesis Testing สำหรับวิศวกรโรงงาน: variation → probability → p-value → t-test → paired t → ANOVA',
-  tone = 'dark',
+  tone = 'stage',
 } = Astro.props;
 
 const isStage = tone === 'stage';
@@ -38,21 +38,21 @@ const h1Href = modulePath('h1');
     <meta property="og:description" content={description} />
     <meta property="og:type" content="website" />
   </head>
-  <body class:list={['min-h-screen antialiased', isStage ? 'bg-slate-100! text-slate-900!' : 'bg-slate-950 text-slate-100']}>
-    <div class:list={['min-h-screen overflow-x-hidden', isStage ? 'bg-slate-100 text-slate-900' : 'bg-slate-950 text-white']}>
+  <body class:list={['min-h-screen bg-slate-100 text-slate-900 antialiased', isStage ? 'bg-slate-100! text-slate-900!' : '']}>
+    <div class="min-h-screen overflow-x-hidden bg-slate-100 text-slate-900">
       <a
         href="#main"
         class="sr-only focus:not-sr-only focus:absolute focus:left-4 focus:top-4 focus:z-50 focus:rounded-lg focus:bg-sky-600 focus:px-4 focus:py-2 focus:text-white"
       >
         ข้ามไปเนื้อหาหลัก
       </a>
-      <header class="site-header no-print sticky top-0 z-20 border-b border-slate-800 bg-slate-900/90 backdrop-blur">
+      <header class="site-header no-print sticky top-0 z-20 border-b border-slate-200 bg-white/90 backdrop-blur">
         <div class="mx-auto flex max-w-7xl items-center justify-between gap-2 px-4 py-3">
           <a href={withBase('/')} class="flex items-center gap-3 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-sky-500">
             <span class="rounded-lg bg-sky-600 px-3 py-1 text-xs font-extrabold tracking-wider text-white">
               HYPOTHESIS TESTING
             </span>
-            <span class="hidden text-sm font-semibold text-slate-300 sm:inline">
+            <span class="hidden text-sm font-semibold text-slate-600 sm:inline">
               SRIRATTANASAK Manufacturing Academy
             </span>
           </a>
@@ -77,14 +77,14 @@ const h1Href = modulePath('h1');
       <main id="main" class="mx-auto max-w-7xl px-4 py-6 sm:py-8">
         <slot />
       </main>
-      <footer class:list={['site-footer no-print border-t', isStage ? 'border-slate-200 bg-white' : 'mt-12 border-slate-800 bg-slate-950']}>
-        <div class:list={['mx-auto max-w-7xl px-4 py-6 text-xs', isStage ? 'text-slate-500' : 'text-slate-400']}>
+      <footer class="site-footer no-print mt-12 border-t border-slate-200 bg-white">
+        <div class="mx-auto max-w-7xl px-4 py-6 text-xs text-slate-500">
           <p>
             หลักสูตร Hypothesis Testing 6 โมดูล (H1–H6) · ปูพื้นฐานสถิติโรงงานตั้งแต่ Variation ถึง ANOVA, CRD, RCBD · เรียนในเบราว์เซอร์ ไม่ต้องติดตั้งโปรแกรม
           </p>
           <p class="mt-1">
             หลักสูตรต่อยอด:
-            <a class:list={['underline', isStage ? 'text-sky-600 hover:text-sky-500' : 'text-sky-400 hover:text-sky-300']} href="https://github.com/SRIRATTANASAK/DOE_Training">
+            <a class="text-sky-600 underline hover:text-sky-500" href="https://github.com/SRIRATTANASAK/DOE_Training">
               หลักสูตรออกแบบการทดลอง (Design of Experiments)
             </a>
           </p>

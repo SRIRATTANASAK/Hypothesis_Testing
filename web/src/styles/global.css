@@ -344,8 +344,8 @@ body.deck-active main#main {
 /* the SPC-style bar replaces the site header on lesson pages */
 body.deck-active header.site-header,
 body.deck-active footer.site-footer,
-body.deck-active [data-dark-band],
-body.deck-active [data-bottom-nav] {
+body.deck-active:not(.deck-long) [data-dark-band],
+body.deck-active:not(.deck-long) [data-bottom-nav] {
   display: none;
 }
 /* each shown screen fades in like a course screen */

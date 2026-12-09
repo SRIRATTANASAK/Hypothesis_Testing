@@ -20,21 +20,21 @@ const moduleEnSubtitles: Record<string, string> = {
 ---
 
 <Layout title="หลักสูตร Hypothesis Testing สำหรับวิศวกรโรงงาน">
-  <section class="rounded-2xl border border-slate-800 bg-slate-900 p-5 shadow-lg sm:p-6">
+  <section class="rounded-2xl border border-slate-200 bg-white p-5 shadow-lg sm:p-6">
     <div class="grid items-center gap-6 lg:grid-cols-12">
       <div class="lg:col-span-8">
         <div class="flex flex-wrap items-center gap-2">
-          <span class="rounded-full bg-sky-600/20 px-3 py-1 text-xs font-semibold text-sky-300 ring-1 ring-sky-500/40">
+          <span class="rounded-full bg-sky-50 px-3 py-1 text-xs font-semibold text-sky-700 ring-1 ring-sky-300">
             Curriculum Hub • 3 โมดูลใหม่ + 3 โมดูลทบทวน ({TOTAL_LESSONS} Lessons)
           </span>
-          <span class="rounded-full bg-amber-500/15 px-3 py-1 text-xs font-semibold text-amber-300 ring-1 ring-amber-500/40">
+          <span class="rounded-full bg-amber-50 px-3 py-1 text-xs font-semibold text-amber-800 ring-1 ring-amber-300">
             หลักสูตรพื้นฐานสำหรับวิศวกรโรงงาน
           </span>
         </div>
-        <h1 class="mt-3 text-2xl font-extrabold tracking-tight text-white sm:text-3xl">
+        <h1 class="mt-3 text-2xl font-extrabold tracking-tight text-slate-900 sm:text-3xl">
           Hypothesis Testing &amp; Manufacturing Statistics
         </h1>
-        <p class="mt-2 max-w-2xl text-sm leading-relaxed text-slate-300">
+        <p class="mt-2 max-w-2xl text-sm leading-relaxed text-slate-600">
           เรียนรู้สถิติโรงงานตั้งแต่ความผันผวน (Variation) ความน่าจะเป็น การอ่าน p-value อย่างถูกต้อง
           ไปจนถึง 2-Sample t, Paired t และ ANOVA ด้วยข้อมูลไลน์ประกอบชิ้นงานจริงในเบราว์เซอร์
         </p>
@@ -55,7 +55,7 @@ const moduleEnSubtitles: Record<string, string> = {
       </div>
 
       <div class="lg:col-span-4">
-        <div class="overflow-hidden rounded-xl border border-slate-700 bg-slate-900">
+        <div class="overflow-hidden rounded-xl border border-slate-300 bg-white">
           <img
             src={withBase('/images/hero-line.webp')}
             width="1536"
@@ -65,7 +65,7 @@ const moduleEnSubtitles: Record<string, string> = {
             alt="วิศวกรสองคนยืนดูแดชบอร์ดบนแท็บเล็ตข้างไลน์ผลิต CNC ในโรงงาน"
             class="h-48 w-full object-cover"
           />
-          <p class="bg-slate-900/80 px-3 py-2 text-[11px] leading-snug text-slate-300">
+          <p class="bg-white/90 px-3 py-2 text-[11px] leading-snug text-slate-600">
             ไลน์ผลิต CNC จริง: ติดตามค่าเฉลี่ยและ Variation เพื่อตัดสินใจจากข้อมูล
           </p>
         </div>
@@ -75,31 +75,31 @@ const moduleEnSubtitles: Record<string, string> = {
 
   <section class="mt-6" aria-label="สรุปโครงสร้างหลักสูตร">
     <dl class="grid grid-cols-2 gap-3 lg:grid-cols-4">
-      <div class="rounded-xl border border-slate-800 bg-slate-900 p-4">
-        <dt class="text-xs text-slate-400">โมดูล</dt>
-        <dd class="mt-1 text-xl font-extrabold text-white">{MODULES.length} โมดูล</dd>
+      <div class="rounded-xl border border-slate-200 bg-white p-4">
+        <dt class="text-xs text-slate-500">โมดูล</dt>
+        <dd class="mt-1 text-xl font-extrabold text-slate-900">{MODULES.length} โมดูล</dd>
       </div>
-      <div class="rounded-xl border border-slate-800 bg-slate-900 p-4">
-        <dt class="text-xs text-slate-400">บทเรียน</dt>
-        <dd class="mt-1 text-xl font-extrabold text-white">{TOTAL_LESSONS} บท</dd>
+      <div class="rounded-xl border border-slate-200 bg-white p-4">
+        <dt class="text-xs text-slate-500">บทเรียน</dt>
+        <dd class="mt-1 text-xl font-extrabold text-slate-900">{TOTAL_LESSONS} บท</dd>
       </div>
-      <div class="rounded-xl border border-slate-800 bg-slate-900 p-4">
-        <dt class="text-xs text-slate-400">แบบทดสอบ</dt>
-        <dd class="mt-1 text-xl font-extrabold text-white">{QUIZ_TOTAL} ข้อ</dd>
+      <div class="rounded-xl border border-slate-200 bg-white p-4">
+        <dt class="text-xs text-slate-500">แบบทดสอบ</dt>
+        <dd class="mt-1 text-xl font-extrabold text-slate-900">{QUIZ_TOTAL} ข้อ</dd>
       </div>
-      <div class="rounded-xl border border-slate-800 bg-slate-900 p-4">
-        <dt class="text-xs text-slate-400">เวลาเรียนรวม</dt>
-        <dd class="mt-1 text-xl font-extrabold text-white">{TOTAL_HOURS} ชั่วโมง</dd>
+      <div class="rounded-xl border border-slate-200 bg-white p-4">
+        <dt class="text-xs text-slate-500">เวลาเรียนรวม</dt>
+        <dd class="mt-1 text-xl font-extrabold text-slate-900">{TOTAL_HOURS} ชั่วโมง</dd>
       </div>
     </dl>
   </section>
 
   <section class="mt-8" aria-labelledby="modules-heading">
     <div class="flex items-baseline justify-between gap-2">
-      <h2 id="modules-heading" class="text-lg font-extrabold text-white sm:text-xl">
+      <h2 id="modules-heading" class="text-lg font-extrabold text-slate-900 sm:text-xl">
         โมดูลทั้งหมด ({MODULES.length} โมดูล)
       </h2>
-      <a href={withBase('/path')} class="text-xs font-semibold text-sky-400 hover:text-sky-300">
+      <a href={withBase('/path')} class="text-xs font-semibold text-sky-600 hover:text-sky-700">
         ดูแผนการเรียนทั้งหมด →
       </a>
     </div>
@@ -112,7 +112,7 @@ const moduleEnSubtitles: Record<string, string> = {
             <article
               data-module-card={m.code}
               data-lesson-ids={lessonIdsJson}
-              class="flex flex-col justify-between rounded-2xl border border-slate-800 bg-slate-900 p-5 transition-colors"
+              class="flex flex-col justify-between rounded-2xl border border-slate-200 bg-white p-5 transition-colors"
             >
               <div>
                 <div class="flex flex-wrap items-center justify-between gap-2">
@@ -120,7 +120,7 @@ const moduleEnSubtitles: Record<string, string> = {
                     <span class="rounded-md bg-sky-600 px-2.5 py-0.5 text-xs font-extrabold text-white">
                       {m.code}
                     </span>
-                    <span class="rounded-md bg-slate-800 px-2 py-0.5 text-xs font-medium text-slate-300">
+                    <span class="rounded-md bg-slate-100 px-2 py-0.5 text-xs font-medium text-slate-600">
                       {m.recap ? `${m.minutes} นาที` : `${m.lessons.length} บท`}
                     </span>
                   </div>
@@ -129,24 +129,24 @@ const moduleEnSubtitles: Record<string, string> = {
                       ทบทวน
                     </span>
                   ) : (
-                    <span class="rounded-md border border-slate-700 bg-slate-800 px-2.5 py-0.5 text-xs font-semibold text-amber-300">
+                    <span class="rounded-md border border-slate-300 bg-slate-100 px-2.5 py-0.5 text-xs font-semibold text-amber-800">
                       กำลังสร้าง
                     </span>
                   )}
                 </div>
-                <h3 class="mt-3 text-base font-extrabold text-white">{m.title}</h3>
-                <p class="mt-0.5 text-xs font-medium text-sky-300">{moduleEnSubtitles[m.code] ?? m.code}</p>
-                <p class="mt-2 text-xs leading-relaxed text-slate-300">{m.goal}</p>
+                <h3 class="mt-3 text-base font-extrabold text-slate-900">{m.title}</h3>
+                <p class="mt-0.5 text-xs font-medium text-sky-700">{moduleEnSubtitles[m.code] ?? m.code}</p>
+                <p class="mt-2 text-xs leading-relaxed text-slate-600">{m.goal}</p>
               </div>
 
               <div class="mt-4">
                 {!m.recap && (
                   <>
-                    <div class="flex items-center justify-between text-xs text-slate-300">
+                    <div class="flex items-center justify-between text-xs text-slate-600">
                       <span data-progress-label>ความคืบหน้า: 0/{m.lessons.length} บท</span>
                       <span>{m.minutes} นาที</span>
                     </div>
-                    <div class="mt-1.5 h-1.5 w-full overflow-hidden rounded-full bg-slate-800">
+                    <div class="mt-1.5 h-1.5 w-full overflow-hidden rounded-full bg-slate-100">
                       <div data-progress-bar class="h-full rounded-full bg-sky-500" style="width: 0%" />
                     </div>
                   </>
@@ -164,7 +164,7 @@ const moduleEnSubtitles: Record<string, string> = {
                         href="https://srirattanasak.github.io/SPC_Training/"
                         target="_blank"
                         rel="noopener noreferrer"
-                        class="inline-flex min-h-11 items-center justify-center rounded-xl border border-slate-700 bg-slate-800 px-3 py-2 text-xs font-semibold text-slate-200 hover:bg-slate-700 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-sky-500"
+                        class="inline-flex min-h-11 items-center justify-center rounded-xl border border-slate-300 bg-slate-100 px-3 py-2 text-xs font-semibold text-slate-700 hover:bg-slate-200 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-sky-500"
                       >
                         ไปที่ SPC_Training
                       </a>
@@ -179,7 +179,7 @@ const moduleEnSubtitles: Record<string, string> = {
                       </a>
                       <a
                         href={modulePath(m.slug, firstLesson)}
-                        class="inline-flex min-h-11 items-center justify-center rounded-xl border border-slate-700 bg-slate-800 px-3 py-2 text-xs font-semibold text-slate-200 hover:bg-slate-700 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-sky-500"
+                        class="inline-flex min-h-11 items-center justify-center rounded-xl border border-slate-300 bg-slate-100 px-3 py-2 text-xs font-semibold text-slate-700 hover:bg-slate-200 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-sky-500"
                       >
                         ดูรายละเอียด
                       </a>
@@ -195,16 +195,16 @@ const moduleEnSubtitles: Record<string, string> = {
   </section>
 
   <section class="mt-8" aria-labelledby="outcomes">
-    <h2 id="outcomes" class="text-lg font-extrabold text-white sm:text-xl">
+    <h2 id="outcomes" class="text-lg font-extrabold text-slate-900 sm:text-xl">
       เรียนจบแล้วทำอะไรได้ (5 ข้อ)
     </h2>
     <ul class="mt-3 grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
       {
         OUTCOMES.map((o) => (
-          <li class="rounded-xl border border-slate-800 bg-slate-900 p-4">
-            <p class="text-xs font-bold text-sky-300">{o.code}</p>
-            <p class="mt-1 text-sm font-medium text-white">{o.text}</p>
-            <p class="mt-1 text-xs text-slate-400">วัดที่: {o.where}</p>
+          <li class="rounded-xl border border-slate-200 bg-white p-4">
+            <p class="text-xs font-bold text-sky-700">{o.code}</p>
+            <p class="mt-1 text-sm font-medium text-slate-900">{o.text}</p>
+            <p class="mt-1 text-xs text-slate-500">วัดที่: {o.where}</p>
           </li>
         ))
       }
@@ -228,7 +228,7 @@ const moduleEnSubtitles: Record<string, string> = {
           if (label) label.textContent = `ความคืบหน้า: ${done}/${total} บท`;
           if (bar) bar.setAttribute('style', `width: ${pct}%`);
           if (done > 0) {
-            card.classList.remove('border-slate-800');
+            card.classList.remove('border-slate-200');
             card.classList.add('border-sky-500/60');
           }
         });
