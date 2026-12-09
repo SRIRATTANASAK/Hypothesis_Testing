@@ -1,0 +1,113 @@
+---
+import type { LessonContent } from '../content/lessons/h4';
+
+interface Props {
+  lesson: LessonContent;
+}
+
+const { lesson } = Astro.props;
+
+function formatEnTerms(text: string): string {
+  const escaped = text
+    .replace(/&/g, '&amp;')
+    .replace(/</g, '&lt;')
+    .replace(/>/g, '&gt;');
+  return escaped.replace(
+    /\b(2-Sample t-test|Independent samples|Approximate normality|Equal variance|Practice advice|Process spec|Welch t-test|Welch|Pooled|p-value|dot plot|CI95|SE_Welch|Significant is not the same as important|Degrees of freedom|SimTwoSampleLine|SimWelchToggle|preset|Independence)\b/g,
+    '<span lang="en" class="font-medium">$1</span>',
+  );
+}
+---
+
+<div class="space-y-6 text-slate-800">
+  {/* 1. Hook */}
+  <section id={`${lesson.id}-hook`} class="rounded-xl border border-sky-200 bg-sky-50 p-4">
+    <h3 class="text-xs font-bold uppercase tracking-wider text-sky-700">1. คำถามชวนคิด (Hook)</h3>
+    <p class="mt-1.5 text-base font-medium leading-relaxed text-slate-900" set:html={formatEnTerms(lesson.hook)} />
+  </section>
+
+  {/* 2. Objectives */}
+  <section id={`${lesson.id}-objectives`} class="rounded-xl border border-slate-200 bg-white p-4">
+    <h3 class="text-sm font-bold text-slate-900">2. วัตถุประสงค์การเรียนรู้</h3>
+    <ul class="mt-2 list-disc space-y-1.5 pl-5 text-sm leading-relaxed text-slate-700">
+      {lesson.objectives.map((obj) => (
+        <li set:html={formatEnTerms(obj)} />
+      ))}
+    </ul>
+  </section>
+
+  {/* 3. Concept */}
+  <section id={`${lesson.id}-concept`} class="rounded-xl border border-slate-200 bg-white p-4">
+    <h3 class="text-sm font-bold text-slate-900">3. แนวคิดและหลักการ (Concept)</h3>
+    <div class="mt-2 space-y-3 text-sm leading-relaxed text-slate-700">
+      {lesson.concept.paragraphs.map((p) => (
+        <p set:html={formatEnTerms(p)} />
+      ))}
+    </div>
+    <div class="mt-3 space-y-1.5 rounded-lg bg-slate-900 p-3 font-mono text-xs text-sky-200">
+      {lesson.concept.formulas.map((f) => (
+        <div>{f}</div>
+      ))}
+    </div>
+  </section>
+
+  {/* 4. Example */}
+  <section id={`${lesson.id}-example`} class="rounded-xl border border-slate-200 bg-slate-50 p-4">
+    <h3 class="text-sm font-bold text-slate-900">4. {lesson.example.title}</h3>
+    <ol class="mt-2 list-decimal space-y-2 pl-5 text-sm leading-relaxed text-slate-700">
+      {lesson.example.steps.map((step) => (
+        <li set:html={formatEnTerms(step)} />
+      ))}
+    </ol>
+  </section>
+
+  {/* 5. Sim */}
+  <section id={`${lesson.id}-sim`} class="rounded-xl border border-slate-200 bg-white p-4">
+    <h3 class="text-sm font-bold text-slate-900">
+      5. ตัวจำลองโต้ตอบ {lesson.sim.id ? `(${lesson.sim.id})` : ''}
+    </h3>
+    <p class="mt-1.5 text-sm leading-relaxed text-slate-600" set:html={formatEnTerms(lesson.sim.note)} />
+  </section>
+
+  {/* 6. Exercise */}
+  <section id={`${lesson.id}-exercise`} class="rounded-xl border border-slate-200 bg-white p-4">
+    <h3 class="text-sm font-bold text-slate-900">6. แบบฝึกหัด (Exercise)</h3>
+    <div class="mt-2 space-y-3 text-sm leading-relaxed text-slate-700">
+      <div class="rounded-lg border border-sky-200 bg-sky-50 p-3">
+        <p class="font-semibold text-sky-900">ระดับ 1 — มีแนวทาง (Guided)</p>
+        <p class="mt-1" set:html={formatEnTerms(lesson.exercise.guided)} />
+      </div>
+      <div class="rounded-lg border border-slate-200 bg-slate-50 p-3">
+        <p class="font-semibold text-slate-900">ระดับ 2 — ฝึกคิดเอง (Independent)</p>
+        <p class="mt-1" set:html={formatEnTerms(lesson.exercise.independent)} />
+      </div>
+    </div>
+  </section>
+
+  {/* 7. Quiz */}
+  <section id={`${lesson.id}-quiz`} class="rounded-xl border border-slate-200 bg-white p-4">
+    <h3 class="text-sm font-bold text-slate-900">7. แบบทดสอบท้ายบท (Quiz)</h3>
+    <p class="mt-1.5 text-sm text-slate-600">
+      {lesson.quiz.length === 0
+        ? 'แบบทดสอบจะเปิดใช้งานในรอบที่ 3'
+        : `มีคำถามทั้งหมด ${lesson.quiz.length} ข้อ`}
+    </p>
+  </section>
+
+  {/* 8. Summary */}
+  <section id={`${lesson.id}-summary`} class="rounded-xl border border-slate-200 bg-slate-50 p-4">
+    <h3 class="text-sm font-bold text-slate-900">8. สรุปสาระสำคัญ (Summary)</h3>
+    <ul class="mt-2 list-disc space-y-1.5 pl-5 text-sm leading-relaxed text-slate-700">
+      {lesson.summary.bullets.map((b) => (
+        <li set:html={formatEnTerms(b)} />
+      ))}
+    </ul>
+    <div class="mt-3 flex flex-wrap gap-1.5">
+      {lesson.summary.keywords.map((kw) => (
+        <span lang="en" class="rounded-md bg-slate-200 px-2 py-0.5 text-xs font-medium text-slate-700">
+          {kw}
+        </span>
+      ))}
+    </div>
+  </section>
+</div>
