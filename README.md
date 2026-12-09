@@ -9,7 +9,7 @@
 
 - ชุดออกแบบเสร็จแล้ว → [`design/`](design/README.md)
 - repo GitHub: [`SRIRATTANASAK/Hypothesis_Testing`](https://github.com/SRIRATTANASAK/Hypothesis_Testing) (สร้าง 8 ธ.ค. 2026)
-- P0 เสร็จแล้ว → [`web/`](web/README.md) (โครง Astro 5 + React + Tailwind, ฟอนต์ไทย, `course.ts` 6 โมดูล 19 บท, CI gate `PAGES_ENABLED`)
+- P0 เสร็จแล้ว → [`web/`](web/README.md) (โครง Astro 5 + React + Tailwind, ฟอนต์ไทย, `course.ts` 6 โมดูล 9 บท 48 ข้อ 4.25 ชั่วโมง, H4 อยู่ระหว่างทำ, CI gate `PAGES_ENABLED`)
 
 ## การรันเว็บในเครื่อง
 
@@ -26,8 +26,8 @@ npm run check
 | หัวข้อ | ค่า |
 |---|---|
 | โมดูล | 6 (H1–H6) |
-| บทเรียน | 19 |
-| เวลาเรียน | ≈10.5 ชั่วโมง |
+| บทเรียน | 9 (48 ข้อ) |
+| เวลาเรียน | 4.25 ชั่วโมง (H4 อยู่ระหว่างทำ) |
 | ตัวจำลอง | 16 |
 | กลุ่มเป้าหมาย | Manufacturing / Process / Quality / Production / Industrial / CI Engineer |
 

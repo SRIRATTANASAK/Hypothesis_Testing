@@ -1,0 +1,15 @@
+# Dataset: ht_machine_ab | Unit: mm | A: 6 rows | B: 7 rows
+group,value_mm
+A,12.1
+A,12.4
+A,11.9
+A,12.3
+A,12.0
+A,12.2
+B,12.6
+B,12.9
+B,12.4
+B,12.8
+B,13.0
+B,12.7
+B,12.5

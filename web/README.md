@@ -19,7 +19,7 @@ Node ≥ 22 · `base` ของเว็บคือ `/Hypothesis_Testing` (GitH
 
 | เฟส | ขอบเขต | สถานะ |
 |---|---|---|
-| P0 | โครง `web/`, Astro + TS + Tailwind, ฟอนต์ไทย, layout, `course.ts` (H1–H6, 19 บท), workflow CI | เสร็จ |
+| P0 | โครง `web/`, Astro + TS + Tailwind, ฟอนต์ไทย, layout, `course.ts` (H1–H6, 9 บท, 48 ข้อ, 4.25 ชม.; H4 อยู่ระหว่างทำ), workflow CI | เสร็จ |
 | P1 | `lib/stats.ts` + test (t-test, paired t, ANOVA, power) | ยังไม่เริ่ม |
 | P1.5 | ชุดข้อมูล `data/*.csv` (9 ไฟล์) | ยังไม่เริ่ม |
 | P2–P5 | เนื้อหาบทเรียน H1–H6 + ตัวจำลองหลัก S01–S09 | ยังไม่เริ่ม |
@@ -32,7 +32,7 @@ Node ≥ 22 · `base` ของเว็บคือ `/Hypothesis_Testing` (GitH
 web/
 ├── astro.config.mjs          # site + base + tailwind plugin
 ├── src/
-│   ├── lib/course.ts         # แคตตาล็อก H1–H6 (19 บท, 104 quiz) ที่เดียว
+│   ├── lib/course.ts         # แคตตาล็อก H1–H6 (9 บท, 48 quiz, 4.25 ชม.; H4 อยู่ระหว่างทำ) ที่เดียว
 │   ├── lib/progress.ts       # คะแนน/ความคืบหน้าใน localStorage (ht-training:v1)
 │   ├── lib/urls.ts           # ลิงก์ภายใต้ base path
 │   ├── components/           # Quiz, SimFrame, ProgressPanel (React islands)
