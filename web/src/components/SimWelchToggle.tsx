@@ -90,7 +90,7 @@ export default function SimWelchToggle() {
 
       {showWarning && (
         <div className="rounded-lg border border-amber-300 bg-amber-50 p-3 text-xs text-amber-900">
-          คำเตือน: ขนาดตัวอย่างไม่เท่ากัน (n={gA.n} vs {gB.n}) และ SD ต่างกันมาก ({gA.sd.toFixed(2)} vs {gB.sd.toFixed(2)} mm) — วิธี Pooled อาจให้ผลต่างจาก Welch อย่างมีนัยสำคัญ
+          คำเตือน: ขนาดตัวอย่างไม่เท่ากัน (n={gA.n} vs {gB.n}) และ SD ต่างกันมาก ({gA.sd.toFixed(2)} vs {gB.sd.toFixed(2)} mm) — วิธี Pooled อาจให้ p และช่วงความเชื่อมั่นต่างจาก Welch มาก
         </div>
       )}
 
