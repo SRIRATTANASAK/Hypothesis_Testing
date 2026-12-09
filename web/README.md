@@ -22,7 +22,7 @@ Node ≥ 22 · `base` ของเว็บคือ `/Hypothesis_Testing` (GitH
 | P0 | โครง `web/`, Astro + TS + Tailwind, ฟอนต์ไทย, layout, `course.ts` (H1–H6, 9 บท, 48 ข้อ, 4.25 ชม.; H4 อยู่ระหว่างทำ), workflow CI | เสร็จ |
 | P1 | `lib/stats.ts` + test (2-sample t, Welch/Pooled, tCDF/tQuantile; เหลือ paired t, ANOVA, power) | ทำบางส่วน (H4) |
 | P1.5 | ชุดข้อมูล `data/*.csv` (`ht_machine_ab.csv` เสร็จแล้ว; เหลือชุดอื่น) | ทำบางส่วน (1/9) |
-| P2–P5 | เนื้อหาบทเรียน H1–H6 + ตัวจำลองหลัก S01–S09 | ยังไม่เริ่ม |
+| P2–P5 | เนื้อหาบทเรียน H1–H3 (ทบทวน), H4 (เสร็จ), H5 (เสร็จ — ไม่มีซิม), H6 (ยังไม่เริ่ม) | ทำบางส่วน |
 | P6 | QA มือถือ/a11y/Lighthouse/ตรวจตัวเลข | ยังไม่เริ่ม |
 | P7 | เปิด GitHub Pages จริง | ยังไม่อนุมัติ |
 
