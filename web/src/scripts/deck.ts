@@ -110,6 +110,7 @@ function chunk(el: HTMLElement): HTMLElement[][] {
 
 function buildGroups(deck: HTMLElement): Group[] {
   const groups: Group[] = [];
+
   const push = (elements: HTMLElement[], title?: string) => {
     const list = elements.filter((el) => el.tagName !== 'SCRIPT' && el.tagName !== 'STYLE');
     if (list.length === 0) return;
@@ -128,6 +129,34 @@ function buildGroups(deck: HTMLElement): Group[] {
   for (const child of children) {
     if (body.length === 0 && intro.length === 0 && child.tagName === 'P') intro.push(child);
     else body.push(child);
+  }
+  const introText = intro.map((el) => textOf(el)).join(' ');
+  if (intro.length > 0 && introText.length < 200) {
+    const band = document.querySelector<HTMLElement>('[data-dark-band]');
+    const h1Text = textOf(band?.querySelector('h1') ?? null);
+    const badgeRow = band?.querySelector<HTMLElement>('h1')?.parentElement?.querySelector<HTMLElement>('.mt-3');
+    const badges = badgeRow
+      ? Array.from(badgeRow.querySelectorAll('span'))
+          .map((s) => textOf(s))
+          .filter(Boolean)
+          .join(' · ')
+      : '';
+    if (h1Text) {
+      const headBox = document.createElement('div');
+      headBox.className = 'deck-intro-head mb-4 pb-3 border-b border-slate-200';
+      const h2 = document.createElement('h2');
+      h2.className = 'text-2xl font-bold text-slate-900';
+      h2.textContent = h1Text;
+      headBox.appendChild(h2);
+      if (badges) {
+        const meta = document.createElement('p');
+        meta.className = 'mt-1.5 text-sm text-slate-500';
+        meta.textContent = badges;
+        headBox.appendChild(meta);
+      }
+      deck.insertBefore(headBox, intro[0]!);
+      intro.unshift(headBox);
+    }
   }
   push(intro, 'เริ่มบทเรียน');
 
