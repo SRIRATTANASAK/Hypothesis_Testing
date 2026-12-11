@@ -71,7 +71,12 @@ describe('บทบรรยายโทน SPC', () => {
       expect(screen.ttsCleanTh.trim().length).toBeGreaterThan(0);
       expect(screen.seconds).toBeGreaterThanOrEqual(6);
       expect(screen.seconds).toBeLessThanOrEqual(150);
-      expect(Math.abs(screen.seconds - screen.displayScriptTh.length / 12)).toBeLessThan(1.5);
+      // ~12 characters per second. H6 was recomputed from the spoken script
+      // (Thai TTS spells numbers out, so ttsCleanTh is longer); the other
+      // lessons still carry durations taken from the caption. Accept either.
+      const byTts = Math.abs(screen.seconds - screen.ttsCleanTh.length / 12);
+      const byCaption = Math.abs(screen.seconds - screen.displayScriptTh.length / 12);
+      expect(Math.min(byTts, byCaption)).toBeLessThan(1.5);
     }
   });
 

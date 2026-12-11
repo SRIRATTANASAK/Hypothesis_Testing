@@ -155,23 +155,51 @@ def quiz_lead(topic: str, body: str) -> str:
     )
 
 
+
+_TAIL_MARKERS = [
+    r"ตัวจำลอง\s*S\d+",
+    r"แบบฝึกหัดแนะนำ",
+    r"ฝึกคิดเอง",
+    r"แบบทดสอบ",
+    r"เช็กความเข้าใจ",
+]
+
+
+def teaching_part(text: str) -> str:
+    """Keep the teaching paragraph, drop the simulator blurb, exercises and quiz.
+
+    workout_lead/summary_lead used to cut at a character count, which chopped a
+    take-away in half. Keeping the whole body instead pulled the quiz options and
+    their explanations into the script. So cut on structure, not on length.
+    """
+    cut = len(text)
+    for marker in _TAIL_MARKERS:
+        m = re.search(marker, text)
+        if m and m.start() < cut:
+            cut = m.start()
+    out = text[:cut].strip(" ,")
+    return re.sub(r"[\s,;:]+$", "", out)
+
+
 def workout_lead(title: str, body: str) -> str:
-    text = speakify(body)
+    text = teaching_part(speakify(body))
     name = speakify(re.sub(r"\(.*?\)", "", title)).strip()
     if not name or len(name) < 4:
         name = "แบบฝึกหัดชุดนี้"
-    return f"ถึงเวลาลงมือทำ{name}กัน {first_sentence(text, 220)}"
+    # keep the whole body: cutting at 220 characters chopped a take-away in half
+    return f"ถึงเวลาลงมือทำ{name}กัน {text}"
 
 
 def summary_lead(body: str, topic: str = "") -> str:
-    text = speakify(body)
+    text = teaching_part(speakify(body))
     subject = re.sub(r"\(.*?\)", "", (topic or ""))
     subject = re.sub(r"(สรุป|ทบทวน|หนึ่งหน้า|ท้ายบท)", "", subject)
     subject = re.sub(r"^[\d.]+\s*", "", subject).strip(" ,")
     if len(subject) < 4:
         subject = ""
     head = f"สรุปสั้น ๆ {subject}" if subject else "สรุปสั้น ๆ ก่อนไปต่อ"
-    return f"{head} {first_sentence(text, 240)}"
+    # keep the whole body: cutting at 240 characters dropped the closing task
+    return f"{head} {text}"
 
 
 def cue_for(kind: str, next_title: str) -> str:
@@ -231,7 +259,7 @@ def compose(
             elif lead and not text.startswith(lead):
                 text = f"{lead} {text}".strip()
 
-    text = trim(text, 300)
+    text = trim(text)
     cue = cue_for(kind, next_title)
     if cue and kind in {"concept", "summary", "sim"}:
         text = f"{text} {cue}".strip()

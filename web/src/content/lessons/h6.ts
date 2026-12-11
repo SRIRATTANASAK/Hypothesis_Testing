@@ -184,7 +184,7 @@ export const H6_LESSONS: H6LessonContent[] = [
           'ดูข้อมูลการอบชุบแปดรันของเรา จริง ๆ แล้วมีสองกะ กะเช้าวัดได้เฉลี่ยประมาณห้าสิบจุดหก มิลลิเมตร กะเย็นวัดได้ประมาณสี่สิบแปดจุดสาม มิลลิเมตร ต่างกันเกินสองมิลลิเมตร ทั้งที่ทั้งสองกะอบทั้งสูตร A และสูตร B มาอย่างละเท่า ๆ กัน ถ้าเราเก็บข้อมูลโดยไม่สนใจกะ ความต่างของกะนี้จะกลายเป็นนอยซ์มหาศาลที่กลบความต่างของสูตรซึ่งมีอยู่จริงเพียงศูนย์จุดแปดห้ามิลลิเมตร',
         ],
         enReference:
-          'Our eight cure runs actually came from two shifts. Morning runs read about 50.5 mm and evening runs about 48.3 mm, a gap above two millimetres, even though the recipe was the same. If we ignore the shift, that gap becomes enormous noise that buries the real recipe difference of 0.85 mm.',
+          'Our eight cure runs actually came from two shifts. Morning runs read about 50.6 mm and evening runs about 48.3 mm, a gap above two millimetres, even though both shifts ran both recipes A and B in equal numbers. If we ignore the shift, that gap becomes enormous noise that buries the real recipe difference of 0.85 mm.',
       },
       {
         key: 's4',

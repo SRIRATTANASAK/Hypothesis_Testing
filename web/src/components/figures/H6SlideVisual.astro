@@ -37,7 +37,7 @@ const meta: Record<string, Record<string, VisualMeta>> = {
   'h6-2': {
     s1: {
       alt: 'Completely Randomized Design 2 by 4 run-order grid numbered 1 to 8 showing random draw order B, A, B, B and A, A, B, A.',
-      caption: 'ภาพ 6.2.1: ลำดับรันแบบสุ่มสมบูรณ์ (CRD) 8 รัน: B A B B / A A B A จากการสุ่มจริง ไม่สลับตายตัว',
+      caption: 'ภาพ 6.2.1: ตัวอย่างลำดับรันแบบสุ่มสมบูรณ์ (CRD) 8 รัน: B A B B / A A B A ไม่สลับตายตัว',
     },
     s2: {
       alt: 'Three checked boxes for CRD conditions: homogeneous units, no known nuisance factor, independent runs, with max error df badge.',
@@ -418,7 +418,7 @@ const s6Runs = [
           <rect x="16" y="14" width="608" height="332" fill="#ffffff" stroke="#e2e8f0" stroke-width="1.5" rx="10" />
           <text x="32" y="42" fill="#1e3a8a" font-size="17" font-weight="700">ลำดับรันแบบสุ่มสมบูรณ์ (CRD — 8 รัน)</text>
           <rect x="502" y="22" width="106" height="28" fill="#dbeafe" stroke="#93c5fd" rx="14" />
-          <text x="555" y="41" fill="#1e40af" font-size="14" font-weight="700" text-anchor="middle">สุ่มจากฉลาก</text>
+          <text x="555" y="41" fill="#1e40af" font-size="14" font-weight="700" text-anchor="middle">ตัวอย่างลำดับแบบสุ่ม</text>
 
           {/* 2 x 4 Grid */}
           {s6Runs.map((r) => {
@@ -442,7 +442,7 @@ const s6Runs = [
           <circle cx="196" cy="294" r="7" fill="#2563eb" />
           <text x="210" y="299" fill="#1e40af" font-size="14" font-weight="600">สูตร B (4 รัน)</text>
           <text x="334" y="299" fill="#475569" font-size="14">ลำดับ: B A B B / A A B A</text>
-          <text x="318" y="321" fill="#334155" font-size="13.5" text-anchor="middle">ลำดับนี้ได้จากการสุ่มจริง (ไม่สลับ A-B-A-B ตายตัว) และไม่ได้แบ่งบล็อก</text>
+          <text x="318" y="321" fill="#334155" font-size="13.5" text-anchor="middle">ตัวอย่างลำดับแบบสุ่ม (ไม่สลับ A-B-A-B ตายตัว) และไม่ได้แบ่งบล็อก</text>
         </g>
       )}
 
@@ -892,7 +892,8 @@ const s6Runs = [
 
           {/* Level 2 nodes */}
           <rect x="34" y="122" width="188" height="40" fill="#eff6ff" stroke="#2563eb" stroke-width="1.8" rx="8" />
-          <text x="128" y="147" fill="#1e3a8a" font-size="14.5" font-weight="700" text-anchor="middle">2 กลุ่ม: จับคู่ไหม?</text>
+          <text x="128" y="141" fill="#1e3a8a" font-size="13.5" font-weight="700" text-anchor="middle">2 กลุ่ม</text>
+          <text x="128" y="157" fill="#1e3a8a" font-size="12.5" font-weight="700" text-anchor="middle">จับคู่หรือมีบล็อกไหม?</text>
 
           <rect x="242" y="122" width="198" height="40" fill="#eff6ff" stroke="#2563eb" stroke-width="1.8" rx="8" />
           <text x="341" y="147" fill="#1e3a8a" font-size="14.5" font-weight="700" text-anchor="middle">3+ กลุ่ม: มีบล็อกไหม?</text>
@@ -943,6 +944,7 @@ const s6Runs = [
           <text x="538" y="247" fill="#1e3a8a" font-size="14.5" font-weight="800" text-anchor="middle">Factorial</text>
           <text x="538" y="272" fill="#1d4ed8" font-size="13.5" font-weight="700" text-anchor="middle">→ หลักสูตร DOE</text>
 
+          <text x="320" y="308" fill="#1e40af" font-size="12.5" font-weight="700" text-anchor="middle">2 กลุ่ม ไม่จับคู่ แต่มีบล็อก → RCBD · 3+ กลุ่ม จับคู่ (วัดซ้ำ) → RCBD</text>
           <text x="320" y="328" fill="#475569" font-size="13.5" font-weight="600" text-anchor="middle">อ่านช่วงความเชื่อมั่น 95% CI ประกอบค่า p-value ทุกครั้ง</text>
         </g>
       )}
