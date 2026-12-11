@@ -1,48 +1,48 @@
 {
-  "module": "h1",
-  "code": "H1",
-  "title": "Variation & Cost — ความผันผวนและต้นทุนคุณภาพ",
-  "pageId": "h1",
-  "screens": [
-    {
-      "index": 0,
-      "title": "เริ่มบทเรียน",
-      "displayScriptTh": "ยินดีต้อนรับเข้าสู่หลักสูตร Hypothesis Testing หลักสูตรนี้สอนให้คุณตัดสินใจจากข้อมูล ไม่ใช่จากความรู้สึก เริ่มจากพื้นฐานที่สุดก่อน คือความผันผวนของกระบวนการและต้นทุนที่ซ่อนอยู่เมื่อคุณภาพไม่นิ่ง",
-      "ttsCleanTh": "ยินดีต้อนรับเข้าสู่หลักสูตร Hypothesis Testing หลักสูตรนี้สอนให้คุณตัดสินใจจากข้อมูล ไม่ใช่จากความรู้สึก เริ่มจากพื้นฐานที่สุดก่อน คือความผันผวนของกระบวนการและต้นทุนที่ซ่อนอยู่เมื่อคุณภาพไม่นิ่ง",
-      "seconds": 16,
-      "audioId": "AUD-H1-01",
-      "audioFile": "/audio/h1/AUD-H1-01.mp3",
-      "enReference": "Welcome to the Hypothesis Testing course. This course teaches you to decide from data, not from gut feel. We start with the basics: process variation and the hidden costs when quality is unstable."
-    },
-    {
-      "index": 1,
-      "title": "หน้า 2",
-      "displayScriptTh": "สรุปประเด็นทบทวน variation แบ่งเป็น common cause และ special cause การปรับแก้ที่ต้นเหตุเป็น common cause ทำให้ผลแย่ลง (tampering) COPQ คือต้นทุนที่เกิดจากความผันผวน แยกสองชนิดนี้ได้ก่อนจึงจะเลือกเครื่องมือทางสถิติถูก",
-      "ttsCleanTh": "สรุปประเด็นทบทวน ความผันผวน แบ่งเป็น คอมมอนคอส และ สเปเชียลคอส การปรับแก้ที่ต้นเหตุเป็น คอมมอนคอส ทำให้ผลแย่ลง (tampering) COPQ คือต้นทุนที่เกิดจากความผันผวน แยกสองชนิดนี้ได้ก่อนจึงจะเลือกเครื่องมือทางสถิติถูก",
-      "seconds": 18,
-      "audioId": "AUD-H1-02",
-      "audioFile": "/audio/h1/AUD-H1-02.mp3",
-      "enReference": "Review summary: variation splits into common cause and special cause. Adjusting for common cause makes results worse, which is tampering. COPQ is the cost of variation. Separate these two causes first so you pick the right statistical tool."
-    },
-    {
-      "index": 2,
-      "title": "หน้า 3",
-      "displayScriptTh": "เนื้อหาหลักของบทนี้สอนอยู่ในหลักสูตรก่อนหน้า SPC_Training บททบทวนอย่างย่อ ถ้าต้องการเรียนเนื้อหาเต็ม กรุณากลับไปเรียนที่หลักสูตร SPC_Training ตามลิงก์ด้านล่าง",
-      "ttsCleanTh": "เนื้อหาหลักของบทนี้สอนอยู่ในหลักสูตรก่อนหน้า เอสพีซี เทรนนิง บททบทวนอย่างย่อ ถ้าต้องการเรียนเนื้อหาเต็ม กรุณากลับไปเรียนที่หลักสูตร เอสพีซี เทรนนิง ตามลิงก์ด้านล่าง",
-      "seconds": 13,
-      "audioId": "AUD-H1-03",
-      "audioFile": "/audio/h1/AUD-H1-03.mp3",
-      "enReference": "The main content of this module is taught in the earlier SPC_Training course. This is a brief review. If you want the full lessons, please return to SPC_Training using the links below."
-    },
-    {
-      "index": 3,
-      "title": "หน้า 4",
-      "displayScriptTh": "ลิงก์ตรงไปยังบทเรียนในหลักสูตร SPC_Training (เปิดหลักสูตรอื่น) Common vs Special cause (SPC M2L1-S02) ↗ Cost of Poor Quality COPQ (SPC M1L1-S03) ↗",
-      "ttsCleanTh": "ลิงก์ตรงไปยังบทเรียนในหลักสูตร เอสพีซี เทรนนิง (เปิดหลักสูตรอื่น) Common กับ Special cause (เอสพีซี M2L1-S02) Cost of Poor Quality COPQ (เอสพีซี M1L1-S03)",
-      "seconds": 12,
-      "audioId": "AUD-H1-04",
-      "audioFile": "/audio/h1/AUD-H1-04.mp3",
-      "enReference": "Direct links to lessons in SPC_Training (opens another course): Common vs Special cause (SPC M2L1-S02), and Cost of Poor Quality COPQ (SPC M1L1-S03)."
-    }
-  ]
+ "module": "h1",
+ "code": "H1",
+ "title": "Variation & Cost — ความผันผวนและต้นทุนคุณภาพ",
+ "pageId": "h1",
+ "screens": [
+  {
+   "index": 0,
+   "title": "เริ่มบทเรียน",
+   "displayScriptTh": "ยินดีต้อนรับเข้าสู่หลักสูตร Hypothesis Testing หลักสูตรนี้สอนให้คุณตัดสินใจจากข้อมูล ไม่ใช่จากความรู้สึก เริ่มจากพื้นฐานที่สุดก่อน คือความผันผวนของกระบวนการและต้นทุนที่ซ่อนอยู่เมื่อคุณภาพไม่นิ่ง",
+   "ttsCleanTh": "ยินดีต้อนรับเข้าสู่หลักสูตร ไฮโพเทซิส เทสติง หลักสูตรนี้สอนให้คุณตัดสินใจจากข้อมูล ไม่ใช่จากความรู้สึก เริ่มจากพื้นฐานที่สุดก่อน คือความผันผวนของกระบวนการและต้นทุนที่ซ่อนอยู่เมื่อคุณภาพไม่นิ่ง",
+   "seconds": 16,
+   "audioId": "AUD-H1-01",
+   "audioFile": "/audio/h1/AUD-H1-01.mp3",
+   "enReference": "Welcome to the Hypothesis Testing course. This course teaches you to decide from data, not from gut feel. We start with the basics: process variation and the hidden costs when quality is unstable."
+  },
+  {
+   "index": 1,
+   "title": "หน้า 2",
+   "displayScriptTh": "สรุปประเด็นทบทวน variation แบ่งเป็น common cause และ special cause การปรับแก้ที่ต้นเหตุเป็น common cause ทำให้ผลแย่ลง (tampering) COPQ คือต้นทุนที่เกิดจากความผันผวน แยกสองชนิดนี้ได้ก่อนจึงจะเลือกเครื่องมือทางสถิติถูก",
+   "ttsCleanTh": "สรุปประเด็นทบทวน เวริเอชัน แบ่งเป็น คอมมอนคอส และ สเปเชียลคอส การปรับแก้ที่ต้นเหตุเป็น คอมมอนคอส ทำให้ผลแย่ลง (แทมเปอริง) ซีโอพีคิว คือต้นทุนที่เกิดจากความผันผวน แยกสองชนิดนี้ได้ก่อนจึงจะเลือกเครื่องมือทางสถิติถูก",
+   "seconds": 18,
+   "audioId": "AUD-H1-02",
+   "audioFile": "/audio/h1/AUD-H1-02.mp3",
+   "enReference": "Review summary: variation splits into common cause and special cause. Adjusting for common cause makes results worse, which is tampering. COPQ is the cost of variation. Separate these two causes first so you pick the right statistical tool."
+  },
+  {
+   "index": 2,
+   "title": "หน้า 3",
+   "displayScriptTh": "เนื้อหาหลักของบทนี้สอนอยู่ในหลักสูตรก่อนหน้า SPC_Training บททบทวนอย่างย่อ ถ้าต้องการเรียนเนื้อหาเต็ม กรุณากลับไปเรียนที่หลักสูตร SPC_Training ตามลิงก์ด้านล่าง",
+   "ttsCleanTh": "เนื้อหาหลักของบทนี้สอนอยู่ในหลักสูตรก่อนหน้า เอส พี ซี ที อาร์ เอ ไอ เอ็น ไอ เอ็น จี บททบทวนอย่างย่อ ถ้าต้องการเรียนเนื้อหาเต็ม กรุณากลับไปเรียนที่หลักสูตร เอส พี ซี ที อาร์ เอ ไอ เอ็น ไอ เอ็น จี ตามลิงก์ด้านล่าง",
+   "seconds": 18,
+   "audioId": "AUD-H1-03",
+   "audioFile": "/audio/h1/AUD-H1-03.mp3",
+   "enReference": "The main content of this module is taught in the earlier SPC_Training course. This is a brief review. If you want the full lessons, please return to SPC_Training using the links below."
+  },
+  {
+   "index": 3,
+   "title": "หน้า 4",
+   "displayScriptTh": "ลิงก์ตรงไปยังบทเรียนในหลักสูตร SPC_Training (เปิดหลักสูตรอื่น) Common vs Special cause (SPC M2L1-S02) ↗ Cost of Poor Quality COPQ (SPC M1L1-S03) ↗",
+   "ttsCleanTh": "ลิงก์ตรงไปยังบทเรียนในหลักสูตร เอส พี ซี ที อาร์ เอ ไอ เอ็น ไอ เอ็น จี (เปิดหลักสูตรอื่น) คอมมอน วี เอส สเปเชียลคอส (เอส พี ซี เอ็มสองแอลหนึ่งเอสศูนย์สอง) คอสต์ ออฟ พัวร์ ควอลิตี ซีโอพีคิว (เอส พี ซี เอ็มหนึ่งแอลหนึ่งเอสศูนย์สาม)",
+   "seconds": 19,
+   "audioId": "AUD-H1-04",
+   "audioFile": "/audio/h1/AUD-H1-04.mp3",
+   "enReference": "Direct links to lessons in SPC_Training (opens another course): Common vs Special cause (SPC M2L1-S02), and Cost of Poor Quality COPQ (SPC M1L1-S03)."
+  }
+ ]
 }

@@ -1,48 +1,48 @@
 {
-  "module": "h3",
-  "code": "H3",
-  "title": "Hypothesis & p-value — สมมติฐานและการตีความ",
-  "pageId": "h3",
-  "screens": [
-    {
-      "index": 0,
-      "title": "เริ่มบทเรียน",
-      "displayScriptTh": "ยินดีต้อนรับเข้าสู่โมดูล H3 เรื่องสมมติฐานและ p-value บทนี้จะทำให้คุณตีความ p-value ได้อย่างถูกต้อง ว่ามันบอกอะไร และไม่บอกอะไร ซึ่งเป็นจุดที่คนพลาดมากที่สุด",
-      "ttsCleanTh": "ยินดีต้อนรับเข้าสู่โมดูล H3 เรื่องสมมติฐานและ พีแวลู บทนี้จะทำให้คุณตีความ พีแวลู ได้อย่างถูกต้อง ว่ามันบอกอะไร และไม่บอกอะไร ซึ่งเป็นจุดที่คนพลาดมากที่สุด",
-      "seconds": 13,
-      "audioId": "AUD-H3-01",
-      "audioFile": "/audio/h3/AUD-H3-01.mp3",
-      "enReference": "Welcome to Module H3 on hypotheses and p-values. This module helps you interpret p-values accurately: what they tell you, and what they do not, which is where most people slip up."
-    },
-    {
-      "index": 1,
-      "title": "หน้า 2",
-      "displayScriptTh": "สรุปประเด็นทบทวน H0 และ H1 คืออะไร Type I error (α) กับ Type II error (β) p-value บอกอะไร และไม่ได้บอกขนาดของผล นัยสำคัญทางสถิติไม่เท่ากับนัยสำคัญทางธุรกิจ, power คือโอกาสจับผลต่างได้จริงเมื่อมีอยู่ ทิศทางของ Ha กำหนดวิธีนับ p-value: ทางเดียว (ซ้ายหรือขวา) หรือสองทาง ต้องเลือกก่อนเก็บข้อมูล",
-      "ttsCleanTh": "สรุปประเด็นทบทวน เอชศูนย์ และ H1 คืออะไร ไทป์หนึ่ง เออร์เรอร์ (α) กับ ไทป์สอง เออร์เรอร์ (β) พีแวลู บอกอะไร และไม่ได้บอกขนาดของผล นัยสำคัญทางสถิติไม่เท่ากับนัยสำคัญทางธุรกิจ, power คือโอกาสจับผลต่างได้จริงเมื่อมีอยู่ ทิศทางของ Ha กำหนดวิธีนับ พีแวลู: ทางเดียว (ซ้ายหรือขวา) หรือสองทาง ต้องเลือกก่อนเก็บข้อมูล",
-      "seconds": 24,
-      "audioId": "AUD-H3-02",
-      "audioFile": "/audio/h3/AUD-H3-02.mp3",
-      "enReference": "Review summary: what H0 and H1 are, Type I error (alpha) versus Type II error (beta), what p-value tells you without showing effect size, statistical significance is not business significance, power is the chance to detect a real difference, and Ha direction sets one-tailed or two-tailed testing before collecting data."
-    },
-    {
-      "index": 2,
-      "title": "หน้า 3",
-      "displayScriptTh": "เนื้อหาหลักของบทนี้สอนอยู่ในหลักสูตรก่อนหน้า SPC_Training บททบทวนอย่างย่อ ถ้าต้องการเรียนเนื้อหาเต็ม กรุณากลับไปเรียนที่หลักสูตร SPC_Training ตามลิงก์ด้านล่าง",
-      "ttsCleanTh": "เนื้อหาหลักของบทนี้สอนอยู่ในหลักสูตรก่อนหน้า เอสพีซี เทรนนิง บททบทวนอย่างย่อ ถ้าต้องการเรียนเนื้อหาเต็ม กรุณากลับไปเรียนที่หลักสูตร เอสพีซี เทรนนิง ตามลิงก์ด้านล่าง",
-      "seconds": 13,
-      "audioId": "AUD-H3-03",
-      "audioFile": "/audio/h3/AUD-H3-03.mp3",
-      "enReference": "The main content of this module is taught in the earlier SPC_Training course. This is a brief review. If you want the full lessons, please return to SPC_Training using the links below."
-    },
-    {
-      "index": 3,
-      "title": "หน้า 4",
-      "displayScriptTh": "ลิงก์ตรงไปยังบทเรียนในหลักสูตร SPC_Training (เปิดหลักสูตรอื่น) H0 / H1 (SPC M3L3-S01) ↗ Alpha Type I error (SPC M3L3-S02) ↗ Beta & Power (SPC M3L3-S03) ↗ p-value (SPC M3L3-S04) ↗ Statistical vs Practical significance (SPC M3L3-S05) ↗",
-      "ttsCleanTh": "ลิงก์ตรงไปยังบทเรียนในหลักสูตร เอสพีซี เทรนนิง (เปิดหลักสูตรอื่น) เอชศูนย์ / H1 (เอสพีซี M3L3-S01) Alpha ไทป์หนึ่ง เออร์เรอร์ (เอสพีซี M3L3-S02) Beta & Power (เอสพีซี M3L3-S03) พีแวลู (เอสพีซี M3L3-S04) Statistical กับ Practical significance (เอสพีซี M3L3-S05)",
-      "seconds": 19,
-      "audioId": "AUD-H3-04",
-      "audioFile": "/audio/h3/AUD-H3-04.mp3",
-      "enReference": "Direct links to lessons in SPC_Training: Hypothesis and p-value (SPC M3L1-S01), Type I and Type II errors (SPC M3L1-S03), Practical vs Statistical significance (SPC M3L1-S04), and One-tailed vs Two-tailed tests (SPC M3L1-S05)."
-    }
-  ]
+ "module": "h3",
+ "code": "H3",
+ "title": "Hypothesis & p-value — สมมติฐานและการตีความ",
+ "pageId": "h3",
+ "screens": [
+  {
+   "index": 0,
+   "title": "เริ่มบทเรียน",
+   "displayScriptTh": "ยินดีต้อนรับเข้าสู่โมดูล H3 เรื่องสมมติฐานและ p-value บทนี้จะทำให้คุณตีความ p-value ได้อย่างถูกต้อง ว่ามันบอกอะไร และไม่บอกอะไร ซึ่งเป็นจุดที่คนพลาดมากที่สุด",
+   "ttsCleanTh": "ยินดีต้อนรับเข้าสู่โมดูล เอชสาม เรื่องสมมติฐานและ พีแวลู บทนี้จะทำให้คุณตีความ พีแวลู ได้อย่างถูกต้อง ว่ามันบอกอะไร และไม่บอกอะไร ซึ่งเป็นจุดที่คนพลาดมากที่สุด",
+   "seconds": 13,
+   "audioId": "AUD-H3-01",
+   "audioFile": "/audio/h3/AUD-H3-01.mp3",
+   "enReference": "Welcome to Module H3 on hypotheses and p-values. This module helps you interpret p-values accurately: what they tell you, and what they do not, which is where most people slip up."
+  },
+  {
+   "index": 1,
+   "title": "หน้า 2",
+   "displayScriptTh": "สรุปประเด็นทบทวน H0 และ H1 คืออะไร Type I error (α) กับ Type II error (β) p-value บอกอะไร และไม่ได้บอกขนาดของผล นัยสำคัญทางสถิติไม่เท่ากับนัยสำคัญทางธุรกิจ, power คือโอกาสจับผลต่างได้จริงเมื่อมีอยู่ ทิศทางของ Ha กำหนดวิธีนับ p-value: ทางเดียว (ซ้ายหรือขวา) หรือสองทาง ต้องเลือกก่อนเก็บข้อมูล ไม่ใช่หลังเห็นผล",
+   "ttsCleanTh": "สรุปประเด็นทบทวน เอชศูนย์ และ เอชหนึ่ง คืออะไร ที วาย พี อี ไอ เออร์เรอร์ ( แอลฟา ) กับ ที วาย พี อี สอง เออร์เรอร์ ( บีตา ) พีแวลู บอกอะไร และไม่ได้บอกขนาดของผล นัยสำคัญทางสถิติไม่เท่ากับนัยสำคัญทางธุรกิจ, พาวเวอร์ คือโอกาสจับผลต่างได้จริงเมื่อมีอยู่ ทิศทางของ เอชเอ กำหนดวิธีนับ พีแวลู: ทางเดียว (ซ้ายหรือขวา) หรือสองทาง ต้องเลือกก่อนเก็บข้อมูล ไม่ใช่หลังเห็นผล",
+   "seconds": 30,
+   "audioId": "AUD-H3-02",
+   "audioFile": "/audio/h3/AUD-H3-02.mp3",
+   "enReference": "Review summary: what H0 and H1 are, Type I error (alpha) versus Type II error (beta), what p-value tells you without showing effect size, statistical significance is not business significance, power is the chance to detect a real difference, and Ha direction sets one-tailed or two-tailed testing before collecting data."
+  },
+  {
+   "index": 2,
+   "title": "หน้า 3",
+   "displayScriptTh": "เนื้อหาหลักของบทนี้สอนอยู่ในหลักสูตรก่อนหน้า SPC_Training บททบทวนอย่างย่อ ถ้าต้องการเรียนเนื้อหาเต็ม กรุณากลับไปเรียนที่หลักสูตร SPC_Training ตามลิงก์ด้านล่าง",
+   "ttsCleanTh": "เนื้อหาหลักของบทนี้สอนอยู่ในหลักสูตรก่อนหน้า เอส พี ซี ที อาร์ เอ ไอ เอ็น ไอ เอ็น จี บททบทวนอย่างย่อ ถ้าต้องการเรียนเนื้อหาเต็ม กรุณากลับไปเรียนที่หลักสูตร เอส พี ซี ที อาร์ เอ ไอ เอ็น ไอ เอ็น จี ตามลิงก์ด้านล่าง",
+   "seconds": 18,
+   "audioId": "AUD-H3-03",
+   "audioFile": "/audio/h3/AUD-H3-03.mp3",
+   "enReference": "The main content of this module is taught in the earlier SPC_Training course. This is a brief review. If you want the full lessons, please return to SPC_Training using the links below."
+  },
+  {
+   "index": 3,
+   "title": "หน้า 4",
+   "displayScriptTh": "ลิงก์ตรงไปยังบทเรียนในหลักสูตร SPC_Training (เปิดหลักสูตรอื่น) H0 / H1 (SPC M3L3-S01) ↗ Alpha Type I error (SPC M3L3-S02) ↗ Beta & Power (SPC M3L3-S03) ↗ p-value (SPC M3L3-S04) ↗ Statistical vs Practical significance (SPC M3L3-S05) ↗",
+   "ttsCleanTh": "ลิงก์ตรงไปยังบทเรียนในหลักสูตร เอส พี ซี ที อาร์ เอ ไอ เอ็น ไอ เอ็น จี (เปิดหลักสูตรอื่น) เอชศูนย์ / เอชหนึ่ง (เอส พี ซี เอ็มสามแอลสามเอสศูนย์หนึ่ง) แอลฟา ที วาย พี อี ไอ เออร์เรอร์ (เอส พี ซี เอ็มสามแอลสามเอสศูนย์สอง) บีตา และ พาวเวอร์ (เอส พี ซี เอ็มสามแอลสามเอสศูนย์สาม) พีแวลู (เอส พี ซี เอ็มสามแอลสามเอสศูนย์สี่) สแตทิสติคอล วี เอส แพรคติคอล ซิกนิฟิแคนซ์ (เอส พี ซี เอ็มสามแอลสามเอสศูนย์ห้า)",
+   "seconds": 33,
+   "audioId": "AUD-H3-04",
+   "audioFile": "/audio/h3/AUD-H3-04.mp3",
+   "enReference": "Direct links to lessons in SPC_Training: Hypothesis and p-value (SPC M3L1-S01), Type I and Type II errors (SPC M3L1-S03), Practical vs Statistical significance (SPC M3L1-S04), and One-tailed vs Two-tailed tests (SPC M3L1-S05)."
+  }
+ ]
 }

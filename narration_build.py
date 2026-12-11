@@ -430,11 +430,11 @@ def main() -> None:
     print(f"total screens: {total}")
 
     # H6 needs its spoken-form pass (Thai technical terms, durations from the
-    # spoken text, index CSV). Run it here so a plain rebuild cannot regress.
-    if any(m == "h6" for m, _, _, _, _ in manifest):
-        import narration_apply_fixes
+    # spoken text, index CSV). H1 to H5 need the same Latin and digit sweep, so
+    # every module goes through the pass; a plain rebuild cannot regress.
+    import narration_apply_fixes
 
-        narration_apply_fixes.main()
+    narration_apply_fixes.main()
 
 
 if __name__ == "__main__":

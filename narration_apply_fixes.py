@@ -1,21 +1,26 @@
 # -*- coding: utf-8 -*-
-"""Turn the generated H6 narration into its spoken form.
+"""Turn the generated narration into its spoken form.
 
 Run from the repo root, right after the builder:
 
-    python narration_build.py --module h6
-    python narration_apply_fixes.py
+    python narration_build.py
 
-It lives in the repo, not in a task folder, because a plain
-`narration_build.py --module h6` on its own would otherwise bring back the
-English technical terms and the caption-based durations, and the index CSV
-would disagree with the JSON the audio step reads.
+`narration_build.py` calls this at the end of every rebuild, for every module.
+
+Three things happen here. H6 gets its wording fixes (Thai technical terms,
+opening sentences that read like a form label). Every module gets the Thai-only
+spoken pass, so no Latin letter, digit or symbol reaches the voice engine. Every
+module gets a duration taken from the spoken text rather than the caption, which
+is what the player's time bar follows. The index CSV is rewritten from the JSON
+the audio step reads, so the two can never disagree.
 """
 from __future__ import annotations
 
 import json
 import re
 from pathlib import Path
+
+from narration_thai_speech import leftovers, spoken
 
 ROOT = Path(__file__).resolve().parent
 OUT = ROOT / "web" / "src" / "data" / "narration"
@@ -121,22 +126,35 @@ def rewrite_index() -> None:
 
 
 def main() -> None:
-    path = OUT / "h6.json"
-    data = json.loads(path.read_text(encoding="utf-8"))
-    for screen in data["screens"]:
-        idx = screen["index"]
-        screen["displayScriptTh"] = fix_caption(screen["displayScriptTh"])
-        tts = fix_spoken(screen["ttsCleanTh"])
-        if idx in OPENERS:
-            a, b = OPENERS[idx]
-            if tts.startswith(a):
-                tts = b + tts[len(a):]
-        screen["ttsCleanTh"] = tts
-        # the audio lasts as long as the spoken text, not the caption
-        screen["seconds"] = max(6, round(len(tts) / 12))
-    path.write_text(json.dumps(data, ensure_ascii=False, indent=1) + "\n", encoding="utf-8")
+    total = patched = dirty = 0
+    for path in sorted(OUT.glob("h*.json")):
+        data = json.loads(path.read_text(encoding="utf-8"))
+        is_h6 = path.stem == "h6"
+        for screen in data["screens"]:
+            idx = screen["index"]
+            tts = screen["ttsCleanTh"]
+            if is_h6:
+                # the H6 wording fixes are specific to that lesson's screens
+                screen["displayScriptTh"] = fix_caption(screen["displayScriptTh"])
+                tts = fix_spoken(tts)
+                if idx in OPENERS:
+                    a, b = OPENERS[idx]
+                    if tts.startswith(a):
+                        tts = b + tts[len(a):]
+            # Thai-only spoken form: no Latin letters, no digits, no symbols
+            tts = spoken(tts)
+            if tts != screen["ttsCleanTh"]:
+                patched += 1
+            screen["ttsCleanTh"] = tts
+            # the audio lasts as long as the spoken text, not the caption
+            screen["seconds"] = max(6, round(len(tts) / 12))
+            total += 1
+            if leftovers(tts):
+                dirty += 1
+                print(f"  ! {path.stem} screen {idx + 1}: {leftovers(tts)[:6]}")
+        path.write_text(json.dumps(data, ensure_ascii=False, indent=1) + "\n", encoding="utf-8")
     rewrite_index()
-    print(f"patched {len(data['screens'])} screens and rewrote {INDEX.name}")
+    print(f"patched {patched} of {total} screens, rewrote {INDEX.name}, dirty screens: {dirty}")
 
 
 if __name__ == "__main__":
