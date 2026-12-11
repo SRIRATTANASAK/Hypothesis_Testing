@@ -429,6 +429,13 @@ def main() -> None:
     (ROOT / "narration" / "HT_narration_index.csv").write_text("\ufeff" + "\n".join(csv_lines) + "\n", encoding="utf-8")
     print(f"total screens: {total}")
 
+    # H6 needs its spoken-form pass (Thai technical terms, durations from the
+    # spoken text, index CSV). Run it here so a plain rebuild cannot regress.
+    if any(m == "h6" for m, _, _, _, _ in manifest):
+        import narration_apply_fixes
+
+        narration_apply_fixes.main()
+
 
 if __name__ == "__main__":
     main()
