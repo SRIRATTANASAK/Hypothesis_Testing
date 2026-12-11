@@ -296,7 +296,9 @@ def classify(screen: dict, index: int) -> str:
         return "sim"
     if screen.get("has_table") and len(screen.get("table_cells") or []) >= 3 and len(screen.get("prose") or "") < 120:
         return "table"
-    if "แบบทดสอบ" in title or "Quiz" in title or "ทดสอบ" in title:
+    # A screen is a quiz screen only when the title names the quiz block itself.
+    # "ทำไมไม่ทดสอบ ทีเทสต์ ซ้ำ ๆ" is a teaching screen and must keep its lesson text.
+    if "แบบทดสอบ" in title or "Quiz" in title or "เช็กความเข้าใจ" in title:
         return "quiz"
     if "แบบฝึกหัด" in title or "Workshop" in title:
         return "workout"

@@ -61,6 +61,12 @@ export default function SimBlockingGame() {
         </button>
       </div>
 
+      <p className="mt-2 text-[11px] leading-relaxed text-slate-600">
+        {usePreset
+          ? 'ตัวเลขชุดนี้มาจากไฟล์ ht_rcbd.csv (8 รันจริง)'
+          : 'ตัวเลขชุดนี้เป็นข้อมูลจำลองที่สร้างจากการปรับสไลเดอร์ ไม่ใช่ 8 รันจริง — ใช้ดูทิศทางของผลเท่านั้น กด “ค่าตั้งต้นจาก CSV” เพื่อกลับไปใช้ข้อมูลจริง'}
+      </p>
+
       <div className="mt-3 grid gap-3 sm:grid-cols-2">
         <label className="block rounded-lg border border-slate-200 bg-white p-3 text-xs">
           <div className="flex justify-between font-semibold">

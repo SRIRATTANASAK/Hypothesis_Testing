@@ -24,6 +24,14 @@ export default function SimMethodSelector() {
         example: 'เปรียบเทียบความยาวชิ้นงานจากเครื่อง A กับเครื่อง B ที่สุ่มแยกกัน',
       };
     }
+    if (groups === '3+' && paired === 'yes') {
+      return {
+        method: 'RCBD — วัดซ้ำโดยถือหน่วยเป็นบล็อก',
+        reason:
+          'วัดซ้ำบนชิ้นงานหรือคนเดิม 3 ครั้งขึ้นไป ค่าที่มาจากหน่วยเดียวกันไม่เป็นอิสระต่อกัน หน่วยทดลองจึงต้องเป็นบล็อก (repeated measures) ถ้าปล่อยเป็น CRD ธรรมดาจะได้ df ผิดและ p หลอก',
+        example: 'วัดความแข็งชิ้นงานเดิม 4 ชิ้นที่ 3 อุณหภูมิ หรือวัดคนเดิม 4 คน กับ 3 สูตร',
+      };
+    }
     if (block === 'yes') {
       return {
         method: 'RCBD (Randomized Complete Block Design)',

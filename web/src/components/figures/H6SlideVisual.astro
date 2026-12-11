@@ -6,216 +6,1052 @@ interface Props {
 
 const { lessonId, screenKey } = Astro.props;
 
-type VisualSpec = {
+type VisualMeta = {
   alt: string;
   caption: string;
-  title: string;
-  line1: string;
-  line2: string;
-  badge?: string;
 };
 
-const visuals: Record<string, Record<string, VisualSpec>> = {
+const meta: Record<string, Record<string, VisualMeta>> = {
   'h6-1': {
     s1: {
-      alt: 'Dot plot of three machines A (12.183 mm), B (12.700 mm), and C (12.403 mm) with n=6 parts each.',
-      caption: 'ภาพ 6.1.1: กราฟจุดของ 3 เครื่องจักร (A 12.183, B 12.700, C 12.403 mm) ชิ้นละ 6 ตัวอย่าง',
-      title: 'H6.1: Three Machines Dot Plot (n = 6 each)',
-      line1: 'A = 12.183 mm  ·  B = 12.700 mm  ·  C = 12.403 mm',
-      line2: 'Compare 3+ groups simultaneously with One-Way ANOVA',
-      badge: '18 parts',
+      alt: 'Dot plot of 18 parts across three machines A (mean 12.183 mm), B (mean 12.700 mm), and C (mean 12.403 mm) on a 12.0 to 12.9 mm axis.',
+      caption: 'ภาพ 6.1.1: กราฟจุดของ 3 เครื่องจักร (A 12.183, B 12.700, C 12.403 mm) เครื่องละ 6 ชิ้น รวม 18 ชิ้น',
     },
     s2: {
-      alt: 'Three pairwise t-tests (A-B, B-C, A-C) inflating family-wise Type I error from 5% to 14.3%.',
-      caption: 'ภาพ 6.1.2: ทำ t-test ซ้ำ 3 คู่ ทำให้ความเสี่ยงฟ้องผิดรวม (FWER) พุ่งจาก 5% เป็น 14.3%',
-      title: 'Why Not Repeated t-Tests? (3 Pairs)',
-      line1: 'A vs B (5%)  +  B vs C (5%)  +  A vs C (5%)',
-      line2: 'Family-wise error = 1 − 0.95³ = 14.3%  →  Use ANOVA (5%)',
-      badge: 'α = 14.3%',
+      alt: 'Fan of three pairwise t-tests (5% each) inflating family-wise error to 14.3% compared with a single 5% One-Way ANOVA bar.',
+      caption: 'ภาพ 6.1.2: ทำ t-test ซ้ำ 3 คู่ (คู่ละ 5%) ทำให้ความเสี่ยงฟ้องผิดรวมพุ่งเป็น 14.3% เทียบกับ ANOVA ครั้งเดียวที่ 5%',
     },
     s3: {
-      alt: 'Variance decomposition stacked bar: SST (0.9726) = SSB (0.8067, 82.9%) + SSW (0.1659, 17.1%).',
-      caption: 'ภาพ 6.1.3: การแตกความผันผวน SST = SSB (ระหว่างกลุ่ม 82.9%) + SSW (ภายในกลุ่ม 17.1%)',
-      title: 'Variance Split: SST = SSB + SSW',
-      line1: 'SSB = 0.8067 (82.9%)  |  SSW = 0.1659 (17.1%)',
-      line2: 'F = MSB / MSW = 0.4034 / 0.0111 = 36.48',
-      badge: 'SST = 0.9726',
+      alt: 'Stacked bar splitting SST (0.9726) into SSB (0.8067, 82.9%) and SSW (0.1659, 17.1%) with an F arrow of 36.48.',
+      caption: 'ภาพ 6.1.3: การแตกความผันผวน SST = 0.9726 เป็น SSB (82.9%) + SSW (17.1%) ได้ค่า F = 36.48',
     },
     s4: {
-      alt: 'One-Way ANOVA table for three machines showing df(2, 15), MSB 0.4034, MSW 0.0111, F = 36.48, p < 0.001.',
+      alt: 'One-Way ANOVA table with shaded header showing Between (SS 0.8067, df 2, MS 0.4034, F 36.48, p < 0.001), Within (SS 0.1659, df 15, MS 0.0111), and Total (SS 0.9726, df 17).',
       caption: 'ภาพ 6.1.4: ตาราง ANOVA ข้อมูล 3 เครื่องจักร ได้ค่า F = 36.48, df = (2, 15), p < 0.001',
-      title: 'ANOVA Table: 3 Machines (mm)',
-      line1: 'Between: SS=0.8067, df=2, MS=0.4034  ·  F = 36.48',
-      line2: 'Within: SS=0.1659, df=15, MS=0.0111  ·  p < 0.001',
-      badge: 'F = 36.48',
     },
     s5: {
-      alt: 'Decision flow: ANOVA significant (p < 0.05) leads to post-hoc pair comparison or confidence intervals.',
-      caption: 'ภาพ 6.1.5: ผังตัดสินใจเมื่อ ANOVA มีนัยสำคัญ → ตรวจต่อด้วย Post-hoc หรือ CI เพื่อหาคู่ที่ต่าง',
-      title: 'Decision Flow: Significant → Which Pair?',
-      line1: '1. ANOVA F = 36.48 (p < 0.001) → At least one differs',
-      line2: '2. Follow-up post-hoc / CI  →  Test interactively in S13',
-      badge: 'S13',
+      alt: 'Three-box decision flow: ANOVA F = 36.48 significant leads to asking which pair differs and following up with post-hoc or 95% CI, tagged S13.',
+      caption: 'ภาพ 6.1.5: ผังตัดสินใจเมื่อ ANOVA มีนัยสำคัญ (F = 36.48) → หาคู่ที่ต่างด้วย Post-hoc / 95% CI (S13)',
     },
   },
   'h6-2': {
     s1: {
-      alt: 'Completely Randomized Design (CRD) run order grid randomizing 8 cure runs without grouping.',
-      caption: 'ภาพ 6.2.1: ตารางลำดับรันแบบสุ่มสมบูรณ์ (CRD) 8 รัน โดยไม่จัดกลุ่มบล็อก',
-      title: 'H6.2: CRD Random Run Order (8 Runs)',
-      line1: 'Run 1..8: A, B, A, B, A, B, A, B (completely randomized)',
-      line2: 'Every run has equal chance; no blocking factor assigned',
-      badge: 'CRD',
+      alt: 'Completely Randomized Design 2 by 4 run-order grid numbered 1 to 8 showing random draw order B, A, B, B and A, A, B, A.',
+      caption: 'ภาพ 6.2.1: ลำดับรันแบบสุ่มสมบูรณ์ (CRD) 8 รัน: B A B B / A A B A จากการสุ่มจริง ไม่สลับตายตัว',
     },
     s2: {
-      alt: 'Three CRD assumptions: homogeneous units, no known time/shift nuisance factor, independent runs.',
-      caption: 'ภาพ 6.2.2: 3 เงื่อนไขที่เหมาะกับ CRD: หน่วยทดลองคล้ายกัน ไม่มีตัวกวนที่รู้ล่วงหน้า และรันอิสระ',
-      title: 'CRD Assumptions (3 Checkmarks)',
-      line1: '✓ Homogeneous units   ✓ No known nuisance shift',
-      line2: '✓ Independent runs  →  Max error df, but vulnerable to noise',
+      alt: 'Three checked boxes for CRD conditions: homogeneous units, no known nuisance factor, independent runs, with max error df badge.',
+      caption: 'ภาพ 6.2.2: 3 เงื่อนไขที่เหมาะกับ CRD พร้อมข้อได้เปรียบ max error df',
     },
     s3: {
-      alt: 'Shift effect chart showing morning shift (~50.5 mm) vs evening shift (~48.3 mm), a > 2 mm gap.',
-      caption: 'ภาพ 6.2.3: อิทธิพลกะเช้า (~50.5 mm) ต่างจากกะเย็น (~48.3 mm) เกิน 2 mm จนกลบผลต่างสูตร 0.85 mm',
-      title: 'Hidden Shift Noise: Morning vs Evening',
-      line1: 'Morning shift ≈ 50.5 mm  vs  Evening shift ≈ 48.3 mm',
-      line2: 'Shift gap (> 2 mm) buries real cure difference (0.85 mm)',
-      badge: 'Δshift > 2 mm',
+      alt: 'Shift chart comparing morning shift (mean 50.6 mm) and evening shift (mean 48.3 mm) showing a 2.25 mm shift gap beside a 0.85 mm recipe difference inset bar.',
+      caption: 'ภาพ 6.2.3: อิทธิพลกะเช้า (50.6 mm) ต่างจากกะเย็น (48.3 mm) ถึง 2.25 mm กลบผลต่างสูตรจริง 0.85 mm',
     },
     s4: {
-      alt: 'CRD variance bar showing SSW = 10.255 swallowing the shift noise while SSB = 1.445, yielding F = 0.85, p = 0.393.',
-      caption: 'ภาพ 6.2.4: วิเคราะห์แบบ CRD ค่า SSW บวมเป็น 10.255 กลบ SSB 1.445 ทำให้ F = 0.85, p = 0.393',
-      title: 'CRD Analysis: SSW Swallows Shift Noise',
-      line1: 'A = 49.025 vs B = 49.875 (diff 0.85)  ·  SSB = 1.445',
-      line2: 'SSW = 10.255 (MSW = 1.709)  →  F = 0.85, p = 0.393',
-      badge: 'p = 0.393',
+      alt: 'CRD variance bar showing SSW = 10.255 dominated by shaded shift noise 10.125 plus tiny remainder 0.130, yielding F = 0.85 and p = 0.393.',
+      caption: 'ภาพ 6.2.4: วิเคราะห์แบบ CRD ค่า SSW = 10.255 กลืนนอยซ์กะ 10.125 (เหลือ 0.130) ทำให้ F = 0.85, p = 0.393',
     },
     s5: {
-      alt: 'Power vs noise curve showing how uncontrolled shift noise collapses statistical power.',
-      caption: 'ภาพ 6.2.5: กราฟ Power ลดฮวบเมื่อนอยซ์ไหลเข้า SSW — ทดลองสลับกะในตัวจำลอง S14',
-      title: 'Power vs Uncontrolled Noise',
-      line1: 'Higher SSW noise → lower F → missed real treatment effect',
-      line2: 'Toggle hidden shift noise in S14 to see p-value drop',
-      badge: 'S14',
+      alt: 'Before and after comparison: left CRD SSW = 10.255 (F = 0.85) versus right RCBD splitting into SS_block = 10.125 and SSE = 0.130 (F = 55.58).',
+      caption: 'ภาพ 6.2.5: เทียบก่อน-หลังแยกกะ: CRD (SSW 10.255, F 0.85) → RCBD (SS_block 10.125 + SSE 0.130, F 55.58)',
     },
   },
   'h6-3': {
     s1: {
-      alt: 'RCBD block by treatment grid: Morning block (A, B) and Evening block (A, B) randomized within each block.',
-      caption: 'ภาพ 6.3.1: ตาราง RCBD แบ่งบล็อกกะเช้าและกะเย็น โดยทุกบล็อกมีครบทั้งสูตร A และสูตร B',
-      title: 'H6.3: RCBD Block × Treatment Grid',
-      line1: 'Block 1 (Morning): A, B, A, B  |  Block 2 (Evening): A, B, A, B',
-      line2: 'Randomize run order inside each homogeneous block',
-      badge: 'RCBD',
+      alt: 'RCBD 2 blocks by 2 recipes grid showing morning and evening blocks each containing both recipe A and recipe B.',
+      caption: 'ภาพ 6.3.1: ผัง RCBD 2 บล็อก (กะเช้า/กะเย็น) × 2 สูตร (A/B) ทุกบล็อกมีครบทั้งสองสูตร',
     },
     s2: {
-      alt: 'Three-way variance split: SST = SS_treat + SS_block + SSE.',
-      caption: 'ภาพ 6.3.2: การแตกความผันผวน 3 กองของ RCBD: ทรีตเมนต์ + บล็อก + ความคลาดเคลื่อน SSE',
-      title: 'RCBD Three-Way Variance Split',
-      line1: 'SST = SS_treat (1.445) + SS_block (10.125) + SSE (0.130)',
-      line2: 'Block noise leaves error pile; cost = (b − 1) error df',
-      badge: '3 Piles',
+      alt: 'Three-way variance split of SST 11.700 into SS_treat 1.445 (df 1), SS_block 10.125 (df 1), and SSE 0.130 (df 5).',
+      caption: 'ภาพ 6.3.2: การแตกความผันผวน RCBD เป็น 3 กองจาก SST = 11.700 พร้อมต้นทุน df (1 / 1 / 5)',
     },
     s3: {
-      alt: 'RCBD result: removing SS_block 10.125 leaves SSE 0.130 (MSE 0.026), raising F to 55.58 and p to 0.0007.',
-      caption: 'ภาพ 6.3.3: แยก SS_block = 10.125 ออก เหลือ SSE = 0.130 ทำให้ F พุ่งเป็น 55.58, p = 0.0007',
-      title: 'Block Term Removed → SSE = 0.130',
-      line1: 'df = (1, 1, 5)  ·  MSE = 0.026  (down from 1.709)',
-      line2: 'F = 55.58  ·  p = 0.0007  →  Real difference revealed!',
-      badge: 'F = 55.58',
+      alt: 'Before and after error bar chart showing MSE dropping from 1.709 (df 6) to 0.026 (df 5) and F jumping from 0.85 to 55.58.',
+      caption: 'ภาพ 6.3.3: แยกบล็อกออกทำให้ MSE ลดจาก 1.709 เหลือ 0.026 และ F พุ่งจาก 0.85 เป็น 55.58',
     },
     s4: {
-      alt: 'RCBD cautions: know block beforehand, complete treatments per block, no block-treatment interaction, df cost.',
-      caption: 'ภาพ 6.3.4: 4 ข้อจำกัดของ RCBD: รู้บล็อกก่อนเก็บ, ครบทุกทรีตเมนต์, ไม่มี Interaction และเสีย df',
-      title: 'RCBD Cautions & df Cost',
-      line1: '1. Plan block before data   2. All treatments in every block',
-      line2: '3. No block × treatment interaction   4. Cost = b − 1 df',
+      alt: 'RCBD assumption checklist with four cautions and a df cost equals blocks minus 1 badge.',
+      caption: 'ภาพ 6.3.4: 4 ข้อควรระวังของ RCBD พร้อมต้นทุนองศาอิสระ df cost = blocks − 1',
     },
     s5: {
-      alt: 'Side-by-side comparison of CRD (F = 0.85, p = 0.393) vs RCBD (F = 55.58, p = 0.0007) on the same 8 runs.',
-      caption: 'ภาพ 6.3.5: เทียบ CRD (F = 0.85, p = 0.393) กับ RCBD (F = 55.58, p = 0.0007) บน 8 รันเดิม',
-      title: 'CRD vs RCBD Comparison (Same 8 Runs)',
-      line1: 'CRD:  SSW = 10.255 · F = 0.85  · p = 0.393 (missed)',
-      line2: 'RCBD: SSE = 0.130  · F = 55.58 · p = 0.0007 (found) · S15',
-      badge: 'S15',
+      alt: 'Comparison table of CRD versus RCBD across SS, df, F, p, and verdict (not found versus found).',
+      caption: 'ภาพ 6.3.5: ตารางเทียบ CRD กับ RCBD บนข้อมูล 8 รันเดิม (SS, df, F, p และข้อสรุป)',
     },
   },
   'h6-4': {
     s1: {
-      alt: 'Three decision questions before computing: number of groups, paired or independent, known blocking factor.',
-      caption: 'ภาพ 6.4.1: 3 คำถามก่อนเลือกวิธี: (1) กี่กลุ่ม (2) จับคู่ชิ้นเดิมไหม (3) มีตัวกวนที่จัดบล็อกได้ไหม',
-      title: 'H6.4: Three Questions Before Calculating',
-      line1: 'Q1: 2 groups or 3+ groups?   Q2: Paired same unit?',
-      line2: 'Q3: Known nuisance factor to block (shift / lot / operator)?',
-      badge: '3 Questions',
+      alt: 'Three numbered decision signposts with two answer chips each: number of groups, paired or independent, and known blocking factor.',
+      caption: 'ภาพ 6.4.1: 3 คำถามหลักก่อนคำนวณ พร้อมตัวเลือกคำตอบแต่ละข้อ',
     },
     s2: {
-      alt: 'Decision tree routing to Welch t-test, Paired t-test, One-Way ANOVA, or RCBD.',
-      caption: 'ภาพ 6.4.2: แผนผังต้นไม้เลือกวิธี: Welch t, Paired t, One-Way ANOVA และ RCBD',
-      title: 'Hypothesis Testing Decision Tree',
-      line1: '2 groups: Paired → Paired t  |  Unpaired → Welch t',
-      line2: '3+ groups: No block → One-Way ANOVA  |  Block → RCBD',
+      alt: 'Three-level decision tree routing to Welch 2-sample t-test, Paired t-test, One-Way ANOVA, RCBD, and Factorial leading to the DOE course.',
+      caption: 'ภาพ 6.4.2: แผนผังต้นไม้เลือกวิธี: Welch t, Paired t, One-Way ANOVA, RCBD และ Factorial (DOE)',
     },
     s3: {
-      alt: 'Method selection table mapping design conditions to statistical test and confidence interval rule.',
-      caption: 'ภาพ 6.4.3: ตารางเลือกวิธีทดสอบตามโครงสร้างข้อมูล พร้อมอ่าน 95% CI ประกอบทุกครั้ง',
-      title: 'Method Selection Table (Shop-Floor Guide)',
-      line1: 'Welch t · Paired t · One-Way ANOVA · RCBD · Factorial (DOE)',
-      line2: 'Always inspect 95% CI & practical spec, not p-value alone',
+      alt: 'Compact five-row by three-column method selection table listing condition, method, and evidence.',
+      caption: 'ภาพ 6.4.3: ตารางเลือกวิธีทดสอบ 5 กรณีหลัก (เงื่อนไข / วิธี / หลักฐานที่ต้องอ่าน)',
     },
     s4: {
-      alt: 'Four common traps: repeated t-tests, p > 0.05 means no effect, forgetting blocks, wrong SD.',
-      caption: 'ภาพ 6.4.4: 4 กับดักที่พบบ่อย: ทำ t-test ซ้ำ, แปล p > 0.05 ผิด, ลืมบล็อก และใช้ SD ผิดตัว',
-      title: 'Four Common Shop-Floor Traps',
-      line1: '1. Repeated t-tests (FWER)   2. p > 0.05 ≠ no effect',
-      line2: '3. Ignoring known shift block   4. Wrong SD / pooled rule',
-      badge: '4 Traps',
+      alt: 'Four shop-floor warning plates with cross marks: repeated t-tests, misreading p > 0.05, forgetting blocks, and wrong SD.',
+      caption: 'ภาพ 6.4.4: 4 กับดักที่พบบ่อยในงานวิเคราะห์ข้อมูลโรงงาน',
     },
     s5: {
-      alt: 'Course map recap H1 to H6 and bridge to S16 Method Selector and DOE.',
-      caption: 'ภาพ 6.4.5: แผนที่หลักสูตร H1–H6 ครบชุด พร้อมฝึกเลือกวิธีในตัวจำลอง S16',
-      title: 'Course Recap (H1–H6) & Next Steps',
-      line1: 'H1–H3 Foundations → H4 2-Sample → H5 Paired → H6 ANOVA/RCBD',
-      line2: 'Practice with S16 Method Selector → Ready for DOE',
-      badge: 'S16',
+      alt: 'Course map from H1-H3 through H4, H5, and H6 with an S16 exit arrow labelled Ready for DOE.',
+      caption: 'ภาพ 6.4.5: แผนที่หลักสูตร H1–H6 พร้อมป้ายทางออก S16 สู่หลักสูตร DOE',
     },
   },
 };
 
-const spec = visuals[lessonId]?.[screenKey];
+const key = `${lessonId}-${screenKey}`;
+const spec = meta[lessonId]?.[screenKey];
+
+// Exact CSV data for Screen 1 (ht_three_machines.csv)
+const machA = [12.10, 12.32, 12.05, 12.28, 12.15, 12.20];
+const machB = [12.68, 12.85, 12.52, 12.74, 12.79, 12.62];
+const machC = [12.38, 12.45, 12.30, 12.55, 12.41, 12.33];
+const s1X = (v: number) => 104 + ((v - 12.0) / 0.9) * 486;
+const s1Ticks = [12.0, 12.1, 12.2, 12.3, 12.4, 12.5, 12.6, 12.7, 12.8, 12.9];
+
+// Exact CSV data for Screen 8 (ht_crd_shift.csv)
+const s8Y = (v: number) => 296 - ((v - 47.0) / 5.0) * 224;
+const s8Ticks = [47, 48, 49, 50, 51, 52];
+const s8MorningA = [50.0, 50.3];
+const s8MorningB = [50.9, 51.1];
+const s8EveningA = [47.8, 48.0];
+const s8EveningB = [48.6, 48.9];
+
+// Screen 6 CRD random draw order
+const s6Runs = [
+  { n: 1, label: 'B', row: 0, col: 0 },
+  { n: 2, label: 'A', row: 0, col: 1 },
+  { n: 3, label: 'B', row: 0, col: 2 },
+  { n: 4, label: 'B', row: 0, col: 3 },
+  { n: 5, label: 'A', row: 1, col: 0 },
+  { n: 6, label: 'A', row: 1, col: 1 },
+  { n: 7, label: 'B', row: 1, col: 2 },
+  { n: 8, label: 'A', row: 1, col: 3 },
+];
 ---
 
 {spec && (
-  <figure class="my-4 w-full" data-h6-visual={`${lessonId}-${screenKey}`}>
+  <figure class="my-4 w-full" data-h6-visual={key}>
     <svg
       viewBox="0 0 640 360"
       class="w-full aspect-video rounded-xl border border-slate-200 bg-slate-50"
       role="img"
       aria-label={spec.alt}
+      xmlns="http://www.w3.org/2000/svg"
     >
+      <defs>
+        <marker id={`arrow-blue-${key}`} viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+          <path d="M 0 1 L 10 5 L 0 9 z" fill="#1d4ed8" />
+        </marker>
+        <marker id={`arrow-slate-${key}`} viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+          <path d="M 0 1 L 10 5 L 0 9 z" fill="#475569" />
+        </marker>
+        <pattern id={`hatch-${key}`} width="8" height="8" patternUnits="userSpaceOnUse" patternTransform="rotate(45)">
+          <line x1="0" y1="0" x2="0" y2="8" stroke="#94a3b8" stroke-width="2" />
+        </pattern>
+      </defs>
+
       <rect x="0" y="0" width="640" height="360" fill="#f8fafc" rx="12" />
-      <rect x="24" y="24" width="592" height="312" fill="#ffffff" stroke="#cbd5e1" stroke-width="2" rx="10" />
-      <rect x="24" y="24" width="592" height="64" fill="#eff6ff" rx="10" />
-      <line x1="24" y1="88" x2="616" y2="88" stroke="#bfdbfe" stroke-width="2" />
-      <text x="44" y="64" fill="#1e3a8a" font-size="21" font-weight="700" font-family="system-ui, sans-serif">
-        {spec.title}
-      </text>
-      {spec.badge && (
-        <g>
-          <rect x="468" y="38" width="128" height="34" fill="#1d4ed8" rx="17" />
-          <text x="532" y="61" fill="#ffffff" font-size="15" font-weight="700" text-anchor="middle" font-family="system-ui, sans-serif">
-            {spec.badge}
-          </text>
+
+      {/* ==================== SCREEN 1: DOT PLOT (18 PARTS, 3 MACHINES) ==================== */}
+      {key === 'h6-1-s1' && (
+        <g font-family="system-ui, -apple-system, sans-serif">
+          <rect x="16" y="14" width="608" height="332" fill="#ffffff" stroke="#e2e8f0" stroke-width="1.5" rx="10" />
+          <text x="32" y="42" fill="#1e3a8a" font-size="17" font-weight="700">กราฟจุด 3 เครื่องจักร (n = 6 ชิ้น/เครื่อง)</text>
+          <rect x="524" y="22" width="84" height="28" fill="#dbeafe" stroke="#93c5fd" rx="14" />
+          <text x="566" y="41" fill="#1e40af" font-size="14" font-weight="700" text-anchor="middle">18 ชิ้น</text>
+
+          {/* Grid & X axis */}
+          {s1Ticks.map((t) => {
+            const x = s1X(t);
+            return (
+              <g>
+                <line x1={x} y1="64" x2={x} y2="294" stroke="#e2e8f0" stroke-width="1" stroke-dasharray="3 3" />
+                <line x1={x} y1="294" x2={x} y2="300" stroke="#64748b" stroke-width="1.5" />
+                <text x={x} y="317" fill="#475569" font-size="13" text-anchor="middle">{t.toFixed(1)}</text>
+              </g>
+            );
+          })}
+          <line x1="104" y1="294" x2="590" y2="294" stroke="#475569" stroke-width="1.8" />
+          <text x="347" y="338" fill="#334155" font-size="14" font-weight="600" text-anchor="middle">ความยาวชิ้นงาน (mm)</text>
+
+          {/* Row baselines */}
+          <line x1="104" y1="112" x2="590" y2="112" stroke="#cbd5e1" stroke-width="1.2" />
+          <line x1="104" y1="186" x2="590" y2="186" stroke="#cbd5e1" stroke-width="1.2" />
+          <line x1="104" y1="260" x2="590" y2="260" stroke="#cbd5e1" stroke-width="1.2" />
+
+          {/* Row labels */}
+          <text x="32" y="117" fill="#1e40af" font-size="15" font-weight="700">เครื่อง A</text>
+          <text x="32" y="191" fill="#0369a1" font-size="15" font-weight="700">เครื่อง B</text>
+          <text x="32" y="265" fill="#334155" font-size="15" font-weight="700">เครื่อง C</text>
+
+          {/* Machine A mean & dots */}
+          <line x1={s1X(12.183)} y1="88" x2={s1X(12.183)} y2="134" stroke="#1d4ed8" stroke-width="3" />
+          <rect x={s1X(12.183) - 44} y="64" width="88" height="22" fill="#eff6ff" stroke="#93c5fd" rx="6" />
+          <text x={s1X(12.183)} y="80" fill="#1e3a8a" font-size="13.5" font-weight="700" text-anchor="middle">x̄ = 12.183</text>
+          {machA.map((v, i) => (
+            <circle cx={s1X(v)} cy={112 + (i % 2 === 0 ? -5 : 5)} r="6" fill="#2563eb" stroke="#ffffff" stroke-width="1.5" />
+          ))}
+
+          {/* Machine B mean & dots */}
+          <line x1={s1X(12.700)} y1="162" x2={s1X(12.700)} y2="208" stroke="#0284c7" stroke-width="3" />
+          <rect x={s1X(12.700) - 44} y="138" width="88" height="22" fill="#f0f9ff" stroke="#7dd3fc" rx="6" />
+          <text x={s1X(12.700)} y="154" fill="#0369a1" font-size="13.5" font-weight="700" text-anchor="middle">x̄ = 12.700</text>
+          {machB.map((v, i) => (
+            <circle cx={s1X(v)} cy={186 + (i % 2 === 0 ? -5 : 5)} r="6" fill="#0284c7" stroke="#ffffff" stroke-width="1.5" />
+          ))}
+
+          {/* Machine C mean & dots */}
+          <line x1={s1X(12.403)} y1="236" x2={s1X(12.403)} y2="282" stroke="#475569" stroke-width="3" />
+          <rect x={s1X(12.403) - 44} y="212" width="88" height="22" fill="#f1f5f9" stroke="#cbd5e1" rx="6" />
+          <text x={s1X(12.403)} y="228" fill="#334155" font-size="13.5" font-weight="700" text-anchor="middle">x̄ = 12.403</text>
+          {machC.map((v, i) => (
+            <circle cx={s1X(v)} cy={260 + (i % 2 === 0 ? -5 : 5)} r="6" fill="#475569" stroke="#ffffff" stroke-width="1.5" />
+          ))}
         </g>
       )}
-      <rect x="44" y="122" width="552" height="72" fill="#f1f5f9" stroke="#cbd5e1" stroke-width="1.5" rx="8" />
-      <text x="64" y="165" fill="#0f172a" font-size="17" font-weight="600" font-family="system-ui, sans-serif">
-        {spec.line1}
-      </text>
-      <rect x="44" y="216" width="552" height="72" fill="#eff6ff" stroke="#93c5fd" stroke-width="1.5" rx="8" />
-      <text x="64" y="259" fill="#1e40af" font-size="17" font-weight="600" font-family="system-ui, sans-serif">
-        {spec.line2}
-      </text>
+
+      {/* ==================== SCREEN 2: FAN OF 3 T-TESTS -> 14.3% vs 5% ANOVA ==================== */}
+      {key === 'h6-1-s2' && (
+        <g font-family="system-ui, -apple-system, sans-serif">
+          <rect x="16" y="14" width="608" height="332" fill="#ffffff" stroke="#e2e8f0" stroke-width="1.5" rx="10" />
+          <text x="32" y="42" fill="#1e3a8a" font-size="17" font-weight="700">ทำ t-test ซ้ำ 3 คู่ vs One-Way ANOVA ครั้งเดียว</text>
+
+          {/* Left: 3 small bracelets (5% each) */}
+          {[
+            { y: 74, label: 'คู่ที่ 1: A vs B' },
+            { y: 134, label: 'คู่ที่ 2: B vs C' },
+            { y: 194, label: 'คู่ที่ 3: A vs C' },
+          ].map((item) => (
+            <g>
+              <rect x="32" y={item.y} width="186" height="44" fill="#f1f5f9" stroke="#94a3b8" stroke-width="1.5" rx="8" />
+              <text x="46" y={item.y + 27} fill="#0f172a" font-size="14.5" font-weight="600">{item.label}</text>
+              <rect x="158" y={item.y + 9} width="50" height="26" fill="#e2e8f0" stroke="#64748b" rx="13" />
+              <text x="183" y={item.y + 27} fill="#334155" font-size="13.5" font-weight="700" text-anchor="middle">5%</text>
+            </g>
+          ))}
+
+          {/* Fan lines converging to 14.3% bar */}
+          <path d="M 218 96 C 246 96, 246 118, 274 118" fill="none" stroke="#64748b" stroke-width="2" />
+          <path d="M 218 156 C 246 156, 246 118, 274 118" fill="none" stroke="#64748b" stroke-width="2" />
+          <path d="M 218 216 C 246 216, 246 118, 274 118" fill="none" stroke="#64748b" stroke-width="2" marker-end={`url(#arrow-slate-${key})`} />
+
+          {/* Top right: 14.3% bar */}
+          <text x="284" y="84" fill="#991b1b" font-size="14.5" font-weight="700">ความเสี่ยงฟ้องผิดรวม (FWER = 1 − 0.95³)</text>
+          <rect x="284" y="94" width="314" height="48" fill="#fef2f2" stroke="#fca5a5" stroke-width="1.5" rx="8" />
+          <rect x="284" y="94" width="286" height="48" fill="#dc2626" rx="8" />
+          <text x="427" y="124" fill="#ffffff" font-size="18" font-weight="700" text-anchor="middle">14.3% (เกือบ 3 เท่า!)</text>
+
+          {/* Downward arrow to ANOVA */}
+          <line x1="440" y1="150" x2="440" y2="202" stroke="#1d4ed8" stroke-width="3" marker-end={`url(#arrow-blue-${key})`} />
+          <rect x="454" y="160" width="150" height="28" fill="#eff6ff" stroke="#bfdbfe" rx="6" />
+          <text x="529" y="179" fill="#1e40af" font-size="13.5" font-weight="700" text-anchor="middle">ใช้ ANOVA แทน</text>
+
+          {/* Bottom right: 5% ANOVA bar (proportional width: 100px vs 286px) */}
+          <text x="284" y="226" fill="#1e3a8a" font-size="14.5" font-weight="700">One-Way ANOVA ทดสอบพร้อมกันครั้งเดียว</text>
+          <rect x="284" y="236" width="314" height="48" fill="#f1f5f9" stroke="#cbd5e1" stroke-width="1.5" rx="8" />
+          <rect x="284" y="236" width="100" height="48" fill="#2563eb" rx="8" />
+          <text x="334" y="266" fill="#ffffff" font-size="17" font-weight="700" text-anchor="middle">5.0%</text>
+          <text x="400" y="265" fill="#1e40af" font-size="14.5" font-weight="600">คุมความเสี่ยงไว้ที่ α = 5%</text>
+
+          {/* Bottom summary */}
+          <rect x="32" y="302" width="576" height="30" fill="#f8fafc" stroke="#e2e8f0" rx="6" />
+          <text x="320" y="322" fill="#334155" font-size="14" text-anchor="middle">ตอบคำถามเดียวก่อน: "อย่างน้อย 1 เครื่องต่างจากเครื่องอื่นหรือไม่?"</text>
+        </g>
+      )}
+
+      {/* ==================== SCREEN 3: STACKED BAR SST = SSB 82.9% + SSW 17.1%, F = 36.48 ==================== */}
+      {key === 'h6-1-s3' && (
+        <g font-family="system-ui, -apple-system, sans-serif">
+          <rect x="16" y="14" width="608" height="332" fill="#ffffff" stroke="#e2e8f0" stroke-width="1.5" rx="10" />
+          <text x="32" y="42" fill="#1e3a8a" font-size="17" font-weight="700">แตกความผันผวนรวม SST = SSB + SSW</text>
+
+          {/* Total bracket */}
+          <path d="M 38 96 L 38 82 L 438 82 L 438 96" fill="none" stroke="#475569" stroke-width="1.8" />
+          <rect x="150" y="66" width="176" height="26" fill="#f1f5f9" stroke="#cbd5e1" rx="6" />
+          <text x="238" y="84" fill="#0f172a" font-size="14.5" font-weight="700" text-anchor="middle">SST = 0.9726 (100%)</text>
+
+          {/* Stacked bar: total width 400px -> SSB 82.9% = 332px, SSW 17.1% = 68px */}
+          <rect x="38" y="106" width="332" height="86" fill="#2563eb" rx="8" />
+          <rect x="362" y="106" width="76" height="86" fill="#94a3b8" rx="8" />
+          <rect x="362" y="106" width="8" height="86" fill="#94a3b8" />
+          <line x1="370" y1="106" x2="370" y2="192" stroke="#ffffff" stroke-width="2" />
+
+          <text x="204" y="143" fill="#ffffff" font-size="18" font-weight="700" text-anchor="middle">SSB = 0.8067</text>
+          <text x="204" y="168" fill="#dbeafe" font-size="15" font-weight="600" text-anchor="middle">82.9% (ระหว่างเครื่อง)</text>
+
+          <text x="404" y="155" fill="#ffffff" font-size="15" font-weight="700" text-anchor="middle">17.1%</text>
+
+          {/* SSW callout below */}
+          <line x1="404" y1="194" x2="404" y2="218" stroke="#64748b" stroke-width="1.8" />
+          <rect x="292" y="218" width="194" height="44" fill="#f1f5f9" stroke="#94a3b8" rx="8" />
+          <text x="389" y="237" fill="#0f172a" font-size="14" font-weight="700" text-anchor="middle">SSW = 0.1659</text>
+          <text x="389" y="255" fill="#475569" font-size="13" text-anchor="middle">ความผันผวนภายในเครื่อง</text>
+
+          {/* Arrow to F box */}
+          <line x1="446" y1="149" x2="478" y2="149" stroke="#1d4ed8" stroke-width="3" marker-end={`url(#arrow-blue-${key})`} />
+
+          {/* F box */}
+          <rect x="488" y="84" width="120" height="140" fill="#eff6ff" stroke="#2563eb" stroke-width="2" rx="10" />
+          <text x="548" y="112" fill="#1e40af" font-size="14" font-weight="700" text-anchor="middle">ค่าสถิติ F</text>
+          <text x="548" y="150" fill="#1e3a8a" font-size="26" font-weight="800" text-anchor="middle">36.48</text>
+          <line x1="504" y1="166" x2="592" y2="166" stroke="#93c5fd" stroke-width="1.5" />
+          <text x="548" y="188" fill="#1e40af" font-size="13.5" font-weight="600" text-anchor="middle">MSB / MSW</text>
+          <text x="548" y="208" fill="#475569" font-size="13" text-anchor="middle">0.4034 / 0.0111</text>
+
+          {/* Footer */}
+          <rect x="38" y="284" width="570" height="44" fill="#eff6ff" stroke="#bfdbfe" rx="8" />
+          <text x="323" y="311" fill="#1e3a8a" font-size="14.5" font-weight="600" text-anchor="middle">สัญญาณระหว่างเครื่อง (82.9%) ใหญ่กว่านอยซ์ภายใน (17.1%) ชัดเจน → p &lt; 0.001</text>
+        </g>
+      )}
+
+      {/* ==================== SCREEN 4: ANOVA TABLE DRAWING (4 ROWS, SHADED HEADER) ==================== */}
+      {key === 'h6-1-s4' && (
+        <g font-family="system-ui, -apple-system, sans-serif">
+          <rect x="16" y="14" width="608" height="332" fill="#ffffff" stroke="#e2e8f0" stroke-width="1.5" rx="10" />
+          <text x="32" y="42" fill="#1e3a8a" font-size="17" font-weight="700">ตาราง ANOVA: ข้อมูล 3 เครื่องจักร (mm)</text>
+
+          {/* Table frame: 4 rows (Header + Between + Within + Total) */}
+          <rect x="28" y="60" width="584" height="208" fill="#ffffff" stroke="#94a3b8" stroke-width="1.5" rx="8" />
+
+          {/* Row 1: Shaded header */}
+          <path d="M 28 68 Q 28 60 36 60 L 604 60 Q 612 60 612 68 L 612 106 L 28 106 Z" fill="#1e3a8a" />
+          <text x="42" y="89" fill="#ffffff" font-size="14.5" font-weight="700">แหล่งความผันผวน</text>
+          <text x="252" y="89" fill="#ffffff" font-size="14.5" font-weight="700" text-anchor="middle">SS</text>
+          <text x="322" y="89" fill="#ffffff" font-size="14.5" font-weight="700" text-anchor="middle">df</text>
+          <text x="402" y="89" fill="#ffffff" font-size="14.5" font-weight="700" text-anchor="middle">MS</text>
+          <text x="486" y="89" fill="#ffffff" font-size="14.5" font-weight="700" text-anchor="middle">F</text>
+          <text x="568" y="89" fill="#ffffff" font-size="14.5" font-weight="700" text-anchor="middle">p-value</text>
+
+          {/* Row 2: Between */}
+          <rect x="29" y="106" width="582" height="54" fill="#eff6ff" />
+          <text x="42" y="138" fill="#1e3a8a" font-size="14.5" font-weight="700">Between (ระหว่างกลุ่ม)</text>
+          <text x="252" y="138" fill="#0f172a" font-size="15" font-weight="600" text-anchor="middle">0.8067</text>
+          <text x="322" y="138" fill="#0f172a" font-size="15" font-weight="600" text-anchor="middle">2</text>
+          <text x="402" y="138" fill="#0f172a" font-size="15" font-weight="600" text-anchor="middle">0.4034</text>
+          <text x="486" y="138" fill="#1d4ed8" font-size="16" font-weight="800" text-anchor="middle">36.48</text>
+          <text x="568" y="138" fill="#1d4ed8" font-size="14.5" font-weight="800" text-anchor="middle">&lt; 0.001</text>
+
+          {/* Row 3: Within */}
+          <line x1="28" y1="160" x2="612" y2="160" stroke="#cbd5e1" stroke-width="1.2" />
+          <rect x="29" y="161" width="582" height="53" fill="#ffffff" />
+          <text x="42" y="193" fill="#334155" font-size="14.5" font-weight="600">Within (ภายในกลุ่ม)</text>
+          <text x="252" y="193" fill="#0f172a" font-size="15" text-anchor="middle">0.1659</text>
+          <text x="322" y="193" fill="#0f172a" font-size="15" text-anchor="middle">15</text>
+          <text x="402" y="193" fill="#0f172a" font-size="15" text-anchor="middle">0.0111</text>
+          <text x="486" y="193" fill="#94a3b8" font-size="15" text-anchor="middle">—</text>
+          <text x="568" y="193" fill="#94a3b8" font-size="15" text-anchor="middle">—</text>
+
+          {/* Row 4: Total */}
+          <line x1="28" y1="214" x2="612" y2="214" stroke="#94a3b8" stroke-width="1.5" />
+          <path d="M 29 215 L 611 215 L 611 260 Q 611 267 604 267 L 36 267 Q 29 267 29 260 Z" fill="#f1f5f9" />
+          <text x="42" y="246" fill="#0f172a" font-size="14.5" font-weight="700">Total (รวมทั้งหมด)</text>
+          <text x="252" y="246" fill="#0f172a" font-size="15" font-weight="700" text-anchor="middle">0.9726</text>
+          <text x="322" y="246" fill="#0f172a" font-size="15" font-weight="700" text-anchor="middle">17</text>
+          <text x="402" y="246" fill="#94a3b8" font-size="15" text-anchor="middle">—</text>
+          <text x="486" y="246" fill="#94a3b8" font-size="15" text-anchor="middle">—</text>
+          <text x="568" y="246" fill="#94a3b8" font-size="15" text-anchor="middle">—</text>
+
+          {/* Vertical dividers */}
+          {[210, 294, 350, 452, 522].map((x) => (
+            <line x1={x} y1="60" x2={x} y2="268" stroke="#cbd5e1" stroke-width="1" opacity="0.6" />
+          ))}
+
+          {/* Formula bar */}
+          <rect x="28" y="286" width="584" height="44" fill="#f8fafc" stroke="#cbd5e1" rx="8" />
+          <text x="320" y="313" fill="#334155" font-size="14" font-weight="600" text-anchor="middle">MS = SS / df  ·  F = MSB / MSW = 0.4034 / 0.0111 = 36.48  ·  df = (2, 15)</text>
+        </g>
+      )}
+
+      {/* ==================== SCREEN 5: DECISION FLOW (3 BOXES + S13 TAG) ==================== */}
+      {key === 'h6-1-s5' && (
+        <g font-family="system-ui, -apple-system, sans-serif">
+          <rect x="16" y="14" width="608" height="332" fill="#ffffff" stroke="#e2e8f0" stroke-width="1.5" rx="10" />
+          <text x="32" y="42" fill="#1e3a8a" font-size="17" font-weight="700">ผังตัดสินใจหลังได้ผล One-Way ANOVA</text>
+          <rect x="546" y="22" width="62" height="28" fill="#1d4ed8" rx="14" />
+          <text x="577" y="41" fill="#ffffff" font-size="14" font-weight="700" text-anchor="middle">S13</text>
+
+          {/* Box 1 */}
+          <rect x="28" y="88" width="168" height="146" fill="#eff6ff" stroke="#2563eb" stroke-width="2" rx="10" />
+          <rect x="28" y="88" width="168" height="36" fill="#2563eb" rx="10" />
+          <rect x="28" y="114" width="168" height="10" fill="#2563eb" />
+          <text x="112" y="112" fill="#ffffff" font-size="14.5" font-weight="700" text-anchor="middle">1. ผล ANOVA</text>
+          <text x="112" y="158" fill="#1e3a8a" font-size="22" font-weight="800" text-anchor="middle">F = 36.48</text>
+          <text x="112" y="186" fill="#1d4ed8" font-size="14.5" font-weight="700" text-anchor="middle">p &lt; 0.001</text>
+          <text x="112" y="214" fill="#334155" font-size="13.5" text-anchor="middle">มีนัยสำคัญทางสถิติ</text>
+
+          <line x1="198" y1="161" x2="226" y2="161" stroke="#1d4ed8" stroke-width="3" marker-end={`url(#arrow-blue-${key})`} />
+
+          {/* Box 2 */}
+          <rect x="236" y="88" width="168" height="146" fill="#f8fafc" stroke="#64748b" stroke-width="2" rx="10" />
+          <rect x="236" y="88" width="168" height="36" fill="#475569" rx="10" />
+          <rect x="236" y="114" width="168" height="10" fill="#475569" />
+          <text x="320" y="112" fill="#ffffff" font-size="14.5" font-weight="700" text-anchor="middle">2. ถามต่อ</text>
+          <text x="320" y="160" fill="#0f172a" font-size="18" font-weight="800" text-anchor="middle">คู่ไหนต่างกัน?</text>
+          <text x="320" y="190" fill="#475569" font-size="14" text-anchor="middle">A–B · B–C · A–C</text>
+          <text x="320" y="214" fill="#475569" font-size="13.5" text-anchor="middle">ANOVA ยังไม่ระบุคู่</text>
+
+          <line x1="406" y1="161" x2="434" y2="161" stroke="#1d4ed8" stroke-width="3" marker-end={`url(#arrow-blue-${key})`} />
+
+          {/* Box 3 */}
+          <rect x="444" y="88" width="168" height="146" fill="#eff6ff" stroke="#1e3a8a" stroke-width="2" rx="10" />
+          <rect x="444" y="88" width="168" height="36" fill="#1e3a8a" rx="10" />
+          <rect x="444" y="114" width="168" height="10" fill="#1e3a8a" />
+          <text x="528" y="112" fill="#ffffff" font-size="14.5" font-weight="700" text-anchor="middle">3. ตรวจรายคู่</text>
+          <text x="528" y="158" fill="#1e3a8a" font-size="17" font-weight="800" text-anchor="middle">Post-hoc / CI</text>
+          <text x="528" y="186" fill="#1e40af" font-size="14" font-weight="600" text-anchor="middle">เช่น Tukey / 95% CI</text>
+          <text x="528" y="214" fill="#334155" font-size="13.5" text-anchor="middle">คุม FWER และดูขนาดต่าง</text>
+
+          {/* Bottom strip */}
+          <rect x="28" y="264" width="584" height="58" fill="#f1f5f9" stroke="#cbd5e1" rx="8" />
+          <text x="320" y="289" fill="#0f172a" font-size="14.5" font-weight="700" text-anchor="middle">ฝึกแยก SSB / SSW และลองเลื่อนค่าเฉลี่ยเครื่องจักรในตัวจำลอง S13</text>
+          <text x="320" y="311" fill="#475569" font-size="13.5" text-anchor="middle">สังเกตจังหวะที่สัญญาณลดลงจนค่า p สูงกว่า 0.05</text>
+        </g>
+      )}
+
+      {/* ==================== SCREEN 6: RANDOM RUN-ORDER GRID (B A B B / A A B A) ==================== */}
+      {key === 'h6-2-s1' && (
+        <g font-family="system-ui, -apple-system, sans-serif">
+          <rect x="16" y="14" width="608" height="332" fill="#ffffff" stroke="#e2e8f0" stroke-width="1.5" rx="10" />
+          <text x="32" y="42" fill="#1e3a8a" font-size="17" font-weight="700">ลำดับรันแบบสุ่มสมบูรณ์ (CRD — 8 รัน)</text>
+          <rect x="502" y="22" width="106" height="28" fill="#dbeafe" stroke="#93c5fd" rx="14" />
+          <text x="555" y="41" fill="#1e40af" font-size="14" font-weight="700" text-anchor="middle">สุ่มจากฉลาก</text>
+
+          {/* 2 x 4 Grid */}
+          {s6Runs.map((r) => {
+            const x = 36 + r.col * 144;
+            const y = 68 + r.row * 102;
+            const isB = r.label === 'B';
+            return (
+              <g>
+                <rect x={x} y={y} width="132" height="88" fill={isB ? '#eff6ff' : '#f8fafc'} stroke={isB ? '#3b82f6' : '#94a3b8'} stroke-width="2" rx="10" />
+                <text x={x + 12} y={y + 22} fill="#475569" font-size="13.5" font-weight="700">รัน #{r.n}</text>
+                <circle cx={x + 66} cy={y + 54} r="22" fill={isB ? '#2563eb' : '#475569'} />
+                <text x={x + 66} y={y + 62} fill="#ffffff" font-size="22" font-weight="800" text-anchor="middle">{r.label}</text>
+              </g>
+            );
+          })}
+
+          {/* Legend & random draw note */}
+          <rect x="36" y="274" width="564" height="56" fill="#f1f5f9" stroke="#cbd5e1" rx="8" />
+          <circle cx="60" cy="294" r="7" fill="#475569" />
+          <text x="74" y="299" fill="#0f172a" font-size="14" font-weight="600">สูตร A (4 รัน)</text>
+          <circle cx="196" cy="294" r="7" fill="#2563eb" />
+          <text x="210" y="299" fill="#1e40af" font-size="14" font-weight="600">สูตร B (4 รัน)</text>
+          <text x="334" y="299" fill="#475569" font-size="14">ลำดับ: B A B B / A A B A</text>
+          <text x="318" y="321" fill="#334155" font-size="13.5" text-anchor="middle">ลำดับนี้ได้จากการสุ่มจริง (ไม่สลับ A-B-A-B ตายตัว) และไม่ได้แบ่งบล็อก</text>
+        </g>
+      )}
+
+      {/* ==================== SCREEN 7: THREE TICK BOXES FOR CRD CONDITIONS + MAX ERROR DF ==================== */}
+      {key === 'h6-2-s2' && (
+        <g font-family="system-ui, -apple-system, sans-serif">
+          <rect x="16" y="14" width="608" height="332" fill="#ffffff" stroke="#e2e8f0" stroke-width="1.5" rx="10" />
+          <text x="32" y="42" fill="#1e3a8a" font-size="17" font-weight="700">3 เงื่อนไขที่เหมาะกับ CRD</text>
+          <rect x="468" y="22" width="140" height="28" fill="#1d4ed8" rx="14" />
+          <text x="538" y="41" fill="#ffffff" font-size="14" font-weight="700" text-anchor="middle">max error df</text>
+
+          {[
+            { y: 70, title: 'หน่วยทดลองสม่ำเสมอ', desc: 'ชิ้นงาน วัตถุดิบ หรือชุดทดลองมีลักษณะใกล้เคียงกัน' },
+            { y: 152, title: 'ไม่มีตัวกวนที่รู้ล่วงหน้า', desc: 'ไม่มีกะ เครื่อง หรือล็อตที่รู้ว่าจะทำให้ค่าเฉลี่ยเลื่อน' },
+            { y: 234, title: 'รันเป็นอิสระต่อกัน', desc: 'แต่ละรันไม่ผูกค่าหรือวัดซ้ำบนหน่วยทดลองเดิม' },
+          ].map((c) => (
+            <g>
+              <rect x="32" y={c.y} width="576" height="68" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.5" rx="10" />
+              <rect x="48" y={c.y + 16} width="36" height="36" fill="#dbeafe" stroke="#2563eb" stroke-width="2" rx="8" />
+              <path d={`M 57 ${c.y + 34} L 64 ${c.y + 42} L 76 ${c.y + 26}`} fill="none" stroke="#1d4ed8" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round" />
+              <text x="102" y={c.y + 31} fill="#0f172a" font-size="16.5" font-weight="700">{c.title}</text>
+              <text x="102" y={c.y + 53} fill="#475569" font-size="14">{c.desc}</text>
+            </g>
+          ))}
+
+          <text x="320" y="330" fill="#1e40af" font-size="14" font-weight="600" text-anchor="middle">ข้อดี: เหลือ df ความคลาดเคลื่อนมากที่สุด · ข้อเสีย: แพ้นอยซ์ที่ซ่อนอยู่</text>
+        </g>
+      )}
+
+      {/* ==================== SCREEN 8: SHIFT CHART (50.6 vs 48.3, 2.25 mm GAP vs 0.85 mm INSET) ==================== */}
+      {key === 'h6-2-s3' && (
+        <g font-family="system-ui, -apple-system, sans-serif">
+          <rect x="16" y="14" width="608" height="332" fill="#ffffff" stroke="#e2e8f0" stroke-width="1.5" rx="10" />
+          <text x="32" y="42" fill="#1e3a8a" font-size="17" font-weight="700">นอยซ์กะเช้า (50.6) vs กะเย็น (48.3) กลบผลต่างสูตร</text>
+
+          {/* Y axis & grid */}
+          {s8Ticks.map((t) => {
+            const y = s8Y(t);
+            return (
+              <g>
+                <line x1="70" y1={y} x2="394" y2={y} stroke="#e2e8f0" stroke-width="1" stroke-dasharray="3 3" />
+                <line x1="64" y1={y} x2="70" y2={y} stroke="#64748b" stroke-width="1.5" />
+                <text x="58" y={y + 5} fill="#475569" font-size="13.5" text-anchor="end">{t}</text>
+              </g>
+            );
+          })}
+          <line x1="70" y1="68" x2="70" y2="296" stroke="#475569" stroke-width="1.8" />
+          <line x1="70" y1="296" x2="394" y2="296" stroke="#475569" stroke-width="1.8" />
+          <text x="30" y="182" fill="#334155" font-size="13.5" font-weight="600" text-anchor="middle" transform="rotate(-90 30 182)">ความยาว (mm)</text>
+
+          {/* Column labels */}
+          <text x="150" y="317" fill="#1e3a8a" font-size="15" font-weight="700" text-anchor="middle">กะเช้า</text>
+          <text x="276" y="317" fill="#334155" font-size="15" font-weight="700" text-anchor="middle">กะเย็น</text>
+
+          {/* Morning mean line (50.575 -> 50.6) & points */}
+          <line x1="104" y1={s8Y(50.575)} x2="196" y2={s8Y(50.575)} stroke="#1d4ed8" stroke-width="2.5" stroke-dasharray="6 3" />
+          <rect x="104" y="70" width="92" height="22" fill="#eff6ff" stroke="#93c5fd" rx="5" />
+          <text x="150" y="86" fill="#1e3a8a" font-size="13.5" font-weight="700" text-anchor="middle">x̄ = 50.6 mm</text>
+          {s8MorningA.map((v, i) => (
+            <circle cx={136 + i * 16} cy={s8Y(v)} r="6" fill="#475569" stroke="#ffffff" stroke-width="1.5" />
+          ))}
+          {s8MorningB.map((v, i) => (
+            <circle cx={148 + i * 16} cy={s8Y(v)} r="6" fill="#2563eb" stroke="#ffffff" stroke-width="1.5" />
+          ))}
+
+          {/* Evening mean line (48.325 -> 48.3) & points */}
+          <line x1="230" y1={s8Y(48.325)} x2="322" y2={s8Y(48.325)} stroke="#475569" stroke-width="2.5" stroke-dasharray="6 3" />
+          <rect x="230" y="164" width="92" height="22" fill="#f1f5f9" stroke="#cbd5e1" rx="5" />
+          <text x="276" y="180" fill="#334155" font-size="13.5" font-weight="700" text-anchor="middle">x̄ = 48.3 mm</text>
+          {s8EveningA.map((v, i) => (
+            <circle cx={262 + i * 16} cy={s8Y(v)} r="6" fill="#475569" stroke="#ffffff" stroke-width="1.5" />
+          ))}
+          {s8EveningB.map((v, i) => (
+            <circle cx={274 + i * 16} cy={s8Y(v)} r="6" fill="#2563eb" stroke="#ffffff" stroke-width="1.5" />
+          ))}
+
+          {/* 2.25 mm gap brace */}
+          <path d={`M 332 ${s8Y(50.575)} L 344 ${s8Y(50.575)} L 344 ${s8Y(48.325)} L 332 ${s8Y(48.325)}`} fill="none" stroke="#b91c1c" stroke-width="2.2" />
+          <text x="352" y={(s8Y(50.575) + s8Y(48.325)) / 2 - 4} fill="#b91c1c" font-size="14" font-weight="800">2.25</text>
+          <text x="352" y={(s8Y(50.575) + s8Y(48.325)) / 2 + 13} fill="#b91c1c" font-size="13" font-weight="700">mm</text>
+
+          {/* Right inset comparison box */}
+          <rect x="412" y="64" width="196" height="232" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.5" rx="10" />
+          <text x="510" y="88" fill="#0f172a" font-size="14.5" font-weight="700" text-anchor="middle">เทียบขนาดความต่าง</text>
+          <line x1="432" y1="244" x2="588" y2="244" stroke="#64748b" stroke-width="1.5" />
+
+          {/* Bar 1: 2.25 mm (101px tall) */}
+          <rect x="448" y="143" width="48" height="101" fill="#64748b" rx="5" />
+          <text x="472" y="135" fill="#334155" font-size="14" font-weight="800" text-anchor="middle">2.25</text>
+          <text x="472" y="263" fill="#334155" font-size="13.5" font-weight="700" text-anchor="middle">นอยซ์กะ</text>
+
+          {/* Bar 2: 0.85 mm (38px tall) */}
+          <rect x="524" y="206" width="48" height="38" fill="#2563eb" rx="5" />
+          <text x="548" y="198" fill="#1d4ed8" font-size="14" font-weight="800" text-anchor="middle">0.85</text>
+          <text x="548" y="263" fill="#1e40af" font-size="13.5" font-weight="700" text-anchor="middle">ต่างสูตร</text>
+
+          <text x="510" y="285" fill="#b91c1c" font-size="13" font-weight="700" text-anchor="middle">กะใหญ่กว่าสูตร 2.6 เท่า!</text>
+
+          {/* Bottom legend */}
+          <circle cx="88" cy="334" r="5" fill="#475569" />
+          <text x="98" y="339" fill="#334155" font-size="13.5">สูตร A</text>
+          <circle cx="158" cy="334" r="5" fill="#2563eb" />
+          <text x="168" y="339" fill="#1e40af" font-size="13.5">สูตร B</text>
+          <text x="234" y="339" fill="#475569" font-size="13.5">ทั้งสองกะอบครบทั้งสูตร A และสูตร B</text>
+        </g>
+      )}
+
+      {/* ==================== SCREEN 9: CRD ANALYSIS BAR (SSW 10.255 = กะ 10.125 + ที่เหลือ 0.130) ==================== */}
+      {key === 'h6-2-s4' && (
+        <g font-family="system-ui, -apple-system, sans-serif">
+          <rect x="16" y="14" width="608" height="332" fill="#ffffff" stroke="#e2e8f0" stroke-width="1.5" rx="10" />
+          <text x="32" y="42" fill="#1e3a8a" font-size="17" font-weight="700">วิเคราะห์แบบ CRD: SSW กลืนนอยซ์ของกะทั้งหมด</text>
+
+          {/* SSB bar */}
+          <text x="36" y="76" fill="#1e40af" font-size="14.5" font-weight="700">SSB (ความต่างสูตร A vs B)</text>
+          <rect x="36" y="84" width="68" height="36" fill="#2563eb" rx="6" />
+          <text x="114" y="108" fill="#1e3a8a" font-size="15" font-weight="700">1.445 (df = 1, MSB = 1.445)</text>
+
+          {/* SSW big block */}
+          <text x="36" y="148" fill="#334155" font-size="14.5" font-weight="700">SSW = 10.255 (df = 6, MSW = 1.709) — รวมเป็นกองเดียว</text>
+          <rect x="36" y="158" width="568" height="72" fill="#f1f5f9" stroke="#475569" stroke-width="2" rx="8" />
+          {/* Shaded shift part 10.125 / 10.255 = 98.7% -> 552px */}
+          <rect x="38" y="160" width="548" height="68" fill="#cbd5e1" rx="6" />
+          <rect x="38" y="160" width="548" height="68" fill={`url(#hatch-${key})`} opacity="0.45" rx="6" />
+          <rect x="192" y="176" width="236" height="36" fill="#ffffff" fill-opacity="0.92" stroke="#64748b" rx="6" />
+          <text x="310" y="200" fill="#0f172a" font-size="16" font-weight="800" text-anchor="middle">นอยซ์ของกะ = 10.125</text>
+
+          {/* Tiny remainder sliver 0.130 */}
+          <rect x="588" y="160" width="14" height="68" fill="#0284c7" rx="3" />
+          <line x1="595" y1="230" x2="595" y2="250" stroke="#0284c7" stroke-width="1.8" />
+          <rect x="448" y="246" width="156" height="28" fill="#f0f9ff" stroke="#7dd3fc" rx="6" />
+          <text x="526" y="265" fill="#0369a1" font-size="13.5" font-weight="700" text-anchor="middle">ที่เหลือ 0.130</text>
+
+          {/* Result card */}
+          <rect x="36" y="284" width="568" height="48" fill="#fef2f2" stroke="#fca5a5" stroke-width="1.5" rx="8" />
+          <text x="56" y="314" fill="#991b1b" font-size="16" font-weight="800">F = 0.85</text>
+          <text x="152" y="314" fill="#991b1b" font-size="16" font-weight="800">p = 0.393</text>
+          <text x="262" y="313" fill="#7f1d1d" font-size="14.5" font-weight="600">→ ไม่พบความต่าง (ทั้งที่สูตรต่างจริง 0.85 mm)</text>
+        </g>
+      )}
+
+      {/* ==================== SCREEN 10: CRD vs RCBD BEFORE/AFTER (F 0.85 -> 55.58) ==================== */}
+      {key === 'h6-2-s5' && (
+        <g font-family="system-ui, -apple-system, sans-serif">
+          <rect x="16" y="14" width="608" height="332" fill="#ffffff" stroke="#e2e8f0" stroke-width="1.5" rx="10" />
+          <text x="32" y="42" fill="#1e3a8a" font-size="17" font-weight="700">ก่อนและหลังแยกนอยซ์กะ: CRD → RCBD</text>
+          <rect x="546" y="22" width="62" height="28" fill="#1d4ed8" rx="14" />
+          <text x="577" y="41" fill="#ffffff" font-size="14" font-weight="700" text-anchor="middle">S14</text>
+
+          {/* Left panel: CRD */}
+          <rect x="28" y="62" width="244" height="268" fill="#f8fafc" stroke="#94a3b8" stroke-width="1.5" rx="10" />
+          <text x="150" y="88" fill="#334155" font-size="15.5" font-weight="700" text-anchor="middle">ก่อน: CRD (ไม่แยกกะ)</text>
+
+          <rect x="46" y="104" width="208" height="34" fill="#2563eb" rx="6" />
+          <text x="150" y="126" fill="#ffffff" font-size="14" font-weight="700" text-anchor="middle">SSB = 1.445</text>
+
+          <rect x="46" y="148" width="208" height="104" fill="#cbd5e1" stroke="#475569" stroke-width="1.8" rx="6" />
+          <text x="150" y="186" fill="#0f172a" font-size="15" font-weight="800" text-anchor="middle">SSW = 10.255</text>
+          <text x="150" y="208" fill="#334155" font-size="13.5" text-anchor="middle">(กะ 10.125 + เหลือ 0.130)</text>
+          <text x="150" y="232" fill="#475569" font-size="13" text-anchor="middle">MSW = 1.709 · df = 6</text>
+
+          <rect x="46" y="266" width="208" height="48" fill="#fef2f2" stroke="#fca5a5" rx="6" />
+          <text x="150" y="287" fill="#991b1b" font-size="15" font-weight="800" text-anchor="middle">F = 0.85 · p = 0.393</text>
+          <text x="150" y="305" fill="#7f1d1d" font-size="13" text-anchor="middle">ไม่พบความต่าง</text>
+
+          {/* Center arrow */}
+          <line x1="278" y1="196" x2="354" y2="196" stroke="#1d4ed8" stroke-width="3.5" marker-end={`url(#arrow-blue-${key})`} />
+          <rect x="278" y="152" width="84" height="34" fill="#eff6ff" stroke="#93c5fd" rx="6" />
+          <text x="320" y="174" fill="#1e3a8a" font-size="13.5" font-weight="800" text-anchor="middle">แยกบล็อก</text>
+          <text x="320" y="220" fill="#1d4ed8" font-size="13.5" font-weight="800" text-anchor="middle">0.85 → 55.58</text>
+
+          {/* Right panel: RCBD */}
+          <rect x="368" y="62" width="244" height="268" fill="#eff6ff" stroke="#2563eb" stroke-width="2" rx="10" />
+          <text x="490" y="88" fill="#1e3a8a" font-size="15.5" font-weight="700" text-anchor="middle">หลัง: RCBD (แยกกะออก)</text>
+
+          <rect x="386" y="104" width="208" height="34" fill="#2563eb" rx="6" />
+          <text x="490" y="126" fill="#ffffff" font-size="14" font-weight="700" text-anchor="middle">SS_treat = 1.445</text>
+
+          <rect x="386" y="148" width="208" height="58" fill="#e2e8f0" stroke="#64748b" stroke-width="1.5" stroke-dasharray="5 3" rx="6" />
+          <text x="490" y="173" fill="#334155" font-size="14.5" font-weight="700" text-anchor="middle">SS_block = 10.125</text>
+          <text x="490" y="194" fill="#475569" font-size="13" text-anchor="middle">ดึงนอยซ์กะแยกออกไป (df = 1)</text>
+
+          <rect x="386" y="214" width="208" height="38" fill="#0284c7" rx="6" />
+          <text x="490" y="238" fill="#ffffff" font-size="14.5" font-weight="800" text-anchor="middle">SSE = 0.130 (MSE 0.026)</text>
+
+          <rect x="386" y="266" width="208" height="48" fill="#dbeafe" stroke="#2563eb" rx="6" />
+          <text x="490" y="287" fill="#1e3a8a" font-size="15" font-weight="800" text-anchor="middle">F = 55.58 · p = 0.0007</text>
+          <text x="490" y="305" fill="#1e40af" font-size="13" font-weight="700" text-anchor="middle">พบความต่างชัดเจน ✓</text>
+        </g>
+      )}
+
+      {/* ==================== SCREEN 11: BLOCK x TREATMENT GRID (2 BLOCKS x 2 RECIPES) ==================== */}
+      {key === 'h6-3-s1' && (
+        <g font-family="system-ui, -apple-system, sans-serif">
+          <rect x="16" y="14" width="608" height="332" fill="#ffffff" stroke="#e2e8f0" stroke-width="1.5" rx="10" />
+          <text x="32" y="42" fill="#1e3a8a" font-size="17" font-weight="700">ผัง RCBD: 2 บล็อก (กะ) × 2 สูตรอบ</text>
+          <rect x="518" y="22" width="90" height="28" fill="#dbeafe" stroke="#93c5fd" rx="14" />
+          <text x="563" y="41" fill="#1e40af" font-size="14" font-weight="700" text-anchor="middle">ครบทุกสูตร</text>
+
+          {/* Column headers */}
+          <rect x="160" y="60" width="214" height="36" fill="#475569" rx="8" />
+          <text x="267" y="83" fill="#ffffff" font-size="15" font-weight="700" text-anchor="middle">สูตร A (มาตรฐาน)</text>
+          <rect x="386" y="60" width="214" height="36" fill="#1d4ed8" rx="8" />
+          <text x="493" y="83" fill="#ffffff" font-size="15" font-weight="700" text-anchor="middle">สูตร B (สูตรใหม่)</text>
+
+          {/* Row 1: Morning block */}
+          <rect x="32" y="106" width="118" height="86" fill="#dbeafe" stroke="#3b82f6" stroke-width="1.8" rx="8" />
+          <text x="91" y="142" fill="#1e3a8a" font-size="15" font-weight="800" text-anchor="middle">บล็อก 1</text>
+          <text x="91" y="166" fill="#1e40af" font-size="14.5" font-weight="600" text-anchor="middle">กะเช้า</text>
+
+          <rect x="160" y="106" width="214" height="86" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.5" rx="8" />
+          <text x="267" y="142" fill="#0f172a" font-size="16" font-weight="700" text-anchor="middle">50.0, 50.3 mm</text>
+          <text x="267" y="168" fill="#475569" font-size="14" text-anchor="middle">2 รัน · เฉลี่ย 50.15</text>
+
+          <rect x="386" y="106" width="214" height="86" fill="#eff6ff" stroke="#93c5fd" stroke-width="1.5" rx="8" />
+          <text x="493" y="142" fill="#1e3a8a" font-size="16" font-weight="700" text-anchor="middle">50.9, 51.1 mm</text>
+          <text x="493" y="168" fill="#1e40af" font-size="14" text-anchor="middle">2 รัน · เฉลี่ย 51.00 (+0.85)</text>
+
+          {/* Row 2: Evening block */}
+          <rect x="32" y="202" width="118" height="86" fill="#e2e8f0" stroke="#64748b" stroke-width="1.8" rx="8" />
+          <text x="91" y="238" fill="#0f172a" font-size="15" font-weight="800" text-anchor="middle">บล็อก 2</text>
+          <text x="91" y="262" fill="#334155" font-size="14.5" font-weight="600" text-anchor="middle">กะเย็น</text>
+
+          <rect x="160" y="202" width="214" height="86" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.5" rx="8" />
+          <text x="267" y="238" fill="#0f172a" font-size="16" font-weight="700" text-anchor="middle">47.8, 48.0 mm</text>
+          <text x="267" y="264" fill="#475569" font-size="14" text-anchor="middle">2 รัน · เฉลี่ย 47.90</text>
+
+          <rect x="386" y="202" width="214" height="86" fill="#eff6ff" stroke="#93c5fd" stroke-width="1.5" rx="8" />
+          <text x="493" y="238" fill="#1e3a8a" font-size="16" font-weight="700" text-anchor="middle">48.6, 48.9 mm</text>
+          <text x="493" y="264" fill="#1e40af" font-size="14" text-anchor="middle">2 รัน · เฉลี่ย 48.75 (+0.85)</text>
+
+          {/* Bottom note */}
+          <rect x="32" y="300" width="568" height="34" fill="#f1f5f9" stroke="#cbd5e1" rx="6" />
+          <text x="316" y="322" fill="#1e3a8a" font-size="14" font-weight="600" text-anchor="middle">ทุกบล็อกมีครบทั้งสูตร A และ B และสุ่มลำดับรันภายในแต่ละบล็อก</text>
+        </g>
+      )}
+
+      {/* ==================== SCREEN 12: VARIANCE SPLIT INTO THREE OVER SST 11.700 (df 1 / 1 / 5) ==================== */}
+      {key === 'h6-3-s2' && (
+        <g font-family="system-ui, -apple-system, sans-serif">
+          <rect x="16" y="14" width="608" height="332" fill="#ffffff" stroke="#e2e8f0" stroke-width="1.5" rx="10" />
+          <text x="32" y="42" fill="#1e3a8a" font-size="17" font-weight="700">RCBD แตกความผันผวนเป็น 3 กอง (SST = 11.700)</text>
+
+          {/* Top total bar */}
+          <rect x="36" y="62" width="568" height="44" fill="#1e3a8a" rx="8" />
+          <text x="320" y="89" fill="#ffffff" font-size="16" font-weight="700" text-anchor="middle">ความผันผวนรวม SST = 11.700   (df รวม = N − 1 = 7)</text>
+
+          {/* 3 branching arrows */}
+          <line x1="126" y1="106" x2="126" y2="144" stroke="#2563eb" stroke-width="2.5" marker-end={`url(#arrow-blue-${key})`} />
+          <line x1="320" y1="106" x2="320" y2="144" stroke="#475569" stroke-width="2.5" marker-end={`url(#arrow-slate-${key})`} />
+          <line x1="514" y1="106" x2="514" y2="144" stroke="#0284c7" stroke-width="2.5" marker-end={`url(#arrow-blue-${key})`} />
+
+          {/* Pile 1: SS_treat */}
+          <rect x="36" y="152" width="178" height="126" fill="#eff6ff" stroke="#2563eb" stroke-width="2" rx="10" />
+          <text x="125" y="178" fill="#1e40af" font-size="15" font-weight="700" text-anchor="middle">SS_treat (สูตร)</text>
+          <text x="125" y="214" fill="#1e3a8a" font-size="24" font-weight="800" text-anchor="middle">1.445</text>
+          <text x="125" y="238" fill="#475569" font-size="13.5" text-anchor="middle">12.4% ของรวม</text>
+          <rect x="85" y="246" width="80" height="24" fill="#2563eb" rx="12" />
+          <text x="125" y="263" fill="#ffffff" font-size="13.5" font-weight="700" text-anchor="middle">df = 1</text>
+
+          {/* Pile 2: SS_block */}
+          <rect x="231" y="152" width="178" height="126" fill="#f1f5f9" stroke="#475569" stroke-width="2" rx="10" />
+          <text x="320" y="178" fill="#334155" font-size="15" font-weight="700" text-anchor="middle">SS_block (กะ)</text>
+          <text x="320" y="214" fill="#0f172a" font-size="24" font-weight="800" text-anchor="middle">10.125</text>
+          <text x="320" y="238" fill="#475569" font-size="13.5" text-anchor="middle">86.5% ดึงออกจาก error</text>
+          <rect x="280" y="246" width="80" height="24" fill="#475569" rx="12" />
+          <text x="320" y="263" fill="#ffffff" font-size="13.5" font-weight="700" text-anchor="middle">df = 1</text>
+
+          {/* Pile 3: SSE */}
+          <rect x="426" y="152" width="178" height="126" fill="#f0f9ff" stroke="#0284c7" stroke-width="2" rx="10" />
+          <text x="515" y="178" fill="#0369a1" font-size="15" font-weight="700" text-anchor="middle">SSE (คลาดเคลื่อน)</text>
+          <text x="515" y="214" fill="#0369a1" font-size="24" font-weight="800" text-anchor="middle">0.130</text>
+          <text x="515" y="238" fill="#475569" font-size="13.5" text-anchor="middle">1.1% เหลือเล็กมาก</text>
+          <rect x="475" y="246" width="80" height="24" fill="#0284c7" rx="12" />
+          <text x="515" y="263" fill="#ffffff" font-size="13.5" font-weight="700" text-anchor="middle">df = 5</text>
+
+          {/* Bottom df cost */}
+          <rect x="36" y="294" width="568" height="40" fill="#f8fafc" stroke="#cbd5e1" rx="8" />
+          <text x="320" y="319" fill="#334155" font-size="14.5" font-weight="600" text-anchor="middle">ต้นทุน df: 1 + 1 + 5 = 7  (เสีย 1 df ให้บล็อก เพื่อดึง SS_block 10.125 ออก)</text>
+        </g>
+      )}
+
+      {/* ==================== SCREEN 13: BEFORE/AFTER ERROR BAR (MSE 1.709 -> 0.026, F 0.85 -> 55.58) ==================== */}
+      {key === 'h6-3-s3' && (
+        <g font-family="system-ui, -apple-system, sans-serif">
+          <rect x="16" y="14" width="608" height="332" fill="#ffffff" stroke="#e2e8f0" stroke-width="1.5" rx="10" />
+          <text x="32" y="42" fill="#1e3a8a" font-size="17" font-weight="700">ลด MSE (1.709 → 0.026) ทำให้ค่า F พุ่ง (0.85 → 55.58)</text>
+
+          {/* Left chart: MSE */}
+          <rect x="30" y="60" width="282" height="270" fill="#f8fafc" stroke="#cbd5e1" rx="10" />
+          <text x="171" y="86" fill="#334155" font-size="15" font-weight="700" text-anchor="middle">ความคลาดเคลื่อนเฉลี่ย (MSE)</text>
+          <line x1="56" y1="276" x2="286" y2="276" stroke="#64748b" stroke-width="1.8" />
+
+          {/* CRD MSE bar: 1.709 (height 150px) */}
+          <rect x="82" y="126" width="66" height="150" fill="#64748b" rx="6" />
+          <text x="115" y="118" fill="#0f172a" font-size="15" font-weight="800" text-anchor="middle">1.709</text>
+          <text x="115" y="296" fill="#334155" font-size="13.5" font-weight="700" text-anchor="middle">CRD</text>
+          <text x="115" y="314" fill="#64748b" font-size="13" text-anchor="middle">(df = 6)</text>
+
+          {/* RCBD MSE bar: 0.026 (height 6px visible) */}
+          <rect x="194" y="270" width="66" height="6" fill="#2563eb" rx="2" />
+          <text x="227" y="260" fill="#1d4ed8" font-size="15" font-weight="800" text-anchor="middle">0.026</text>
+          <text x="227" y="296" fill="#1e3a8a" font-size="13.5" font-weight="700" text-anchor="middle">RCBD</text>
+          <text x="227" y="314" fill="#1e40af" font-size="13" text-anchor="middle">(df = 5)</text>
+
+          {/* Arrow down */}
+          <path d="M 156 154 Q 214 154 224 236" fill="none" stroke="#1d4ed8" stroke-width="2.5" marker-end={`url(#arrow-blue-${key})`} />
+          <rect x="166" y="168" width="96" height="24" fill="#dbeafe" rx="6" />
+          <text x="214" y="185" fill="#1e40af" font-size="13" font-weight="700" text-anchor="middle">ลดลง 65 เท่า</text>
+
+          {/* Right chart: F */}
+          <rect x="328" y="60" width="282" height="270" fill="#eff6ff" stroke="#93c5fd" rx="10" />
+          <text x="469" y="86" fill="#1e3a8a" font-size="15" font-weight="700" text-anchor="middle">ค่าสถิติ F (สัญญาณ / นอยซ์)</text>
+          <line x1="354" y1="276" x2="584" y2="276" stroke="#64748b" stroke-width="1.8" />
+
+          {/* CRD F bar: 0.85 (height 6px) */}
+          <rect x="380" y="270" width="66" height="6" fill="#64748b" rx="2" />
+          <text x="413" y="260" fill="#334155" font-size="15" font-weight="800" text-anchor="middle">0.85</text>
+          <text x="413" y="296" fill="#334155" font-size="13.5" font-weight="700" text-anchor="middle">CRD</text>
+          <text x="413" y="314" fill="#64748b" font-size="13" text-anchor="middle">p = 0.393</text>
+
+          {/* RCBD F bar: 55.58 (height 150px) */}
+          <rect x="492" y="126" width="66" height="150" fill="#1d4ed8" rx="6" />
+          <text x="525" y="118" fill="#1e3a8a" font-size="16" font-weight="800" text-anchor="middle">55.58</text>
+          <text x="525" y="296" fill="#1e3a8a" font-size="13.5" font-weight="700" text-anchor="middle">RCBD</text>
+          <text x="525" y="314" fill="#1d4ed8" font-size="13" font-weight="700" text-anchor="middle">p = 0.0007</text>
+
+          {/* Arrow up */}
+          <path d="M 418 238 Q 426 156 482 152" fill="none" stroke="#1d4ed8" stroke-width="2.5" marker-end={`url(#arrow-blue-${key})`} />
+          <rect x="366" y="156" width="96" height="24" fill="#ffffff" stroke="#93c5fd" rx="6" />
+          <text x="414" y="173" fill="#1d4ed8" font-size="13" font-weight="700" text-anchor="middle">พุ่ง 65 เท่า!</text>
+        </g>
+      )}
+
+      {/* ==================== SCREEN 14: ASSUMPTION CHECKLIST (4 CAUTIONS + df cost = blocks - 1) ==================== */}
+      {key === 'h6-3-s4' && (
+        <g font-family="system-ui, -apple-system, sans-serif">
+          <rect x="16" y="14" width="608" height="332" fill="#ffffff" stroke="#e2e8f0" stroke-width="1.5" rx="10" />
+          <text x="32" y="42" fill="#1e3a8a" font-size="17" font-weight="700">4 ข้อควรระวังของ RCBD</text>
+          <rect x="430" y="22" width="178" height="28" fill="#1d4ed8" rx="14" />
+          <text x="519" y="41" fill="#ffffff" font-size="13.5" font-weight="700" text-anchor="middle">df cost = blocks − 1</text>
+
+          {[
+            { x: 30, y: 66, n: '1', title: 'รู้บล็อกก่อนเก็บข้อมูล', sub: 'วางแผนจัดบล็อกล่วงหน้า ไม่ใช่เลือกย้อนหลัง' },
+            { x: 326, y: 66, n: '2', title: 'ครบทุกทรีตเมนต์ในทุกบล็อก', sub: 'แต่ละบล็อกต้องมีครบทั้ง A และ B เท่า ๆ กัน' },
+            { x: 30, y: 186, n: '3', title: 'ไม่มี Interaction บล็อก×สูตร', sub: 'ผลต่างระหว่างสูตรต้องไปทางเดียวกันทุกบล็อก' },
+            { x: 326, y: 186, n: '4', title: 'ระวังเสีย df มากเกินไป', sub: 'บล็อกมากแต่ไม่มีนอยซ์จริง จะทำให้กำลังลด' },
+          ].map((c) => (
+            <g>
+              <rect x={c.x} y={c.y} width="284" height="106" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.5" rx="10" />
+              <circle cx={c.x + 26} cy={c.y + 32} r="15" fill="#dbeafe" stroke="#2563eb" stroke-width="1.8" />
+              <text x={c.x + 26} y={c.y + 37} fill="#1e3a8a" font-size="14.5" font-weight="800" text-anchor="middle">{c.n}</text>
+              <text x={c.x + 50} y={c.y + 37} fill="#0f172a" font-size="15" font-weight="700">{c.title}</text>
+              <text x={c.x + 18} y={c.y + 72} fill="#475569" font-size="13.5">{c.sub}</text>
+            </g>
+          ))}
+
+          <rect x="30" y="304" width="580" height="30" fill="#eff6ff" stroke="#bfdbfe" rx="6" />
+          <text x="320" y="324" fill="#1e40af" font-size="13.5" font-weight="600" text-anchor="middle">จัดบล็อกเฉพาะตัวกวนที่รู้จริงว่ามีผล เพื่อให้นอยซ์ที่ลดได้คุ้มกับ df ที่เสียไป</text>
+        </g>
+      )}
+
+      {/* ==================== SCREEN 15: COMPARISON TABLE FIGURE RCBD vs CRD ==================== */}
+      {key === 'h6-3-s5' && (
+        <g font-family="system-ui, -apple-system, sans-serif">
+          <rect x="16" y="14" width="608" height="332" fill="#ffffff" stroke="#e2e8f0" stroke-width="1.5" rx="10" />
+          <text x="32" y="42" fill="#1e3a8a" font-size="17" font-weight="700">เปรียบเทียบ CRD กับ RCBD บนข้อมูล 8 รันเดิม</text>
+          <rect x="546" y="22" width="62" height="28" fill="#1d4ed8" rx="14" />
+          <text x="577" y="41" fill="#ffffff" font-size="14" font-weight="700" text-anchor="middle">S15</text>
+
+          {/* Table frame */}
+          <rect x="28" y="60" width="584" height="270" fill="#ffffff" stroke="#94a3b8" stroke-width="1.5" rx="8" />
+          <path d="M 28 68 Q 28 60 36 60 L 604 60 Q 612 60 612 68 L 612 104 L 28 104 Z" fill="#1e3a8a" />
+          <text x="44" y="88" fill="#ffffff" font-size="14.5" font-weight="700">รายการเทียบ</text>
+          <text x="292" y="88" fill="#ffffff" font-size="14.5" font-weight="700" text-anchor="middle">CRD (ไม่แยกกะ)</text>
+          <text x="502" y="88" fill="#ffffff" font-size="14.5" font-weight="700" text-anchor="middle">RCBD (แยกกะเป็นบล็อก)</text>
+
+          {[
+            { y: 104, label: 'SS คลาดเคลื่อน', crd: 'SSW = 10.255', rcbd: 'SSE = 0.130 (block 10.125)', hi: false },
+            { y: 149, label: 'องศาอิสระ (df)', crd: 'df = (1, 6)', rcbd: 'df = (1, 1, 5)', hi: false },
+            { y: 194, label: 'ค่าสถิติ F', crd: 'F = 0.85', rcbd: 'F = 55.58', hi: true },
+            { y: 239, label: 'ค่า p-value', crd: 'p = 0.393', rcbd: 'p = 0.0007', hi: true },
+            { y: 284, label: 'ข้อสรุป', crd: 'ไม่พบความต่าง', rcbd: 'พบความต่างจริง ✓', hi: true },
+          ].map((row, idx) => (
+            <g>
+              <rect x="29" y={row.y} width="582" height="45" fill={idx % 2 === 0 ? '#f8fafc' : '#ffffff'} />
+              <rect x="394" y={row.y} width="217" height="45" fill={row.hi ? '#eff6ff' : idx % 2 === 0 ? '#f8fafc' : '#ffffff'} />
+              <line x1="28" y1={row.y} x2="612" y2={row.y} stroke="#cbd5e1" stroke-width="1" />
+              <text x="44" y={row.y + 28} fill="#0f172a" font-size="14.5" font-weight="700">{row.label}</text>
+              <text x="292" y={row.y + 28} fill={idx === 4 ? '#991b1b' : '#334155'} font-size="14.5" font-weight={idx === 4 ? '700' : '500'} text-anchor="middle">{row.crd}</text>
+              <text x="502" y={row.y + 28} fill={row.hi ? '#1d4ed8' : '#0f172a'} font-size="14.5" font-weight={row.hi ? '800' : '600'} text-anchor="middle">{row.rcbd}</text>
+            </g>
+          ))}
+          <line x1="190" y1="60" x2="190" y2="330" stroke="#cbd5e1" stroke-width="1" />
+          <line x1="394" y1="60" x2="394" y2="330" stroke="#cbd5e1" stroke-width="1" />
+        </g>
+      )}
+
+      {/* ==================== SCREEN 16: THREE QUESTIONS AS NUMBERED SIGNPOSTS WITH 2 CHIPS EACH ==================== */}
+      {key === 'h6-4-s1' && (
+        <g font-family="system-ui, -apple-system, sans-serif">
+          <rect x="16" y="14" width="608" height="332" fill="#ffffff" stroke="#e2e8f0" stroke-width="1.5" rx="10" />
+          <text x="32" y="42" fill="#1e3a8a" font-size="17" font-weight="700">3 คำถามก่อนเลือกวิธีทดสอบ</text>
+
+          {/* Vertical signpost pole */}
+          <line x1="56" y1="68" x2="56" y2="322" stroke="#94a3b8" stroke-width="4" stroke-linecap="round" />
+
+          {[
+            { y: 68, n: '1', q: 'เปรียบเทียบกี่กลุ่ม?', c1: '2 กลุ่ม', c2: '3 กลุ่มขึ้นไป' },
+            { y: 158, n: '2', q: 'จับคู่ชิ้นเดิมหรือไม่?', c1: 'จับคู่ (ชิ้นเดิม)', c2: 'อิสระ (แยกชิ้น)' },
+            { y: 248, n: '3', q: 'มีตัวกวนที่จัดบล็อกได้ไหม?', c1: 'มีบล็อก (กะ/ล็อต)', c2: 'ไม่มีบล็อก' },
+          ].map((item) => (
+            <g>
+              <circle cx="56" cy={item.y + 38} r="19" fill="#1d4ed8" stroke="#ffffff" stroke-width="3" />
+              <text x="56" y={item.y + 44} fill="#ffffff" font-size="16" font-weight="800" text-anchor="middle">{item.n}</text>
+              <line x1="75" y1={item.y + 38} x2="94" y2={item.y + 38} stroke="#2563eb" stroke-width="3" />
+
+              {/* Signpost plate */}
+              <path d={`M 94 ${item.y} L 594 ${item.y} L 610 ${item.y + 38} L 594 ${item.y + 76} L 94 ${item.y + 76} Z`} fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.8" />
+              <text x="114" y={item.y + 44} fill="#0f172a" font-size="15.5" font-weight="700">{item.q}</text>
+
+              {/* Two answer chips */}
+              <rect x="336" y={item.y + 20} width="120" height="36" fill="#dbeafe" stroke="#3b82f6" stroke-width="1.5" rx="18" />
+              <text x="396" y={item.y + 43} fill="#1e3a8a" font-size="13.5" font-weight="700" text-anchor="middle">{item.c1}</text>
+
+              <rect x="466" y={item.y + 20} width="120" height="36" fill="#f1f5f9" stroke="#64748b" stroke-width="1.5" rx="18" />
+              <text x="526" y={item.y + 43} fill="#334155" font-size="13.5" font-weight="700" text-anchor="middle">{item.c2}</text>
+            </g>
+          ))}
+        </g>
+      )}
+
+      {/* ==================== SCREEN 17: DECISION TREE (3 LEVELS -> 4 LEAVES + FACTORIAL -> DOE) ==================== */}
+      {key === 'h6-4-s2' && (
+        <g font-family="system-ui, -apple-system, sans-serif">
+          <rect x="16" y="14" width="608" height="332" fill="#ffffff" stroke="#e2e8f0" stroke-width="1.5" rx="10" />
+          <text x="32" y="40" fill="#1e3a8a" font-size="16.5" font-weight="700">แผนผังต้นไม้เลือกวิธีทดสอบ</text>
+
+          {/* Level 1: Root */}
+          <rect x="210" y="52" width="220" height="38" fill="#1e3a8a" rx="8" />
+          <text x="320" y="76" fill="#ffffff" font-size="15" font-weight="700" text-anchor="middle">กี่กลุ่ม / กี่ปัจจัย?</text>
+
+          {/* Edges L1 -> L2 */}
+          <path d="M 260 90 L 128 122" fill="none" stroke="#475569" stroke-width="2" />
+          <path d="M 320 90 L 340 122" fill="none" stroke="#475569" stroke-width="2" />
+          <path d="M 380 90 L 540 122" fill="none" stroke="#2563eb" stroke-width="2" stroke-dasharray="4 3" />
+
+          {/* Level 2 nodes */}
+          <rect x="34" y="122" width="188" height="40" fill="#eff6ff" stroke="#2563eb" stroke-width="1.8" rx="8" />
+          <text x="128" y="147" fill="#1e3a8a" font-size="14.5" font-weight="700" text-anchor="middle">2 กลุ่ม: จับคู่ไหม?</text>
+
+          <rect x="242" y="122" width="198" height="40" fill="#eff6ff" stroke="#2563eb" stroke-width="1.8" rx="8" />
+          <text x="341" y="147" fill="#1e3a8a" font-size="14.5" font-weight="700" text-anchor="middle">3+ กลุ่ม: มีบล็อกไหม?</text>
+
+          <rect x="462" y="122" width="152" height="40" fill="#f1f5f9" stroke="#475569" stroke-width="1.8" stroke-dasharray="4 3" rx="8" />
+          <text x="538" y="147" fill="#334155" font-size="14" font-weight="700" text-anchor="middle">2+ ปัจจัยพร้อมกัน</text>
+
+          {/* Edges L2 -> L3 */}
+          <path d="M 88 162 L 74 218" fill="none" stroke="#475569" stroke-width="2" />
+          <path d="M 168 162 L 182 218" fill="none" stroke="#475569" stroke-width="2" />
+          <path d="M 300 162 L 292 218" fill="none" stroke="#475569" stroke-width="2" />
+          <path d="M 382 162 L 402 218" fill="none" stroke="#475569" stroke-width="2" />
+          <path d="M 538 162 L 538 218" fill="none" stroke="#1d4ed8" stroke-width="2" stroke-dasharray="4 3" marker-end={`url(#arrow-blue-${key})`} />
+
+          {/* Edge labels on white pills */}
+          <rect x="38" y="178" width="66" height="22" fill="#ffffff" stroke="#cbd5e1" rx="5" />
+          <text x="71" y="194" fill="#334155" font-size="13" font-weight="600" text-anchor="middle">ไม่จับคู่</text>
+
+          <rect x="148" y="178" width="60" height="22" fill="#ffffff" stroke="#cbd5e1" rx="5" />
+          <text x="178" y="194" fill="#334155" font-size="13" font-weight="600" text-anchor="middle">จับคู่</text>
+
+          <rect x="256" y="178" width="64" height="22" fill="#ffffff" stroke="#cbd5e1" rx="5" />
+          <text x="288" y="194" fill="#334155" font-size="13" font-weight="600" text-anchor="middle">ไม่มี</text>
+
+          <rect x="366" y="178" width="68" height="22" fill="#ffffff" stroke="#cbd5e1" rx="5" />
+          <text x="400" y="194" fill="#1e40af" font-size="13" font-weight="700" text-anchor="middle">มีบล็อก</text>
+
+          {/* Level 3: 4 Leaf Methods + Factorial -> DOE */}
+          <rect x="24" y="218" width="102" height="78" fill="#dbeafe" stroke="#2563eb" stroke-width="1.8" rx="8" />
+          <text x="75" y="247" fill="#1e3a8a" font-size="14" font-weight="800" text-anchor="middle">Welch</text>
+          <text x="75" y="266" fill="#1e3a8a" font-size="13.5" font-weight="700" text-anchor="middle">2-sample</text>
+          <text x="75" y="285" fill="#475569" font-size="12.5" text-anchor="middle">2 กลุ่มอิสระ</text>
+
+          <rect x="134" y="218" width="98" height="78" fill="#dbeafe" stroke="#2563eb" stroke-width="1.8" rx="8" />
+          <text x="183" y="252" fill="#1e3a8a" font-size="14.5" font-weight="800" text-anchor="middle">Paired t</text>
+          <text x="183" y="278" fill="#475569" font-size="12.5" text-anchor="middle">วัดซ้ำชิ้นเดิม</text>
+
+          <rect x="240" y="218" width="108" height="78" fill="#dbeafe" stroke="#2563eb" stroke-width="1.8" rx="8" />
+          <text x="294" y="247" fill="#1e3a8a" font-size="14" font-weight="800" text-anchor="middle">One-way</text>
+          <text x="294" y="266" fill="#1e3a8a" font-size="14" font-weight="800" text-anchor="middle">ANOVA</text>
+          <text x="294" y="285" fill="#475569" font-size="12.5" text-anchor="middle">CRD</text>
+
+          <rect x="356" y="218" width="94" height="78" fill="#2563eb" stroke="#1e3a8a" stroke-width="1.8" rx="8" />
+          <text x="403" y="252" fill="#ffffff" font-size="15.5" font-weight="800" text-anchor="middle">RCBD</text>
+          <text x="403" y="278" fill="#dbeafe" font-size="12.5" font-weight="600" text-anchor="middle">แยกนอยซ์บล็อก</text>
+
+          <rect x="462" y="218" width="152" height="78" fill="#f8fafc" stroke="#1d4ed8" stroke-width="2" stroke-dasharray="5 3" rx="8" />
+          <text x="538" y="247" fill="#1e3a8a" font-size="14.5" font-weight="800" text-anchor="middle">Factorial</text>
+          <text x="538" y="272" fill="#1d4ed8" font-size="13.5" font-weight="700" text-anchor="middle">→ หลักสูตร DOE</text>
+
+          <text x="320" y="328" fill="#475569" font-size="13.5" font-weight="600" text-anchor="middle">อ่านช่วงความเชื่อมั่น 95% CI ประกอบค่า p-value ทุกครั้ง</text>
+        </g>
+      )}
+
+      {/* ==================== SCREEN 18: METHOD TABLE (5 ROWS x 3 COLS: เงื่อนไข / วิธี / หลักฐาน) ==================== */}
+      {key === 'h6-4-s3' && (
+        <g font-family="system-ui, -apple-system, sans-serif">
+          <rect x="16" y="14" width="608" height="332" fill="#ffffff" stroke="#e2e8f0" stroke-width="1.5" rx="10" />
+          <text x="32" y="40" fill="#1e3a8a" font-size="16.5" font-weight="700">ตารางเลือกวิธีทดสอบ (5 กรณีหลัก)</text>
+
+          <rect x="26" y="54" width="588" height="278" fill="#ffffff" stroke="#94a3b8" stroke-width="1.5" rx="8" />
+          <path d="M 26 62 Q 26 54 34 54 L 606 54 Q 614 54 614 62 L 614 92 L 26 92 Z" fill="#1e3a8a" />
+          <text x="40" y="78" fill="#ffffff" font-size="14.5" font-weight="700">เงื่อนไข</text>
+          <text x="272" y="78" fill="#ffffff" font-size="14.5" font-weight="700">วิธี</text>
+          <text x="454" y="78" fill="#ffffff" font-size="14.5" font-weight="700">หลักฐาน</text>
+
+          {[
+            { y: 92, cond: '2 กลุ่มอิสระ ไม่มีบล็อก', method: 'Welch 2-Sample t', ev: 'p-value + 95% CI' },
+            { y: 140, cond: '2 กลุ่มจับคู่ชิ้นเดิม', method: 'Paired t-test', ev: 'ผลต่างเฉลี่ย + 95% CI' },
+            { y: 188, cond: '3+ กลุ่ม ไม่มีบล็อก', method: 'One-Way ANOVA', ev: 'F, p + Post-hoc / CI' },
+            { y: 236, cond: 'มีตัวกวนที่จัดบล็อกได้', method: 'RCBD', ev: 'F, p (หลังแยก SS_block)' },
+            { y: 284, cond: '2+ ปัจจัยพร้อมกัน', method: 'Factorial (DOE)', ev: 'Main + Interaction' },
+          ].map((r, i) => (
+            <g>
+              <rect x="27" y={r.y} width="586" height="48" fill={i % 2 === 0 ? '#f8fafc' : '#ffffff'} />
+              <line x1="26" y1={r.y} x2="614" y2={r.y} stroke="#cbd5e1" stroke-width="1" />
+              <text x="40" y={r.y + 30} fill="#0f172a" font-size="14" font-weight="600">{r.cond}</text>
+              <text x="272" y={r.y + 30} fill="#1d4ed8" font-size="14.5" font-weight="700">{r.method}</text>
+              <text x="454" y={r.y + 30} fill="#334155" font-size="13.5">{r.ev}</text>
+            </g>
+          ))}
+          <line x1="258" y1="54" x2="258" y2="332" stroke="#cbd5e1" stroke-width="1" />
+          <line x1="440" y1="54" x2="440" y2="332" stroke="#cbd5e1" stroke-width="1" />
+        </g>
+      )}
+
+      {/* ==================== SCREEN 19: FOUR TRAPS AS 4 WARNING PLATES WITH CROSS MARK ==================== */}
+      {key === 'h6-4-s4' && (
+        <g font-family="system-ui, -apple-system, sans-serif">
+          <rect x="16" y="14" width="608" height="332" fill="#ffffff" stroke="#e2e8f0" stroke-width="1.5" rx="10" />
+          <text x="32" y="42" fill="#1e3a8a" font-size="17" font-weight="700">4 กับดักที่พบบ่อยในโรงงาน</text>
+
+          {[
+            { y: 62, text: 'ทำ t-test ซ้ำหลายคู่ — ความเสี่ยงฟ้องผิดรวมพุ่งเกิน 5%' },
+            { y: 130, text: 'เห็น p > 0.05 แล้วสรุปว่าไม่มีผล — อาจแค่นอยซ์สูงหรือ n น้อย' },
+            { y: 198, text: 'ลืมจัดบล็อกทั้งที่รู้ว่ามีกะ — นอยซ์กะกลบความต่างจริง' },
+            { y: 266, text: 'ใช้ SD ผิดตัว — ไม่สอดคล้องกับโครงสร้างกลุ่มหรือการจับคู่' },
+          ].map((trap) => (
+            <g>
+              <rect x="32" y={trap.y} width="576" height="56" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.5" rx="8" />
+              <rect x="32" y={trap.y} width="8" height="56" fill="#dc2626" rx="4" />
+              <circle cx="68" cy={trap.y + 28} r="14" fill="#fee2e2" stroke="#dc2626" stroke-width="1.8" />
+              <path d={`M 62 ${trap.y + 22} L 74 ${trap.y + 34} M 74 ${trap.y + 22} L 62 ${trap.y + 34}`} stroke="#b91c1c" stroke-width="2.6" stroke-linecap="round" />
+              <text x="96" y={trap.y + 34} fill="#0f172a" font-size="15" font-weight="700">{trap.text}</text>
+            </g>
+          ))}
+        </g>
+      )}
+
+      {/* ==================== SCREEN 20: COURSE MAP H1-H3 -> H4 -> H5 -> H6 + S16 EXIT ARROW "พร้อมเข้า DOE" ==================== */}
+      {key === 'h6-4-s5' && (
+        <g font-family="system-ui, -apple-system, sans-serif">
+          <rect x="16" y="14" width="608" height="332" fill="#ffffff" stroke="#e2e8f0" stroke-width="1.5" rx="10" />
+          <text x="32" y="42" fill="#1e3a8a" font-size="17" font-weight="700">แผนที่หลักสูตร Hypothesis Testing → DOE</text>
+          <rect x="546" y="22" width="62" height="28" fill="#1d4ed8" rx="14" />
+          <text x="577" y="41" fill="#ffffff" font-size="14" font-weight="700" text-anchor="middle">S16</text>
+
+          {/* Course nodes */}
+          <rect x="28" y="88" width="124" height="114" fill="#f1f5f9" stroke="#64748b" stroke-width="1.8" rx="10" />
+          <text x="90" y="122" fill="#0f172a" font-size="17" font-weight="800" text-anchor="middle">H1–H3</text>
+          <text x="90" y="148" fill="#334155" font-size="13.5" font-weight="600" text-anchor="middle">พื้นฐานสถิติ</text>
+          <text x="90" y="170" fill="#475569" font-size="13" text-anchor="middle">p-value &amp; CI</text>
+
+          <line x1="154" y1="145" x2="178" y2="145" stroke="#475569" stroke-width="2.5" marker-end={`url(#arrow-slate-${key})`} />
+
+          <rect x="186" y="88" width="116" height="114" fill="#eff6ff" stroke="#3b82f6" stroke-width="1.8" rx="10" />
+          <text x="244" y="122" fill="#1e3a8a" font-size="17" font-weight="800" text-anchor="middle">H4</text>
+          <text x="244" y="148" fill="#1e40af" font-size="13.5" font-weight="600" text-anchor="middle">2 กลุ่มอิสระ</text>
+          <text x="244" y="170" fill="#475569" font-size="13" text-anchor="middle">Welch t-test</text>
+
+          <line x1="304" y1="145" x2="328" y2="145" stroke="#475569" stroke-width="2.5" marker-end={`url(#arrow-slate-${key})`} />
+
+          <rect x="336" y="88" width="116" height="114" fill="#eff6ff" stroke="#3b82f6" stroke-width="1.8" rx="10" />
+          <text x="394" y="122" fill="#1e3a8a" font-size="17" font-weight="800" text-anchor="middle">H5</text>
+          <text x="394" y="148" fill="#1e40af" font-size="13.5" font-weight="600" text-anchor="middle">จับคู่ชิ้นเดิม</text>
+          <text x="394" y="170" fill="#475569" font-size="13" text-anchor="middle">Paired t-test</text>
+
+          <line x1="454" y1="145" x2="478" y2="145" stroke="#1d4ed8" stroke-width="2.8" marker-end={`url(#arrow-blue-${key})`} />
+
+          <rect x="486" y="88" width="124" height="114" fill="#1d4ed8" stroke="#1e3a8a" stroke-width="2" rx="10" />
+          <text x="548" y="122" fill="#ffffff" font-size="18" font-weight="800" text-anchor="middle">H6</text>
+          <text x="548" y="148" fill="#dbeafe" font-size="13.5" font-weight="700" text-anchor="middle">ANOVA / CRD</text>
+          <text x="548" y="170" fill="#dbeafe" font-size="13.5" font-weight="700" text-anchor="middle">&amp; RCBD</text>
+
+          {/* S16 exit arrow to Ready for DOE */}
+          <path d="M 548 202 L 548 242 L 420 242 L 420 264" fill="none" stroke="#1d4ed8" stroke-width="3" marker-end={`url(#arrow-blue-${key})`} />
+          <rect x="442" y="226" width="96" height="26" fill="#eff6ff" stroke="#93c5fd" rx="6" />
+          <text x="490" y="244" fill="#1e3a8a" font-size="13.5" font-weight="700" text-anchor="middle">ทางออก S16</text>
+
+          {/* Bottom-left recap badge */}
+          <rect x="28" y="268" width="246" height="58" fill="#f8fafc" stroke="#cbd5e1" rx="10" />
+          <text x="151" y="294" fill="#0f172a" font-size="14.5" font-weight="700" text-anchor="middle">ฝึกเลือกวิธีในตัวจำลอง S16</text>
+          <text x="151" y="315" fill="#475569" font-size="13" text-anchor="middle">ตอบ 3 คำถาม → ได้เครื่องมือที่ตรงโจทย์</text>
+
+          {/* Bottom-right DOE CTA */}
+          <path d="M 294 268 L 576 268 L 610 297 L 576 326 L 294 326 Z" fill="#1e3a8a" />
+          <text x="444" y="303" fill="#ffffff" font-size="18" font-weight="800" text-anchor="middle">พร้อมเข้า DOE →</text>
+        </g>
+      )}
     </svg>
     <figcaption class="mt-2 text-center text-sm text-slate-600">{spec.caption}</figcaption>
   </figure>
