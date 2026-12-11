@@ -1,44 +1,48 @@
 {
- "module": "h2",
- "code": "H2",
- "title": "Probability — ความน่าจะเป็นและการแจกแจง",
- "pageId": "h2",
- "screens": [
-  {
-   "index": 0,
-   "title": "เริ่มบทเรียน",
-   "displayScriptTh": "ยินดีต้อนรับเข้าสู่โมดูล H2 เรื่องความน่าจะเป็นและการแจกแจง บทนี้ปูพื้นว่าทำไมข้อมูลจากโรงงานถึงมีรูปร่างที่คาดเดาได้ และทำไมเราถึงต้องรู้จักการแจกแจงก่อนคิดเรื่องทดสอบสมมติฐาน",
-   "ttsCleanTh": "ยินดีต้อนรับเข้าสู่โมดูล H2 เรื่องความน่าจะเป็นและการแจกแจง บทนี้ปูพื้นว่าทำไมข้อมูลจากโรงงานถึงมีรูปร่างที่คาดเดาได้ และทำไมเราถึงต้องรู้จักการแจกแจงก่อนคิดเรื่องทดสอบสมมติฐาน",
-   "seconds": 15,
-   "audioId": "AUD-H2-01",
-   "audioFile": "/audio/h2/AUD-H2-01.mp3"
-  },
-  {
-   "index": 1,
-   "title": "หน้า 2",
-   "displayScriptTh": "สรุปประเด็นทบทวน ความน่าจะเป็นพื้นฐานและ First Pass Yield population กับ sample และเหตุผลที่ต้องสุ่มตัวอย่าง Normal / Binomial / Poisson เลือกตามชนิดข้อมูล CLT ทำให้การกระจายของค่าเฉลี่ยตัวอย่างใกล้ปกติ เมื่อขนาดตัวอย่างมากพอ",
-   "ttsCleanTh": "สรุปประเด็นทบทวน ความน่าจะเป็นพื้นฐานและ First Pass Yield population กับ sample และเหตุผลที่ต้องสุ่มตัวอย่าง Normal / Binomial / Poisson เลือกตามชนิดข้อมูล CLT ทำให้การกระจายของค่าเฉลี่ยตัวอย่างใกล้ปกติ เมื่อขนาดตัวอย่างมากพอ",
-   "seconds": 19,
-   "audioId": "AUD-H2-02",
-   "audioFile": "/audio/h2/AUD-H2-02.mp3"
-  },
-  {
-   "index": 2,
-   "title": "หน้า 3",
-   "displayScriptTh": "เนื้อหาหลักของบทนี้สอนอยู่ในหลักสูตรก่อนหน้า SPC_Training บททบทวนอย่างย่อ ถ้าต้องการเรียนเนื้อหาเต็ม กรุณากลับไปเรียนที่หลักสูตร SPC_Training ตามลิงก์ด้านล่าง",
-   "ttsCleanTh": "เนื้อหาหลักของบทนี้สอนอยู่ในหลักสูตรก่อนหน้า SPC_Training บททบทวนอย่างย่อ ถ้าต้องการเรียนเนื้อหาเต็ม กรุณากลับไปเรียนที่หลักสูตร SPC_Training ตามลิงก์ด้านล่าง",
-   "seconds": 13,
-   "audioId": "AUD-H2-03",
-   "audioFile": "/audio/h2/AUD-H2-03.mp3"
-  },
-  {
-   "index": 3,
-   "title": "หน้า 4",
-   "displayScriptTh": "ลิงก์ตรงไปยังบทเรียนในหลักสูตร SPC_Training (เปิดหลักสูตรอื่น) Probability พื้นฐาน & sampling (SPC M2L2-S01) ↗ Population vs Sample (SPC M2L2-S04) ↗ Normal distribution (SPC M2L3-S02) ↗ Binomial (SPC M2L3-S05) ↗ Poisson (SPC M2L3-S06) ↗ Central Limit Theorem (SPC M2L4-S02) ↗",
-   "ttsCleanTh": "ลิงก์ตรงไปยังบทเรียนในหลักสูตร SPC_Training (เปิดหลักสูตรอื่น) Probability พื้นฐาน & sampling (SPC M2L2-S01) ↗ Population vs Sample (SPC M2L2-S04) ↗ Normal distribution (SPC M2L3-S02) ↗ Binomial (SPC M2L3-S05) ↗ Poisson (SPC M2L3-S06) ↗ Central Limit Theorem (SPC M2L4-S02) ↗",
-   "seconds": 23,
-   "audioId": "AUD-H2-04",
-   "audioFile": "/audio/h2/AUD-H2-04.mp3"
-  }
- ]
+  "module": "h2",
+  "code": "H2",
+  "title": "Probability — ความน่าจะเป็นและการแจกแจง",
+  "pageId": "h2",
+  "screens": [
+    {
+      "index": 0,
+      "title": "เริ่มบทเรียน",
+      "displayScriptTh": "ยินดีต้อนรับเข้าสู่โมดูล H2 เรื่องความน่าจะเป็นและการแจกแจง บทนี้ปูพื้นว่าทำไมข้อมูลจากโรงงานถึงมีรูปร่างที่คาดเดาได้ และทำไมเราถึงต้องรู้จักการแจกแจงก่อนคิดเรื่องทดสอบสมมติฐาน",
+      "ttsCleanTh": "ยินดีต้อนรับเข้าสู่โมดูล H2 เรื่องความน่าจะเป็นและการแจกแจง บทนี้ปูพื้นว่าทำไมข้อมูลจากโรงงานถึงมีรูปร่างที่คาดเดาได้ และทำไมเราถึงต้องรู้จักการแจกแจงก่อนคิดเรื่องทดสอบสมมติฐาน",
+      "seconds": 15,
+      "audioId": "AUD-H2-01",
+      "audioFile": "/audio/h2/AUD-H2-01.mp3",
+      "enReference": "Welcome to Module H2 on probability and distributions. This module explains why factory data follows predictable shapes, and why you need to know distributions before running hypothesis tests."
+    },
+    {
+      "index": 1,
+      "title": "หน้า 2",
+      "displayScriptTh": "สรุปประเด็นทบทวน ความน่าจะเป็นพื้นฐานและ First Pass Yield population กับ sample และเหตุผลที่ต้องสุ่มตัวอย่าง Normal / Binomial / Poisson เลือกตามชนิดข้อมูล CLT ทำให้การกระจายของค่าเฉลี่ยตัวอย่างใกล้ปกติ เมื่อขนาดตัวอย่างมากพอ",
+      "ttsCleanTh": "สรุปประเด็นทบทวน ความน่าจะเป็นพื้นฐานและ First Pass Yield population กับ sample และเหตุผลที่ต้องสุ่มตัวอย่าง Normal / Binomial / Poisson เลือกตามชนิดข้อมูล CLT ทำให้การกระจายของค่าเฉลี่ยตัวอย่างใกล้ปกติ เมื่อขนาดตัวอย่างมากพอ",
+      "seconds": 19,
+      "audioId": "AUD-H2-02",
+      "audioFile": "/audio/h2/AUD-H2-02.mp3",
+      "enReference": "Review summary: basic probability and First Pass Yield, population versus sample and why we sample, choosing Normal, Binomial, or Poisson by data type, and the Central Limit Theorem, which makes sample means nearly normal when sample size is large enough."
+    },
+    {
+      "index": 2,
+      "title": "หน้า 3",
+      "displayScriptTh": "เนื้อหาหลักของบทนี้สอนอยู่ในหลักสูตรก่อนหน้า SPC_Training บททบทวนอย่างย่อ ถ้าต้องการเรียนเนื้อหาเต็ม กรุณากลับไปเรียนที่หลักสูตร SPC_Training ตามลิงก์ด้านล่าง",
+      "ttsCleanTh": "เนื้อหาหลักของบทนี้สอนอยู่ในหลักสูตรก่อนหน้า SPC_Training บททบทวนอย่างย่อ ถ้าต้องการเรียนเนื้อหาเต็ม กรุณากลับไปเรียนที่หลักสูตร SPC_Training ตามลิงก์ด้านล่าง",
+      "seconds": 13,
+      "audioId": "AUD-H2-03",
+      "audioFile": "/audio/h2/AUD-H2-03.mp3",
+      "enReference": "The main content of this module is taught in the earlier SPC_Training course. This is a brief review. If you want the full lessons, please return to SPC_Training using the links below."
+    },
+    {
+      "index": 3,
+      "title": "หน้า 4",
+      "displayScriptTh": "ลิงก์ตรงไปยังบทเรียนในหลักสูตร SPC_Training (เปิดหลักสูตรอื่น) Probability พื้นฐาน & sampling (SPC M2L2-S01) ↗ Population vs Sample (SPC M2L2-S04) ↗ Normal distribution (SPC M2L3-S02) ↗ Binomial (SPC M2L3-S05) ↗ Poisson (SPC M2L3-S06) ↗ Central Limit Theorem (SPC M2L4-S02) ↗",
+      "ttsCleanTh": "ลิงก์ตรงไปยังบทเรียนในหลักสูตร SPC_Training (เปิดหลักสูตรอื่น) Probability พื้นฐาน & sampling (SPC M2L2-S01) ↗ Population vs Sample (SPC M2L2-S04) ↗ Normal distribution (SPC M2L3-S02) ↗ Binomial (SPC M2L3-S05) ↗ Poisson (SPC M2L3-S06) ↗ Central Limit Theorem (SPC M2L4-S02) ↗",
+      "seconds": 23,
+      "audioId": "AUD-H2-04",
+      "audioFile": "/audio/h2/AUD-H2-04.mp3",
+      "enReference": "Direct links to lessons in SPC_Training: Basic Probability and sampling (SPC M2L2-S01), Population vs Sample (SPC M2L2-S04), Normal distribution (SPC M2L3-S02), Binomial (SPC M2L3-S05), Poisson (SPC M2L3-S06), and Central Limit Theorem (SPC M2L4-S02)."
+    }
+  ]
 }
