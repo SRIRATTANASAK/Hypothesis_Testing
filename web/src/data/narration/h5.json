@@ -32,7 +32,7 @@
       "seconds": 29,
       "audioId": "AUD-H5-03",
       "audioFile": "/audio/h5/AUD-H5-03.mp3",
-      "enReference": "Identify when data is paired versus independent. Compute the paired difference d = after minus before, along with mean d-bar, SD, SE, and df = n - 1. Explain why pairing increases power. Next, let us go to Concept."
+      "enReference": "Explain that a Paired t-test measures the same experimental unit twice and analyzes the paired differences, removing between-part variation from SE. State that df = n - 1 where n is the number of pairs, not total measurements, and normality applies to the paired differences. Interpret the mean difference (after minus before) and 95% CI. Next, go to Concept."
     },
     {
       "index": 3,
@@ -42,7 +42,7 @@
       "seconds": 29,
       "audioId": "AUD-H5-04",
       "audioFile": "/audio/h5/AUD-H5-04.mp3",
-      "enReference": "In a paired design, we subtract each part's before value from its after value first. That cancels out part-to-part variation and leaves only the true treatment effect. Next, let us go to Real-World Example."
+      "enReference": "A Paired t-test is used when we measure the same experimental unit twice, such as before and after heat treatment, and analyze the paired difference d = after minus before. This directly cancels between-part variation out of the standard error (SE). Degrees of freedom are df = n - 1, where n is the number of pairs. Next, go to Teaching Demo Dataset."
     },
     {
       "index": 4,
@@ -52,7 +52,7 @@
       "seconds": 29,
       "audioId": "AUD-H5-05",
       "audioFile": "/audio/h5/AUD-H5-05.mp3",
-      "enReference": "In our heat-treatment dataset, every single part shrank by about 0.088 mm. Paired t gives t = -24.51, df = 9, p < 0.000001, and 95% CI [-0.0961, -0.0799] mm. Next, let us go to Exercise."
+      "enReference": "From 10 pairs in the demo dataset, the paired differences (after minus before) give mean d-bar = -0.0880 mm and SD of differences = 0.0114 mm. The test gives t = -24.5118, df = 9, p less than 0.000001 (about 0.0000000015), and 95% CI = [-0.0961, -0.0799] mm. The negative sign of d-bar (-0.0880 mm) shows parts shrank after heat treatment. Next, go to Exercise."
     },
     {
       "index": 5,
@@ -82,7 +82,7 @@
       "seconds": 27,
       "audioId": "AUD-H5-08",
       "audioFile": "/audio/h5/AUD-H5-08.mp3",
-      "enReference": "Key takeaway for Lesson 5.1: When you measure the same unit twice, analyze the paired differences so part-to-part variation does not hide the real effect."
+      "enReference": "Summary: Paired t-test analyzes paired differences (after minus before) from 10 pairs: d-bar = -0.0880 mm, t = -24.5118, df = 9, 95% CI = [-0.0961, -0.0799] mm. Here df = n - 1 (number of pairs), and normality applies to paired differences (n = 10, check dot plot). Next, go to 3 Real Cases and Penalty of Not Pairing."
     },
     {
       "index": 8,
@@ -102,7 +102,7 @@
       "seconds": 29,
       "audioId": "AUD-H5-10",
       "audioFile": "/audio/h5/AUD-H5-10.mp3",
-      "enReference": "Recognize valid paired designs in a factory: before/after on the same part, two gauges on the same parts, and two operators on the same parts. Explain why Welch fails on highly correlated pairs. Next, let us go to Concept."
+      "enReference": "Identify 3 valid factory cases for a paired design: same part before and after, two gauges on the same parts, and two operators on the same parts. Explain why failing to pair reduces test power in highly correlated data, and why Welch's test does not apply to this design. Understand the penalty of mismatching pairs, which loses df. Next, go to Concept."
     },
     {
       "index": 10,
@@ -112,7 +112,7 @@
       "seconds": 29,
       "audioId": "AUD-H5-11",
       "audioFile": "/audio/h5/AUD-H5-11.mp3",
-      "enReference": "Three valid factory cases for Paired t-test: (a) same part before and after a process, (b) two gauges measuring the same parts to check bias, and (c) two operators measuring the same parts. Next, let us go to Comparison Table."
+      "enReference": "Three real factory cases suited for paired analysis are: (a) the same parts before and after heat treatment (this lesson's data), (b) two gauges measuring the same set of parts to remove part-to-part variation before checking gauge bias, and (c) two operators measuring the same parts where a pair equals the same part. Next, go to Paired vs Unpaired Comparison Table."
     },
     {
       "index": 11,

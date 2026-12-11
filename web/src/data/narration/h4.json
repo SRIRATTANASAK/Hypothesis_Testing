@@ -42,7 +42,7 @@
       "seconds": 28,
       "audioId": "AUD-H4-04",
       "audioFile": "/audio/h4/AUD-H4-04.mp3",
-      "enReference": "Suppose we sample 12 parts from Machine A and 12 from Machine B. Each group has its own mean and spread. We want to know if the true population means differ. Next, let us go to Comparison Table."
+      "enReference": "When we compare the means of two independent populations without knowing the population standard deviation (sigma), we use a 2-Sample t-test to check whether the difference in sample means (x-bar A minus x-bar B) is statistically significant. Both Welch and Pooled methods share the same core assumptions. Next, let us go to Factory Example."
     },
     {
       "index": 4,
@@ -92,7 +92,7 @@
       "seconds": 27,
       "audioId": "AUD-H4-09",
       "audioFile": "/audio/h4/AUD-H4-09.mp3",
-      "enReference": "Quick knowledge check on Lesson 4.1. Read each question carefully to see if it asks about assumptions, calculation, or interpretation, then pick your answer."
+      "enReference": "Summary: a 2-Sample t-test compares two independent group means on a continuous scale like mm. Main assumptions are independence and approximate normality (for n=6 or 7, check a dot plot). Equal variance applies only to Pooled. Difference A minus B = -0.5500. Next, go to Virtual Production Line (A vs B)."
     },
     {
       "index": 9,
@@ -112,7 +112,7 @@
       "seconds": 28,
       "audioId": "AUD-H4-11",
       "audioFile": "/audio/h4/AUD-H4-11.mp3",
-      "enReference": "Now let us move to Lesson 4.2 on checking assumptions and sample size. What if the data is skewed or has outliers? Let us see when the t-test still holds. Next, let us go to Learning Objectives."
+      "enReference": "Calculate and interpret t, df, p-value, and 95% CI from the Machine A and B dataset using Welch's method. Distinguish statistical significance from practical significance by comparing against the process spec. Experiment with adjusting mean, SD, and sample size in simulator S10 to see how p-value and confidence intervals respond. Next, go to Concept."
     },
     {
       "index": 11,
@@ -122,7 +122,7 @@
       "seconds": 30,
       "audioId": "AUD-H4-12",
       "audioFile": "/audio/h4/AUD-H4-12.mp3",
-      "enReference": "Check normality and independence before trusting a 2-Sample t-test. Explain why sample size matters for power and robustness. Decide when to switch to a non-parametric test. Next, let us go to Concept."
+      "enReference": "In hypothesis testing with real production-line data, we compute the t statistic as the ratio of the mean difference to the standard error (SE). A larger mean difference or smaller SE gives a higher absolute t and a lower p-value. However, statistically significant does not mean practically important. Next, go to Step-by-Step: Machine A Production Data."
     },
     {
       "index": 12,
@@ -152,7 +152,7 @@
       "seconds": 20,
       "audioId": "AUD-H4-15",
       "audioFile": "/audio/h4/AUD-H4-15.mp3",
-      "enReference": "Use the simulator to toggle between Welch and Pooled modes and add an outlier, watching how df and p-value change. Next, let us go to Exercise."
+      "enReference": "Guided Level 1 exercise: if difference A minus B has 95% CI = [-0.7961, -0.3039] mm and p = 0.000458, while both machines stay in spec and stable, compare this 95% CI against the practically significant difference (delta)."
     },
     {
       "index": 15,
@@ -172,7 +172,7 @@
       "seconds": 24,
       "audioId": "AUD-H4-17",
       "audioFile": "/audio/h4/AUD-H4-17.mp3",
-      "enReference": "Quick knowledge check on Lesson 4.2. Focus on which assumption is non-negotiable and how sample size affects robustness."
+      "enReference": "Summary: Machine A vs B gives Welch t = -4.9193, df = 10.9935, p = 0.000458. Statistical significance does not mean practical importance; compare difference size (mm) to the process spec. Watch the sign: A minus B = -0.5500 mm. Next, go to Welch vs Pooled and Reading Results."
     },
     {
       "index": 17,
@@ -192,7 +192,7 @@
       "seconds": 29,
       "audioId": "AUD-H4-19",
       "audioFile": "/audio/h4/AUD-H4-19.mp3",
-      "enReference": "Welcome to Lesson 4.3 on reading software output and writing a clear summary. A good analysis is wasted if your team cannot act on it. Next, let us go to Learning Objectives."
+      "enReference": "Compare the results of Welch and Pooled methods on the Machine A vs B dataset, including t, df, p, and 95% CI. Explain the difference between rounding df down to an integer as in textbooks (df = 10) versus software decimals (df = 10.9935). Understand that with small samples and large SD, Pooled can overstate confidence and flip conclusions. Next, go to Concept."
     },
     {
       "index": 19,
@@ -202,7 +202,7 @@
       "seconds": 30,
       "audioId": "AUD-H4-20",
       "audioFile": "/audio/h4/AUD-H4-20.mp3",
-      "enReference": "Read standard 2-Sample t-test output including t, df, p-value, and 95% CI. Distinguish statistical significance from practical engineering significance. Write a concise conclusion for decision-makers. Next, let us go to Concept."
+      "enReference": "Standard textbooks such as Montgomery or AS often teach the Pooled t-test (assuming equal variances, df = nA + nB - 2) first, before introducing Welch's method (not assuming equal variances). Choosing Welch as the default is therefore modern practice advice rather than textbook order. Next, let us go to Comparing Welch vs Pooled on Machine A vs B Data (mm)."
     },
     {
       "index": 20,
@@ -212,7 +212,7 @@
       "seconds": 26,
       "audioId": "AUD-H4-21",
       "audioFile": "/audio/h4/AUD-H4-21.mp3",
-      "enReference": "Every summary should state four things: which two groups were compared, the mean difference with its 95% CI, the p-value, and whether the difference matters in practice. Next, let us go to Real-World Example."
+      "enReference": "Comparing Welch vs Pooled on Machine A vs B data. Welch gives t = -4.9193, df = 10.9935, p = 0.000458, and 95% CI = [-0.7961, -0.3039] mm. Pooled gives t = -4.8608, df = 11, p = 0.000502, and 95% CI = [-0.7990, -0.3010] mm. Calculating by hand with Welch df rounded down to 10 gives p = 0.000605. Next, go to Interactive Simulator (S11)."
     },
     {
       "index": 21,
@@ -252,7 +252,7 @@
       "seconds": 21,
       "audioId": "AUD-H4-25",
       "audioFile": "/audio/h4/AUD-H4-25.mp3",
-      "enReference": "Key takeaway for Lesson 4.3: Report the mean difference, 95% CI, and p-value together, and always judge practical significance against your engineering specification."
+      "enReference": "Summary: Welch (df = 10.9935) and Pooled (df = 11) give similar results on Machine A vs B. Textbooks round Welch df down to an integer (10 gives p = 0.000605), while software keeps decimals. Using Welch by default prevents errors when n is small."
     }
   ]
 }
