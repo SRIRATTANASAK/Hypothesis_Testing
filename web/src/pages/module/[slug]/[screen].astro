@@ -2,6 +2,7 @@
 import Layout from '../../../layouts/Layout.astro';
 import H4Lessons from '../../../components/H4Lessons.astro';
 import H5Lessons from '../../../components/H5Lessons.astro';
+import H6Lessons from '../../../components/H6Lessons.astro';
 import { MODULES, moduleById } from '../../../lib/course';
 import { modulePath, withBase } from '../../../lib/urls';
 
@@ -71,7 +72,7 @@ const quizSum = mod.lessons.reduce((s, l) => s + l.quizCount, 0);
   </section>
 
   <div data-stage data-deck={mod.slug} class="mt-5 rounded-2xl bg-white p-5 text-slate-900 shadow-sm sm:p-6">
-    <p class="max-w-3xl text-sm leading-relaxed text-slate-700">{mod.goal}</p>
+    {mod.id !== 'h6' && <p class="max-w-3xl text-sm leading-relaxed text-slate-700">{mod.goal}</p>}
 
     {mod.recap ? (
       <div class="mt-4 space-y-5">
@@ -128,6 +129,8 @@ const quizSum = mod.lessons.reduce((s, l) => s + l.quizCount, 0);
       <H4Lessons lessons={mod.lessons} />
     ) : mod.id === 'h5' ? (
       <H5Lessons lessons={mod.lessons} />
+    ) : mod.id === 'h6' ? (
+      <H6Lessons lessons={mod.lessons} />
     ) : (
       <>
         <div class="mt-4 rounded-xl border border-amber-300 bg-amber-50 p-4">

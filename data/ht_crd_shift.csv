@@ -1,0 +1,11 @@
+# Dataset: ht_crd_shift | Unit: mm | 2 cure methods (A=standard, B=new) x 2 shifts, 2 batches each
+# Same rows as ht_rcbd.csv, but used as a completely randomised design (shift ignored)
+method,shift,value_mm
+A,morning,50.0
+B,morning,50.9
+A,morning,50.3
+B,morning,51.1
+A,evening,47.8
+B,evening,48.6
+A,evening,48.0
+B,evening,48.9

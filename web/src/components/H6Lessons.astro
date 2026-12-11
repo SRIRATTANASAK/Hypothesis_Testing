@@ -1,0 +1,106 @@
+---
+import type { Lesson } from '../lib/course';
+import { H6_LESSON_MAP } from '../content/lessons/h6';
+import H6SlideVisual from './figures/H6SlideVisual.astro';
+import SimVarianceDecomposer from './SimVarianceDecomposer';
+import SimHiddenNoise from './SimHiddenNoise';
+import SimBlockingGame from './SimBlockingGame';
+import SimMethodSelector from './SimMethodSelector';
+import Quiz from './Quiz';
+
+interface Props {
+  lessons: Lesson[];
+}
+
+const { lessons } = Astro.props;
+---
+
+<div class="mt-4 space-y-10">
+  {lessons.map((lesson) => {
+    const content = H6_LESSON_MAP.get(lesson.id);
+    if (!content) return null;
+    return (
+      <article id={lesson.id} class="scroll-mt-24 rounded-2xl border border-slate-200 bg-white p-5 shadow-sm sm:p-6">
+        <header class="border-b border-slate-200 pb-4">
+          <p class="text-xs font-bold uppercase tracking-wider text-sky-700">
+            บทที่ {lesson.number} · {lesson.minutes} นาที · {content.simId}
+          </p>
+          <h2 class="mt-1 text-xl font-extrabold text-slate-900 sm:text-2xl">
+            {lesson.number} — {content.title}
+          </h2>
+        </header>
+
+        <div class="mt-6 space-y-6">
+          {content.screens.map((scr) => (
+            <section
+              id={`${content.id}-${scr.key}`}
+              class="rounded-xl border border-slate-200 bg-slate-50/70 p-4"
+            >
+              <h3 class="text-base font-bold text-slate-900">{scr.title}</h3>
+              <div class="mt-2 space-y-2 text-sm leading-relaxed text-slate-700">
+                {scr.paragraphs.map((p) => (
+                  <p>{p}</p>
+                ))}
+              </div>
+
+              {scr.bullets && scr.bullets.length > 0 && (
+                <ul class="mt-3 list-disc space-y-1.5 pl-5 text-sm text-slate-700">
+                  {scr.bullets.map((b) => (
+                    <li>{b}</li>
+                  ))}
+                </ul>
+              )}
+
+              {scr.formulas && scr.formulas.length > 0 && (
+                <div class="mt-3 space-y-1 rounded-lg bg-slate-900 p-3 font-mono text-xs text-sky-200">
+                  {scr.formulas.map((f) => (
+                    <div>{f}</div>
+                  ))}
+                </div>
+              )}
+
+              {scr.key === 's5' && (
+                <div class="mt-4 space-y-4">
+                  {content.simId === 'S13' && <SimVarianceDecomposer client:load />}
+                  {content.simId === 'S14' && <SimHiddenNoise client:load />}
+                  {content.simId === 'S15' && <SimBlockingGame client:load />}
+                  {content.simId === 'S16' && <SimMethodSelector client:load />}
+
+                  <div class="grid gap-3 text-sm sm:grid-cols-2">
+                    <div class="rounded-lg border border-slate-200 bg-white p-3">
+                      <p class="font-semibold text-slate-900">แบบฝึกหัดแนะนำ (Guided)</p>
+                      <p class="mt-1 text-slate-700">{content.exercise.guided}</p>
+                    </div>
+                    <div class="rounded-lg border border-slate-200 bg-white p-3">
+                      <p class="font-semibold text-slate-900">ฝึกคิดเอง (Independent)</p>
+                      <p class="mt-1 text-slate-700">{content.exercise.independent}</p>
+                    </div>
+                  </div>
+
+                  <div class="rounded-lg border border-slate-200 bg-white p-3">
+                    <p class="text-xs font-bold uppercase tracking-wider text-sky-700">
+                      แบบทดสอบท้ายบท ({content.quiz.length} ข้อ)
+                    </p>
+                    <div class="mt-2">
+                      <Quiz client:load lessonId={content.id} questions={content.quiz} />
+                    </div>
+                  </div>
+
+                  <div class="flex flex-wrap gap-1.5">
+                    {content.summaryKeywords.map((kw) => (
+                      <span lang="en" class="rounded-md bg-slate-200 px-2 py-0.5 text-xs font-medium text-slate-700">
+                        {kw}
+                      </span>
+                    ))}
+                  </div>
+                </div>
+              )}
+
+              <H6SlideVisual lessonId={content.id} screenKey={scr.key} />
+            </section>
+          ))}
+        </div>
+      </article>
+    );
+  })}
+</div>

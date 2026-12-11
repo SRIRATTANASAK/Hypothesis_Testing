@@ -1,0 +1,20 @@
+# Dataset: ht_three_machines | Unit: mm | 3 machines x 6 parts | teaching demo
+machine,value_mm
+A,12.10
+A,12.32
+A,12.05
+A,12.28
+A,12.15
+A,12.20
+B,12.68
+B,12.85
+B,12.52
+B,12.74
+B,12.79
+B,12.62
+C,12.38
+C,12.45
+C,12.30
+C,12.55
+C,12.41
+C,12.33

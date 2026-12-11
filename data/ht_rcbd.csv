@@ -1,0 +1,10 @@
+# Dataset: ht_rcbd | Unit: mm | Same 8 runs as ht_crd_shift.csv, arranged as 2 blocks (shifts)
+block,method,value_mm
+morning,A,50.0
+morning,B,50.9
+morning,A,50.3
+morning,B,51.1
+evening,A,47.8
+evening,B,48.6
+evening,A,48.0
+evening,B,48.9

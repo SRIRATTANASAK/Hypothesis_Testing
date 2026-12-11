@@ -105,9 +105,37 @@ def tts_clean(text: str) -> str:
         ("—", " "),
         ("⇒", " แปลว่า "),
         ("→", " ไปยัง "),
+        ("≈", " ประมาณ "),
         ("≥", " มากกว่าหรือเท่ากับ "),
     ]:
         out = out.replace(src, dst)
+    for pat, rep in [
+        (r"\bOne-Way ANOVA\b", "วันเวย์ อะโนวา"),
+        (r"\bANOVA\b", "อะโนวา"),
+        (r"\bRCBD\b", "อาร์ซีบีดี"),
+        (r"\bCRD\b", "ซีอาร์ดี"),
+        (r"\bSS_treat\b", "เอสเอสทรีตเมนต์"),
+        (r"\bSS_block\b", "เอสเอสบล็อก"),
+        (r"\bSSB\b", "เอสเอสบี"),
+        (r"\bSSW\b", "เอสเอสดับบลิว"),
+        (r"\bSST\b", "เอสเอสที"),
+        (r"\bSSE\b", "เอสเอสอี"),
+        (r"\bMSB\b", "เอ็มเอสบี"),
+        (r"\bMSW\b", "เอ็มเอสดับบลิว"),
+        (r"\bMSE\b", "เอ็มเอสอี"),
+        (r"\bCpk\b", "ซีพีเค"),
+        (r"\bFWER\b", "เอฟดับบลิวอีอาร์"),
+        (r"\bp-value\b", "พีแวลู"),
+        (r"\bt-test\b", "ทีเทสต์"),
+        (r"\bdf\b", "ดีเอฟ"),
+        (r"\bSD\b", "เอสดี"),
+        (r"\bCI\b", "ซีไอ"),
+        (r"\bDOE\b", "ดีโออี"),
+        (r"\bH0\b", "เอชศูนย์"),
+        (r"\bH6\b", "เอชหก"),
+    ]:
+        out = re.sub(pat, rep, out, flags=re.IGNORECASE)
+    out = re.sub(r"[\^_\[\]\*\|]", " ", out)
     out = re.sub(r"(?<=\d)-(?=\d)", " ถึง ", out)
     out = re.sub(r"(?<=\d)\s*,\s*(?=\d{3}\b)", "", out)
     out = re.sub(r"\b\d+(?:\.\d+)?\b", lambda m: thai_number(m.group(0)), out)
@@ -317,11 +345,35 @@ def narrate(screens, module_code: str, module_title: str) -> list[dict]:
     return out
 
 
+def _load_h6_en_refs() -> list[str]:
+    src = ROOT.parent / "30_h6" / "h6_content_source.py"
+    if not src.exists():
+        return []
+    ns: dict = {}
+    code = src.read_text(encoding="utf-8").split("def thai_time", 1)[0]
+    exec(code, ns)
+    return [s.get("en", "") for s in ns.get("SCREENS", [])]
+
+
 def main() -> None:
+    only_mod = None
+    if "--module" in sys.argv:
+        idx = sys.argv.index("--module")
+        if idx + 1 < len(sys.argv):
+            only_mod = sys.argv[idx + 1].lower()
+    h6_en = _load_h6_en_refs()
     manifest = []
     total = 0
     for page in sorted((DIST / "module").glob("*/index.html")):
         module = page.parent.name
+        if only_mod and module.lower() != only_mod:
+            existing_path = OUT / f"{module}.json"
+            if existing_path.exists():
+                existing = json.loads(existing_path.read_text(encoding="utf-8"))
+                entries = existing.get("screens", [])
+                total += len(entries)
+                manifest.append((module, existing.get("code", module.upper()), existing.get("title", module), len(entries), sum(e.get("seconds", 0) for e in entries)))
+            continue
         html = page.read_text(encoding="utf-8")
         screens = build_screens(html)
         if not screens:
@@ -333,10 +385,24 @@ def main() -> None:
         code_match = re.search(r"\bH\d\b", heading)
         code = code_match.group(0) if code_match else module.upper()
         title = re.sub(r"^\s*H\d\s*[—-]\s*", "", heading).strip() or module
+        existing_en: list[str] = []
+        existing_path = OUT / f"{module}.json"
+        if existing_path.exists():
+            existing_en = [s.get("enReference", "") for s in json.loads(existing_path.read_text(encoding="utf-8")).get("screens", [])]
         entries = narrate(screens, code, title)
-        for entry in entries:
-            entry["audioId"] = f"AUD-{code}-{entry['index'] + 1:02d}"
-            entry["audioFile"] = f"/audio/{module}/AUD-{code}-{entry['index'] + 1:02d}.mp3"
+        for i, entry in enumerate(entries):
+            if module == "h6":
+                lesson_num = i // 5 + 1
+                scr_num = i % 5 + 1
+                audio_id = f"AUD-H6-{lesson_num:02d}-{scr_num:02d}"
+            else:
+                audio_id = f"AUD-{code}-{entry['index'] + 1:02d}"
+            entry["audioId"] = audio_id
+            entry["audioFile"] = f"/audio/{module}/{audio_id}.mp3"
+            if module == "h6" and i < len(h6_en):
+                entry["enReference"] = h6_en[i]
+            elif i < len(existing_en) and existing_en[i]:
+                entry["enReference"] = existing_en[i]
         OUT.mkdir(parents=True, exist_ok=True)
         (OUT / f"{module}.json").write_text(
             json.dumps(

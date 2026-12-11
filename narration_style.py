@@ -56,16 +56,22 @@ def first_sentence(text: str, limit: int = 160) -> str:
     return text[:limit].strip(" ,")
 
 
-def trim(text: str, limit: int = 340) -> str:
-    """Cut at a sentence end so the last word of a screen is never chopped."""
-    if len(text) <= limit:
+def trim(text: str, limit: int | None = None) -> str:
+    """Keep the whole script.
+
+    ปะป๊าสั่ง 11 ธ.ค. 2026: ความยาวบทพูดไม่จำกัด ให้พิจารณาตามเนื้อหาจริง
+    Therefore no character cap is applied. If a caller still passes a limit,
+    the text is only ever cut at a real sentence end, never mid-sentence.
+    """
+    if limit is None or len(text) <= limit:
         return text
     window = text[:limit]
-    for mark in [". ", "? ", "! ", " "]:
+    for mark in [". ", "? ", "! ", "\n"]:
         cut = window.rfind(mark, int(limit * 0.55))
         if cut > 0:
-            return window[:cut].strip(" ,")
-    return window.strip(" ,")
+            return window[: cut + 1].strip(" ,")
+    # no sentence boundary inside the window: keep the full text rather than chop a word
+    return text
 
 
 def sentence(text: str, fallback: str) -> str:

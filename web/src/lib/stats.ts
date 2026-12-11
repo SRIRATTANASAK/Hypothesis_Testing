@@ -389,3 +389,190 @@ export function pairedT(
   const sDiff = sdSample(diffs);
   return pairedFromSummary(mDiff, sDiff, diffs.length);
 }
+
+
+export function fSurvival(f: number, df1: number, df2: number): number {
+  if (!Number.isFinite(f) || df1 <= 0 || df2 <= 0) {
+    throw new Error(`fSurvival: invalid arguments f=${f}, df1=${df1}, df2=${df2}`);
+  }
+  if (f <= 0) return 1;
+  const x = df2 / (df2 + df1 * f);
+  return betainc(df2 / 2, df1 / 2, x);
+}
+
+export interface OneWayAnovaResult {
+  k: number;
+  nTotal: number;
+  grandMean: number;
+  groupMeans: number[];
+  groupSds: number[];
+  ssb: number;
+  ssw: number;
+  sst: number;
+  dfBetween: number;
+  dfWithin: number;
+  dfTotal: number;
+  msb: number;
+  msw: number;
+  f: number;
+  p: number;
+  pooledSd: number;
+}
+
+export function oneWayAnova(groups: readonly (readonly number[])[]): OneWayAnovaResult {
+  if (groups.length < 2) {
+    throw new Error(`oneWayAnova: need >= 2 groups, got ${groups.length}`);
+  }
+  const all: number[] = [];
+  for (const g of groups) {
+    if (g.length < 2) {
+      throw new Error(`oneWayAnova: each group must have >= 2 values`);
+    }
+    for (const v of g) all.push(v);
+  }
+  const k = groups.length;
+  const nTotal = all.length;
+  const grandMean = mean(all);
+  const groupMeans = groups.map((g) => mean(g));
+  const groupSds = groups.map((g) => sdSample(g));
+
+  let ssb = 0;
+  let ssw = 0;
+  for (let i = 0; i < k; i++) {
+    const gm = groupMeans[i];
+    ssb += groups[i].length * (gm - grandMean) ** 2;
+    for (const v of groups[i]) {
+      ssw += (v - gm) ** 2;
+    }
+  }
+  const sst = ssb + ssw;
+  const dfBetween = k - 1;
+  const dfWithin = nTotal - k;
+  const dfTotal = nTotal - 1;
+  const msb = ssb / dfBetween;
+  const msw = ssw / dfWithin;
+  const f = msw === 0 ? Infinity : msb / msw;
+  const p = Number.isFinite(f) ? fSurvival(f, dfBetween, dfWithin) : 0;
+  const pooledSd = Math.sqrt(msw);
+
+  return {
+    k,
+    nTotal,
+    grandMean,
+    groupMeans,
+    groupSds,
+    ssb,
+    ssw,
+    sst,
+    dfBetween,
+    dfWithin,
+    dfTotal,
+    msb,
+    msw,
+    f,
+    p,
+    pooledSd,
+  };
+}
+
+export interface RcbdObservation {
+  block: string;
+  treatment: string;
+  value: number;
+}
+
+export interface RcbdAnovaResult {
+  nTotal: number;
+  nTreatments: number;
+  nBlocks: number;
+  grandMean: number;
+  ssTreat: number;
+  ssBlock: number;
+  sse: number;
+  sst: number;
+  dfTreat: number;
+  dfBlock: number;
+  dfError: number;
+  dfTotal: number;
+  msTreat: number;
+  msBlock: number;
+  mse: number;
+  fTreat: number;
+  pTreat: number;
+  fBlock: number;
+  pBlock: number;
+}
+
+export function rcbdAnova(rows: readonly RcbdObservation[]): RcbdAnovaResult {
+  const nTotal = rows.length;
+  if (nTotal < 4) {
+    throw new Error(`rcbdAnova: need >= 4 rows, got ${nTotal}`);
+  }
+  const grandMean = mean(rows.map((r) => r.value));
+
+  const byTreat = new Map<string, number[]>();
+  const byBlock = new Map<string, number[]>();
+  for (const r of rows) {
+    if (!byTreat.has(r.treatment)) byTreat.set(r.treatment, []);
+    byTreat.get(r.treatment)!.push(r.value);
+    if (!byBlock.has(r.block)) byBlock.set(r.block, []);
+    byBlock.get(r.block)!.push(r.value);
+  }
+
+  let sst = 0;
+  for (const r of rows) sst += (r.value - grandMean) ** 2;
+
+  let ssTreat = 0;
+  for (const vals of byTreat.values()) {
+    const m = mean(vals);
+    ssTreat += vals.length * (m - grandMean) ** 2;
+  }
+
+  let ssBlock = 0;
+  for (const vals of byBlock.values()) {
+    const m = mean(vals);
+    ssBlock += vals.length * (m - grandMean) ** 2;
+  }
+
+  const sse = Math.max(0, sst - ssTreat - ssBlock);
+  const nTreatments = byTreat.size;
+  const nBlocks = byBlock.size;
+  const dfTreat = nTreatments - 1;
+  const dfBlock = nBlocks - 1;
+  const dfError = nTotal - 1 - dfTreat - dfBlock;
+  const dfTotal = nTotal - 1;
+
+  if (dfTreat <= 0 || dfBlock <= 0 || dfError <= 0) {
+    throw new Error(`rcbdAnova: non-positive df (${dfTreat}, ${dfBlock}, ${dfError})`);
+  }
+
+  const msTreat = ssTreat / dfTreat;
+  const msBlock = ssBlock / dfBlock;
+  const mse = sse / dfError;
+  const fTreat = mse === 0 ? Infinity : msTreat / mse;
+  const pTreat = Number.isFinite(fTreat) ? fSurvival(fTreat, dfTreat, dfError) : 0;
+  const fBlock = mse === 0 ? Infinity : msBlock / mse;
+  const pBlock = Number.isFinite(fBlock) ? fSurvival(fBlock, dfBlock, dfError) : 0;
+
+  return {
+    nTotal,
+    nTreatments,
+    nBlocks,
+    grandMean,
+    ssTreat,
+    ssBlock,
+    sse,
+    sst,
+    dfTreat,
+    dfBlock,
+    dfError,
+    dfTotal,
+    msTreat,
+    msBlock,
+    mse,
+    fTreat,
+    pTreat,
+    fBlock,
+    pBlock,
+  };
+}

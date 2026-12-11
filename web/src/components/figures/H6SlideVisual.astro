@@ -1,0 +1,222 @@
+---
+interface Props {
+  lessonId: string;
+  screenKey: 's1' | 's2' | 's3' | 's4' | 's5';
+}
+
+const { lessonId, screenKey } = Astro.props;
+
+type VisualSpec = {
+  alt: string;
+  caption: string;
+  title: string;
+  line1: string;
+  line2: string;
+  badge?: string;
+};
+
+const visuals: Record<string, Record<string, VisualSpec>> = {
+  'h6-1': {
+    s1: {
+      alt: 'Dot plot of three machines A (12.183 mm), B (12.700 mm), and C (12.403 mm) with n=6 parts each.',
+      caption: 'ภาพ 6.1.1: กราฟจุดของ 3 เครื่องจักร (A 12.183, B 12.700, C 12.403 mm) ชิ้นละ 6 ตัวอย่าง',
+      title: 'H6.1: Three Machines Dot Plot (n = 6 each)',
+      line1: 'A = 12.183 mm  ·  B = 12.700 mm  ·  C = 12.403 mm',
+      line2: 'Compare 3+ groups simultaneously with One-Way ANOVA',
+      badge: '18 parts',
+    },
+    s2: {
+      alt: 'Three pairwise t-tests (A-B, B-C, A-C) inflating family-wise Type I error from 5% to 14.3%.',
+      caption: 'ภาพ 6.1.2: ทำ t-test ซ้ำ 3 คู่ ทำให้ความเสี่ยงฟ้องผิดรวม (FWER) พุ่งจาก 5% เป็น 14.3%',
+      title: 'Why Not Repeated t-Tests? (3 Pairs)',
+      line1: 'A vs B (5%)  +  B vs C (5%)  +  A vs C (5%)',
+      line2: 'Family-wise error = 1 − 0.95³ = 14.3%  →  Use ANOVA (5%)',
+      badge: 'α = 14.3%',
+    },
+    s3: {
+      alt: 'Variance decomposition stacked bar: SST (0.9726) = SSB (0.8067, 82.9%) + SSW (0.1659, 17.1%).',
+      caption: 'ภาพ 6.1.3: การแตกความผันผวน SST = SSB (ระหว่างกลุ่ม 82.9%) + SSW (ภายในกลุ่ม 17.1%)',
+      title: 'Variance Split: SST = SSB + SSW',
+      line1: 'SSB = 0.8067 (82.9%)  |  SSW = 0.1659 (17.1%)',
+      line2: 'F = MSB / MSW = 0.4034 / 0.0111 = 36.48',
+      badge: 'SST = 0.9726',
+    },
+    s4: {
+      alt: 'One-Way ANOVA table for three machines showing df(2, 15), MSB 0.4034, MSW 0.0111, F = 36.48, p < 0.001.',
+      caption: 'ภาพ 6.1.4: ตาราง ANOVA ข้อมูล 3 เครื่องจักร ได้ค่า F = 36.48, df = (2, 15), p < 0.001',
+      title: 'ANOVA Table: 3 Machines (mm)',
+      line1: 'Between: SS=0.8067, df=2, MS=0.4034  ·  F = 36.48',
+      line2: 'Within: SS=0.1659, df=15, MS=0.0111  ·  p < 0.001',
+      badge: 'F = 36.48',
+    },
+    s5: {
+      alt: 'Decision flow: ANOVA significant (p < 0.05) leads to post-hoc pair comparison or confidence intervals.',
+      caption: 'ภาพ 6.1.5: ผังตัดสินใจเมื่อ ANOVA มีนัยสำคัญ → ตรวจต่อด้วย Post-hoc หรือ CI เพื่อหาคู่ที่ต่าง',
+      title: 'Decision Flow: Significant → Which Pair?',
+      line1: '1. ANOVA F = 36.48 (p < 0.001) → At least one differs',
+      line2: '2. Follow-up post-hoc / CI  →  Test interactively in S13',
+      badge: 'S13',
+    },
+  },
+  'h6-2': {
+    s1: {
+      alt: 'Completely Randomized Design (CRD) run order grid randomizing 8 cure runs without grouping.',
+      caption: 'ภาพ 6.2.1: ตารางลำดับรันแบบสุ่มสมบูรณ์ (CRD) 8 รัน โดยไม่จัดกลุ่มบล็อก',
+      title: 'H6.2: CRD Random Run Order (8 Runs)',
+      line1: 'Run 1..8: A, B, A, B, A, B, A, B (completely randomized)',
+      line2: 'Every run has equal chance; no blocking factor assigned',
+      badge: 'CRD',
+    },
+    s2: {
+      alt: 'Three CRD assumptions: homogeneous units, no known time/shift nuisance factor, independent runs.',
+      caption: 'ภาพ 6.2.2: 3 เงื่อนไขที่เหมาะกับ CRD: หน่วยทดลองคล้ายกัน ไม่มีตัวกวนที่รู้ล่วงหน้า และรันอิสระ',
+      title: 'CRD Assumptions (3 Checkmarks)',
+      line1: '✓ Homogeneous units   ✓ No known nuisance shift',
+      line2: '✓ Independent runs  →  Max error df, but vulnerable to noise',
+    },
+    s3: {
+      alt: 'Shift effect chart showing morning shift (~50.5 mm) vs evening shift (~48.3 mm), a > 2 mm gap.',
+      caption: 'ภาพ 6.2.3: อิทธิพลกะเช้า (~50.5 mm) ต่างจากกะเย็น (~48.3 mm) เกิน 2 mm จนกลบผลต่างสูตร 0.85 mm',
+      title: 'Hidden Shift Noise: Morning vs Evening',
+      line1: 'Morning shift ≈ 50.5 mm  vs  Evening shift ≈ 48.3 mm',
+      line2: 'Shift gap (> 2 mm) buries real cure difference (0.85 mm)',
+      badge: 'Δshift > 2 mm',
+    },
+    s4: {
+      alt: 'CRD variance bar showing SSW = 10.255 swallowing the shift noise while SSB = 1.445, yielding F = 0.85, p = 0.393.',
+      caption: 'ภาพ 6.2.4: วิเคราะห์แบบ CRD ค่า SSW บวมเป็น 10.255 กลบ SSB 1.445 ทำให้ F = 0.85, p = 0.393',
+      title: 'CRD Analysis: SSW Swallows Shift Noise',
+      line1: 'A = 49.025 vs B = 49.875 (diff 0.85)  ·  SSB = 1.445',
+      line2: 'SSW = 10.255 (MSW = 1.709)  →  F = 0.85, p = 0.393',
+      badge: 'p = 0.393',
+    },
+    s5: {
+      alt: 'Power vs noise curve showing how uncontrolled shift noise collapses statistical power.',
+      caption: 'ภาพ 6.2.5: กราฟ Power ลดฮวบเมื่อนอยซ์ไหลเข้า SSW — ทดลองสลับกะในตัวจำลอง S14',
+      title: 'Power vs Uncontrolled Noise',
+      line1: 'Higher SSW noise → lower F → missed real treatment effect',
+      line2: 'Toggle hidden shift noise in S14 to see p-value drop',
+      badge: 'S14',
+    },
+  },
+  'h6-3': {
+    s1: {
+      alt: 'RCBD block by treatment grid: Morning block (A, B) and Evening block (A, B) randomized within each block.',
+      caption: 'ภาพ 6.3.1: ตาราง RCBD แบ่งบล็อกกะเช้าและกะเย็น โดยทุกบล็อกมีครบทั้งสูตร A และสูตร B',
+      title: 'H6.3: RCBD Block × Treatment Grid',
+      line1: 'Block 1 (Morning): A, B, A, B  |  Block 2 (Evening): A, B, A, B',
+      line2: 'Randomize run order inside each homogeneous block',
+      badge: 'RCBD',
+    },
+    s2: {
+      alt: 'Three-way variance split: SST = SS_treat + SS_block + SSE.',
+      caption: 'ภาพ 6.3.2: การแตกความผันผวน 3 กองของ RCBD: ทรีตเมนต์ + บล็อก + ความคลาดเคลื่อน SSE',
+      title: 'RCBD Three-Way Variance Split',
+      line1: 'SST = SS_treat (1.445) + SS_block (10.125) + SSE (0.130)',
+      line2: 'Block noise leaves error pile; cost = (b − 1) error df',
+      badge: '3 Piles',
+    },
+    s3: {
+      alt: 'RCBD result: removing SS_block 10.125 leaves SSE 0.130 (MSE 0.026), raising F to 55.58 and p to 0.0007.',
+      caption: 'ภาพ 6.3.3: แยก SS_block = 10.125 ออก เหลือ SSE = 0.130 ทำให้ F พุ่งเป็น 55.58, p = 0.0007',
+      title: 'Block Term Removed → SSE = 0.130',
+      line1: 'df = (1, 1, 5)  ·  MSE = 0.026  (down from 1.709)',
+      line2: 'F = 55.58  ·  p = 0.0007  →  Real difference revealed!',
+      badge: 'F = 55.58',
+    },
+    s4: {
+      alt: 'RCBD cautions: know block beforehand, complete treatments per block, no block-treatment interaction, df cost.',
+      caption: 'ภาพ 6.3.4: 4 ข้อจำกัดของ RCBD: รู้บล็อกก่อนเก็บ, ครบทุกทรีตเมนต์, ไม่มี Interaction และเสีย df',
+      title: 'RCBD Cautions & df Cost',
+      line1: '1. Plan block before data   2. All treatments in every block',
+      line2: '3. No block × treatment interaction   4. Cost = b − 1 df',
+    },
+    s5: {
+      alt: 'Side-by-side comparison of CRD (F = 0.85, p = 0.393) vs RCBD (F = 55.58, p = 0.0007) on the same 8 runs.',
+      caption: 'ภาพ 6.3.5: เทียบ CRD (F = 0.85, p = 0.393) กับ RCBD (F = 55.58, p = 0.0007) บน 8 รันเดิม',
+      title: 'CRD vs RCBD Comparison (Same 8 Runs)',
+      line1: 'CRD:  SSW = 10.255 · F = 0.85  · p = 0.393 (missed)',
+      line2: 'RCBD: SSE = 0.130  · F = 55.58 · p = 0.0007 (found) · S15',
+      badge: 'S15',
+    },
+  },
+  'h6-4': {
+    s1: {
+      alt: 'Three decision questions before computing: number of groups, paired or independent, known blocking factor.',
+      caption: 'ภาพ 6.4.1: 3 คำถามก่อนเลือกวิธี: (1) กี่กลุ่ม (2) จับคู่ชิ้นเดิมไหม (3) มีตัวกวนที่จัดบล็อกได้ไหม',
+      title: 'H6.4: Three Questions Before Calculating',
+      line1: 'Q1: 2 groups or 3+ groups?   Q2: Paired same unit?',
+      line2: 'Q3: Known nuisance factor to block (shift / lot / operator)?',
+      badge: '3 Questions',
+    },
+    s2: {
+      alt: 'Decision tree routing to Welch t-test, Paired t-test, One-Way ANOVA, or RCBD.',
+      caption: 'ภาพ 6.4.2: แผนผังต้นไม้เลือกวิธี: Welch t, Paired t, One-Way ANOVA และ RCBD',
+      title: 'Hypothesis Testing Decision Tree',
+      line1: '2 groups: Paired → Paired t  |  Unpaired → Welch t',
+      line2: '3+ groups: No block → One-Way ANOVA  |  Block → RCBD',
+    },
+    s3: {
+      alt: 'Method selection table mapping design conditions to statistical test and confidence interval rule.',
+      caption: 'ภาพ 6.4.3: ตารางเลือกวิธีทดสอบตามโครงสร้างข้อมูล พร้อมอ่าน 95% CI ประกอบทุกครั้ง',
+      title: 'Method Selection Table (Shop-Floor Guide)',
+      line1: 'Welch t · Paired t · One-Way ANOVA · RCBD · Factorial (DOE)',
+      line2: 'Always inspect 95% CI & practical spec, not p-value alone',
+    },
+    s4: {
+      alt: 'Four common traps: repeated t-tests, p > 0.05 means no effect, forgetting blocks, wrong SD.',
+      caption: 'ภาพ 6.4.4: 4 กับดักที่พบบ่อย: ทำ t-test ซ้ำ, แปล p > 0.05 ผิด, ลืมบล็อก และใช้ SD ผิดตัว',
+      title: 'Four Common Shop-Floor Traps',
+      line1: '1. Repeated t-tests (FWER)   2. p > 0.05 ≠ no effect',
+      line2: '3. Ignoring known shift block   4. Wrong SD / pooled rule',
+      badge: '4 Traps',
+    },
+    s5: {
+      alt: 'Course map recap H1 to H6 and bridge to S16 Method Selector and DOE.',
+      caption: 'ภาพ 6.4.5: แผนที่หลักสูตร H1–H6 ครบชุด พร้อมฝึกเลือกวิธีในตัวจำลอง S16',
+      title: 'Course Recap (H1–H6) & Next Steps',
+      line1: 'H1–H3 Foundations → H4 2-Sample → H5 Paired → H6 ANOVA/RCBD',
+      line2: 'Practice with S16 Method Selector → Ready for DOE',
+      badge: 'S16',
+    },
+  },
+};
+
+const spec = visuals[lessonId]?.[screenKey];
+---
+
+{spec && (
+  <figure class="my-4 w-full" data-h6-visual={`${lessonId}-${screenKey}`}>
+    <svg
+      viewBox="0 0 640 360"
+      class="w-full aspect-video rounded-xl border border-slate-200 bg-slate-50"
+      role="img"
+      aria-label={spec.alt}
+    >
+      <rect x="0" y="0" width="640" height="360" fill="#f8fafc" rx="12" />
+      <rect x="24" y="24" width="592" height="312" fill="#ffffff" stroke="#cbd5e1" stroke-width="2" rx="10" />
+      <rect x="24" y="24" width="592" height="64" fill="#eff6ff" rx="10" />
+      <line x1="24" y1="88" x2="616" y2="88" stroke="#bfdbfe" stroke-width="2" />
+      <text x="44" y="64" fill="#1e3a8a" font-size="21" font-weight="700" font-family="system-ui, sans-serif">
+        {spec.title}
+      </text>
+      {spec.badge && (
+        <g>
+          <rect x="468" y="38" width="128" height="34" fill="#1d4ed8" rx="17" />
+          <text x="532" y="61" fill="#ffffff" font-size="15" font-weight="700" text-anchor="middle" font-family="system-ui, sans-serif">
+            {spec.badge}
+          </text>
+        </g>
+      )}
+      <rect x="44" y="122" width="552" height="72" fill="#f1f5f9" stroke="#cbd5e1" stroke-width="1.5" rx="8" />
+      <text x="64" y="165" fill="#0f172a" font-size="17" font-weight="600" font-family="system-ui, sans-serif">
+        {spec.line1}
+      </text>
+      <rect x="44" y="216" width="552" height="72" fill="#eff6ff" stroke="#93c5fd" stroke-width="1.5" rx="8" />
+      <text x="64" y="259" fill="#1e40af" font-size="17" font-weight="600" font-family="system-ui, sans-serif">
+        {spec.line2}
+      </text>
+    </svg>
+    <figcaption class="mt-2 text-center text-sm text-slate-600">{spec.caption}</figcaption>
+  </figure>
+)}
