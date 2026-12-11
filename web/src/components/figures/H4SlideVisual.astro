@@ -1,0 +1,235 @@
+---
+interface Props {
+  lessonId: string;
+  sectionKey: string;
+}
+
+const { lessonId, sectionKey } = Astro.props;
+
+type VisualSpec = {
+  alt: string;
+  caption: string;
+  title: string;
+  line1: string;
+  line2: string;
+  badge?: string;
+};
+
+const visuals: Record<string, Record<string, VisualSpec>> = {
+  h4: {
+    intro: {
+      alt: 'Module H4 overview: comparing two independent groups using 2-Sample t-test, S10 Virtual Production Line, and Welch vs Pooled t-test.',
+      caption: 'โมดูล H4: เปรียบเทียบค่าเฉลี่ย 2 กลุ่มอิสระด้วย 2-Sample t, ตัวจำลอง S10 และ Welch vs Pooled',
+      title: 'H4: Comparing Two Independent Groups',
+      line1: 'H4.1 Concepts & CI  ·  H4.2 S10 Line  ·  H4.3 Welch vs Pooled',
+      line2: '25 slides · Decide with p-value, 95% CI, and practical spec',
+      badge: 'Module H4',
+    },
+  },
+  'h4-1': {
+    hook: {
+      alt: '2-Sample t-test hook: comparing Machine A and Machine B part lengths to see if the difference is real or random noise.',
+      caption: 'คำถามชวนคิด: ความต่างระหว่างเครื่อง A กับ B เป็นความต่างจริงหรือแค่ความแปรปรวนสุ่ม',
+      title: 'H4.1: Machine A vs Machine B',
+      line1: 'Is the difference in mean length real or noise?',
+      line2: '2-Sample t-test compares two independent means',
+      badge: 'α = 0.05',
+    },
+    objectives: {
+      alt: 'H4.1 learning objectives: assumptions of 2-sample t-test, t-statistic, p-value, and 95% confidence interval.',
+      caption: 'วัตถุประสงค์: ตรวจข้อสมมติ คำนวณค่า t, p-value และตีความช่วงความเชื่อมั่น 95%',
+      title: 'H4.1: Learning Objectives',
+      line1: '1. Check independence & normality assumptions',
+      line2: '2. Compute t, p-value, and 95% CI',
+    },
+    concept: {
+      alt: 't-distribution decision rule at alpha = 0.05 showing rejection regions in both tails.',
+      caption: 'แนวคิด 2-Sample t: เทียบค่า t กับการแจกแจง t ที่ α = 0.05 (สองหาง)',
+      title: 't-Distribution Decision at α = 0.05',
+      line1: 't = (x̄₁ − x̄₂) / SE   ·   Reject H₀ if p < 0.05',
+      line2: '95% CI excludes 0  ⇔  statistically significant',
+      badge: 'Two-tailed',
+    },
+    example: {
+      alt: 'Factory example comparing Machine A and Machine B part lengths in mm.',
+      caption: 'ตัวอย่างโรงงาน: เปรียบเทียบความยาวชิ้นงานเครื่อง A กับเครื่อง B (หน่วย mm)',
+      title: 'Factory Example: Machine A vs B (mm)',
+      line1: 'Compare sample means, SDs, and SE of difference',
+      line2: 'Check both p-value and practical spec impact',
+    },
+    sim: {
+      alt: 'Interactive preview for H4.1: preparing for S10 Virtual Production Line.',
+      caption: 'ตัวจำลอง: เตรียมพร้อมก่อนเข้าสู่สายการผลิตจำลอง S10 ในบทถัดไป',
+      title: 'H4.1: Interactive Note',
+      line1: 'Review 2-Sample t formulas before running S10',
+      line2: 'Next lesson: SimTwoSampleLine (S10)',
+    },
+    exercise: {
+      alt: 'H4.1 exercise: guided and independent practice on 2-sample t-test and 95% CI.',
+      caption: 'แบบฝึกหัด H4.1: ฝึกตรวจข้อสมมติและตีความช่วงความเชื่อมั่น 95% ทั้ง 2 ระดับ',
+      title: 'H4.1: Guided & Independent Exercise',
+      line1: 'Guided: check assumptions & CI95 direction',
+      line2: 'Independent: judge statistical vs practical significance',
+    },
+    quiz: {
+      alt: 'H4.1 5-question quiz covering 2-sample t assumptions, p-value, and 95% CI.',
+      caption: 'แบบทดสอบ H4.1 (5 ข้อ): ทบทวนข้อสมมติ, p-value และช่วงความเชื่อมั่น 95%',
+      title: 'H4.1: 5-Question Quiz',
+      line1: 'Assumptions · t-statistic · p-value · 95% CI',
+      line2: 'Select the best answer for each question',
+    },
+    summary: {
+      alt: 'H4.1 summary: 2-sample t-test tests whether two independent means differ beyond random variation.',
+      caption: 'สรุป H4.1: 2-Sample t ใช้เทียบค่าเฉลี่ย 2 กลุ่มอิสระ พร้อมดู CI 95% ประกอบสเปกจริง',
+      title: 'H4.1: Summary',
+      line1: 'Significant ≠ Important: always check effect size vs spec',
+      line2: '95% CI shows both magnitude and direction',
+    },
+  },
+  'h4-2': {
+    hook: {
+      alt: 'Virtual Production Line S10 hook: Machine A vs Machine B live sampling.',
+      caption: 'คำถามชวนคิด S10: ถ้าสุ่มชิ้นงานจากเครื่อง A และ B มากขึ้น ผล p-value จะเปลี่ยนอย่างไร',
+      title: 'H4.2: Virtual Production Line (S10)',
+      line1: 'Sample Machine A vs Machine B in real time',
+      line2: 'Watch how sample size n affects SE and p-value',
+      badge: 'S10',
+    },
+    objectives: {
+      alt: 'H4.2 learning objectives: using S10 simulator to observe dot plot, CI95, and p-value stability.',
+      caption: 'วัตถุประสงค์: ใช้ตัวจำลอง S10 สังเกต dot plot, CI 95% และความนิ่งของ p-value',
+      title: 'H4.2: Learning Objectives',
+      line1: '1. Compare dot plots of Machine A and Machine B',
+      line2: '2. Observe how n changes CI95 width and p-value',
+    },
+    concept: {
+      alt: 'Concept of S10: larger n shrinks standard error SE = sqrt(s1^2/n1 + s2^2/n2) and narrows 95% CI.',
+      caption: 'แนวคิด S10: เมื่อ n เพิ่มขึ้น ค่า SE จะเล็กลง ทำให้ช่วง CI 95% แคบลงและเห็นความต่างชัดขึ้น',
+      title: 'Sample Size & Standard Error',
+      line1: 'SE = √(s₁²/n₁ + s₂²/n₂)  →  larger n = smaller SE',
+      line2: 'Narrower 95% CI gives higher precision',
+    },
+    example: {
+      alt: 'Step-by-step Machine A vs Machine B production line data walkthrough.',
+      caption: 'ตัวอย่าง S10: เดินทีละขั้นกับข้อมูลสายการผลิตเครื่อง A เทียบเครื่อง B',
+      title: 'Step-by-Step: Machine A vs B Data',
+      line1: 'Compare group means, spreads, and overlap',
+      line2: 'Interpret t-value and 95% CI against spec',
+    },
+    sim: {
+      alt: 'SimTwoSampleLine S10 interactive simulator.',
+      caption: 'ตัวจำลอง S10: ปรับขนาดตัวอย่างและดู dot plot พร้อมค่า t และ p-value ทันที',
+      title: 'S10: SimTwoSampleLine',
+      line1: 'Interactive dot plot + 95% CI + p-value',
+      line2: 'Test presets and observe sampling variability',
+      badge: 'Interactive',
+    },
+    exercise: {
+      alt: 'H4.2 exercise: guided and independent tasks using S10 Virtual Production Line.',
+      caption: 'แบบฝึกหัด H4.2: ทดลองปรับค่าใน S10 แล้วบันทึกผลต่อ CI 95% และ p-value',
+      title: 'H4.2: S10 Exercise',
+      line1: 'Guided: run S10 presets & record CI95',
+      line2: 'Independent: explain when p < 0.05 still misses spec',
+    },
+    quiz: {
+      alt: 'H4.2 6-question quiz on S10, dot plots, standard error, and 95% CI.',
+      caption: 'แบบทดสอบ H4.2 (6 ข้อ): ทบทวน dot plot, ค่า SE และช่วงความเชื่อมั่น 95%',
+      title: 'H4.2: 6-Question Quiz',
+      line1: 'Dot plot · Standard Error · 95% CI · p-value',
+      line2: 'Select the best answer for each question',
+    },
+    summary: {
+      alt: 'H4.2 summary: S10 demonstrates how sample size and spread govern 2-sample t precision.',
+      caption: 'สรุป H4.2: ขนาดตัวอย่างและการกระจายตัวกำหนดความแม่นยำของ 2-Sample t',
+      title: 'H4.2: Summary',
+      line1: 'Larger n reduces SE and narrows 95% CI',
+      line2: 'Always inspect dot plot before trusting p-value',
+    },
+  },
+  'h4-3': {
+    hook: {
+      alt: 'Welch vs Pooled t-test hook: what happens when Machine A and Machine B have unequal variances.',
+      caption: 'คำถามชวนคิด S11: เมื่อความแปรปรวนของเครื่อง A กับ B ไม่เท่ากัน ควรใช้ Welch หรือ Pooled',
+      title: 'H4.3: Welch vs Pooled t-test',
+      line1: 'What if σ₁ ≠ σ₂? Pooled t can mislead!',
+      line2: 'Welch adjusts SE and degrees of freedom (df)',
+      badge: 'S11',
+    },
+    objectives: {
+      alt: 'H4.3 learning objectives: comparing Welch t-test and Pooled t-test formulas and df.',
+      caption: 'วัตถุประสงค์: เข้าใจความต่างระหว่าง Welch กับ Pooled ทั้งสูตร SE และค่า df',
+      title: 'H4.3: Learning Objectives',
+      line1: '1. Compare SE_Welch vs SE_Pooled',
+      line2: '2. Understand Welch-Satterthwaite df adjustment',
+    },
+    concept: {
+      alt: 'Welch vs Pooled concept: Welch does not assume equal variance and uses fractional df.',
+      caption: 'แนวคิด Welch vs Pooled: Welch ไม่ต้องสมมติความแปรปรวนเท่ากัน และปรับค่า df ลงอัตโนมัติ',
+      title: 'Welch vs Pooled Formulas',
+      line1: 'Welch: SE = √(s₁²/n₁ + s₂²/n₂)  ·  fractional df',
+      line2: 'Pooled: assumes σ₁ = σ₂  ·  df = n₁ + n₂ − 2',
+    },
+    example: {
+      alt: 'Factory comparison of Welch vs Pooled on Machine A vs B data in mm.',
+      caption: 'ตัวอย่าง: เทียบผล Welch กับ Pooled บนข้อมูลเครื่อง A และ B (หน่วย mm)',
+      title: 'Welch vs Pooled: Machine A vs B',
+      line1: 'Compare df, p-value, and 95% CI side by side',
+      line2: 'See why Welch is the safer default in practice',
+    },
+    sim: {
+      alt: 'SimWelchToggle S11 interactive simulator.',
+      caption: 'ตัวจำลอง S11: สลับระหว่าง Welch กับ Pooled เพื่อดูผลต่อ df, SE และ p-value',
+      title: 'S11: SimWelchToggle',
+      line1: 'Toggle Welch vs Pooled on live data',
+      line2: 'Observe df and p-value sensitivity when s₁ ≠ s₂',
+      badge: 'Interactive',
+    },
+    exercise: {
+      alt: 'H4.3 exercise: guided and independent practice toggling Welch vs Pooled in S11.',
+      caption: 'แบบฝึกหัด H4.3: สลับโหมด Welch/Pooled ใน S11 แล้วเทียบค่า df และ p-value',
+      title: 'H4.3: S11 Exercise',
+      line1: 'Guided: toggle Welch vs Pooled at unequal SD',
+      line2: 'Independent: explain why Welch is recommended default',
+    },
+    quiz: {
+      alt: 'H4.3 5-question quiz on Welch vs Pooled t-test and degrees of freedom.',
+      caption: 'แบบทดสอบ H4.3 (5 ข้อ): ทบทวน Welch vs Pooled และค่า degrees of freedom (df)',
+      title: 'H4.3: 5-Question Quiz',
+      line1: 'Welch · Pooled · Equal Variance · df',
+      line2: 'Select the best answer for each question',
+    },
+    summary: {
+      alt: 'H4.3 summary: use Welch t-test by default because it remains valid whether variances are equal or not.',
+      caption: 'สรุป H4.3: ใช้ Welch t-test เป็นค่าเริ่มต้นเพราะปลอดภัยทั้งกรณีความแปรปรวนเท่าและไม่เท่า',
+      title: 'H4.3: Summary',
+      line1: 'Welch is the safe default when σ₁ = σ₂ is unknown',
+      line2: 'Pooled requires equal variance assumption',
+    },
+  },
+};
+
+const spec = visuals[lessonId]?.[sectionKey];
+---
+
+{spec && (
+  <figure class="mt-4 not-prose" data-ht-visual={`${lessonId}-${sectionKey}`}>
+    <div class="w-full aspect-video rounded-xl border border-slate-200 bg-slate-50 overflow-hidden shadow-sm">
+      <svg viewBox="0 0 800 450" class="w-full h-full" role="img" aria-label={spec.alt}>
+        <title>{spec.alt}</title>
+        <rect width="800" height="450" fill="#f8fafc" />
+        <rect x="60" y="95" width="680" height="260" rx="16" fill="#ffffff" stroke="#0284c7" stroke-width="2.5" />
+        <rect x="60" y="95" width="680" height="56" rx="16" fill="#e0f2fe" />
+        <text x="90" y="132" font-size="22" font-weight="700" fill="#0c4a6e">{spec.title}</text>
+        {spec.badge && (
+          <g>
+            <rect x="610" y="107" width="110" height="32" rx="16" fill="#0284c7" />
+            <text x="665" y="129" text-anchor="middle" font-size="16" font-weight="700" fill="#ffffff">{spec.badge}</text>
+          </g>
+        )}
+        <text x="400" y="215" text-anchor="middle" font-size="22" font-weight="700" fill="#0f172a">{spec.line1}</text>
+        <text x="400" y="275" text-anchor="middle" font-size="19" fill="#334155">{spec.line2}</text>
+      </svg>
+    </div>
+    <figcaption class="mt-2 text-sm text-slate-600 text-center">{spec.caption}</figcaption>
+  </figure>
+)}
