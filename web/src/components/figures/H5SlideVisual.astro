@@ -1,0 +1,171 @@
+---
+interface Props {
+  lessonId: string;
+  sectionKey: string;
+}
+
+const { lessonId, sectionKey } = Astro.props;
+
+type VisualSpec = {
+  alt: string;
+  caption: string;
+  title: string;
+  line1: string;
+  line2: string;
+  badge?: string;
+};
+
+const visuals: Record<string, Record<string, VisualSpec>> = {
+  'h5-1': {
+    hook: {
+      alt: 'Paired t-test hook: measuring the same part before and after heat treatment to cancel between-part variation.',
+      caption: 'คำถามชวนคิด: วัดซ้ำบนชิ้นเดิม (after − before) ช่วยตัดความผันผวนระหว่างชิ้นงานได้อย่างไร',
+      title: 'H5.1: Same Part Before & After',
+      line1: 'dᵢ = afterᵢ − beforeᵢ  on the exact same unit',
+      line2: 'Between-part variation cancels out of SE',
+      badge: 'Paired',
+    },
+    objectives: {
+      alt: 'H5.1 learning objectives: paired difference d, df = n - 1 for n pairs, and 95% CI interpretation.',
+      caption: 'วัตถุประสงค์: เข้าใจผลต่างรายคู่, df = n − 1 (n = จำนวนคู่) และช่วงความเชื่อมั่น 95%',
+      title: 'H5.1: Learning Objectives',
+      line1: '1. df = n − 1  (10 pairs → 20 readings, df = 9)',
+      line2: '2. Interpret d̄ and 95% CI in mm',
+    },
+    example: {
+      alt: 'Paired t-test worked example on 10 heat-treated parts: negative mean difference and 95% CI excluding 0.',
+      caption: 'ตัวอย่าง 10 คู่: d̄ เป็นลบและ CI 95% ไม่รวม 0 (p < 0.000001) แปลว่าชิ้นงานสั้นลงหลังอบชุบ',
+      title: 'Example: 10 Pairs Before vs After',
+      line1: 'n = 10 pairs, df = 9  ·  p < 0.000001',
+      line2: 'd̄ < 0 and 95% CI excludes 0 → parts shrank',
+      badge: 'p < 0.000001',
+    },
+    sim: {
+      alt: 'H5.1 note: no interactive simulator; compute paired differences directly from the 10-pair table.',
+      caption: 'หมายเหตุ: บทนี้ไม่มีตัวจำลองโต้ตอบ คำนวณผลต่างรายคู่จากตารางข้อมูล 10 คู่ด้านบน',
+      title: 'H5.1: Table Calculation Note',
+      line1: 'Compute dᵢ = afterᵢ − beforeᵢ for all 10 pairs',
+      line2: 'Check dot plot of dᵢ for outliers (n = 10)',
+    },
+    exercise: {
+      alt: 'H5.1 exercise: interpreting negative d-bar, df = 9, and confounding factors like 5 degree C room temperature shift.',
+      caption: 'แบบฝึกหัด H5.1: ตีความ d̄, df = 9 และระวังตัวแปรกวนเช่นอุณหภูมิห้องเปลี่ยน 5°C',
+      title: 'H5.1: Guided & Independent Exercise',
+      line1: 'Guided: why df = 9 for 10 pairs & negative d̄',
+      line2: 'Independent: 5°C drift without control group',
+    },
+    quiz: {
+      alt: 'H5.1 5-question quiz on paired difference, degrees of freedom, and normality assumption.',
+      caption: 'แบบทดสอบ H5.1 (5 ข้อ): ทบทวนผลต่างรายคู่, df = n − 1 และข้อสมมติความปกติของผลต่าง',
+      title: 'H5.1: 5-Question Quiz',
+      line1: 'd = after − before · df = n − 1 · 95% CI',
+      line2: 'Select the best answer for each question',
+    },
+    summary: {
+      alt: 'H5.1 summary: paired t-test removes between-part noise by analyzing within-unit differences.',
+      caption: 'สรุป H5.1: Paired t-test วิเคราะห์ผลต่างรายคู่เพื่อตัดความผันผวนระหว่างชิ้นงานออกจาก SE',
+      title: 'H5.1: Summary',
+      line1: 'Normality applies to dᵢ, not raw groups',
+      line2: 'Always check dot plot & watch for time drift',
+    },
+  },
+  'h5-2': {
+    hook: {
+      alt: 'Hook comparing paired p < 0.000001 versus unpaired Welch p = 0.3775 on the same 10-pair dataset.',
+      caption: 'คำถามชวนคิด: ข้อมูล 10 คู่ชุดเดียวกัน แต่ถ้าไม่จับคู่ (Welch) ค่า p พุ่งเป็น 0.3775 ได้อย่างไร',
+      title: 'H5.2: Paired vs Unpaired Welch',
+      line1: 'Same 10 pairs: Paired p < 0.000001',
+      line2: 'Unpaired Welch: p = 0.3775 (misses real shift)',
+      badge: 'p = 0.3775',
+    },
+    objectives: {
+      alt: 'H5.2 learning objectives: 3 factory paired designs, power loss when unpairing, and avoiding fake pairing.',
+      caption: 'วัตถุประสงค์: ระบุ 3 เคสโรงงานแบบจับคู่, เข้าใจการเสียกำลังทดสอบ และระวังการจับคู่เทียม',
+      title: 'H5.2: Learning Objectives',
+      line1: '1. 3 factory designs: before/after, 2 gauges, 2 operators',
+      line2: '2. Why unpairing loses power when r ≈ 0.999',
+    },
+    concept: {
+      alt: 'Paired SE = s_d / sqrt(n) with df = n - 1 versus unpaired Welch where between-part variation inflates SE.',
+      caption: 'แนวคิด H5.2: เมื่อ r ≈ 0.999 การไม่จับคู่ทำให้ความผันผวนระหว่างชิ้นปนใน SE จนกำลังทดสอบตก',
+      title: 'Why Pairing Beats Unpaired (r ≈ 0.999)',
+      line1: 'SE_paired = s_d / √n  (df = 9)  vs  Welch (df ≈ 18)',
+      line2: 'Fake pairing wastes df; counterbalance order',
+      badge: 'r ≈ 0.999',
+    },
+    example: {
+      alt: 'Side-by-side comparison table: Paired t-test (p < 0.000001) vs Welch (p = 0.3775) on 10 pairs.',
+      caption: 'ตัวอย่างเปรียบเทียบ: Paired ได้ p < 0.000001 ส่วน Welch ได้ p = 0.3775 บนข้อมูล 10 คู่เดียวกัน',
+      title: 'Example: Paired vs Welch on 10 Pairs',
+      line1: 'Paired (correct): p < 0.000001, CI95 excludes 0',
+      line2: 'Welch (wrong design): p = 0.3775, CI95 includes 0',
+    },
+    sim: {
+      alt: 'H5.2 note: no interactive simulator; compare Paired and Welch results from the comparison table.',
+      caption: 'หมายเหตุ: บทนี้ไม่มีตัวจำลองโต้ตอบ เปรียบเทียบผล Paired กับ Welch จากตารางด้านบน',
+      title: 'H5.2: Comparison Table Note',
+      line1: 'Compare SE, df, p-value, and CI95 side by side',
+      line2: 'Design dictates the test, not the p-value',
+    },
+    exercise: {
+      alt: 'H5.2 exercise: explaining why Welch gives p = 0.3775 and the penalty of fake pairing.',
+      caption: 'แบบฝึกหัด H5.2: อธิบายเหตุที่ Welch ได้ p = 0.3775 และผลเสียของการจับคู่เทียม',
+      title: 'H5.2: Guided & Independent Exercise',
+      line1: 'Guided: why Welch p = 0.3775 despite uniform shrinkage',
+      line2: 'Independent: df & power loss from fake pairing',
+    },
+    quiz: {
+      alt: 'H5.2 5-question quiz on 3 factory paired designs, Welch misuse, and order counterbalancing.',
+      caption: 'แบบทดสอบ H5.2 (5 ข้อ): ทบทวน 3 เคสจับคู่, โทษของการไม่จับคู่ และการถ่วงดุลลำดับวัด',
+      title: 'H5.2: 5-Question Quiz',
+      line1: '3 Factory Cases · Power Loss · Counterbalancing',
+      line2: 'Select the best answer for each question',
+    },
+    summary: {
+      alt: 'H5.2 summary: match analysis to the physical pairing design; never use Welch on paired data.',
+      caption: 'สรุป H5.2: เลือกวิธีวิเคราะห์ให้ตรงดีไซน์การเก็บข้อมูล ห้ามใช้ Welch กับข้อมูลแบบจับคู่',
+      title: 'H5.2: Summary',
+      line1: 'High correlation (r ≈ 0.999) → huge power gain',
+      line2: 'Randomize / counterbalance measurement order',
+    },
+  },
+};
+
+const spec = visuals[lessonId]?.[sectionKey];
+---
+
+{spec && (
+  <figure class="my-4 w-full" data-h5-visual={`${lessonId}-${sectionKey}`}>
+    <svg
+      viewBox="0 0 640 360"
+      class="w-full aspect-video rounded-xl border border-slate-200 bg-slate-50"
+      role="img"
+      aria-label={spec.alt}
+    >
+      <rect x="0" y="0" width="640" height="360" fill="#f8fafc" rx="12" />
+      <rect x="24" y="24" width="592" height="312" fill="#ffffff" stroke="#cbd5e1" stroke-width="2" rx="10" />
+      <rect x="24" y="24" width="592" height="64" fill="#eff6ff" rx="10" />
+      <line x1="24" y1="88" x2="616" y2="88" stroke="#bfdbfe" stroke-width="2" />
+      <text x="44" y="64" fill="#1e3a8a" font-size="22" font-weight="700" font-family="system-ui, sans-serif">
+        {spec.title}
+      </text>
+      {spec.badge && (
+        <g>
+          <rect x="468" y="38" width="128" height="34" fill="#1d4ed8" rx="17" />
+          <text x="532" y="61" fill="#ffffff" font-size="16" font-weight="700" text-anchor="middle" font-family="system-ui, sans-serif">
+            {spec.badge}
+          </text>
+        </g>
+      )}
+      <rect x="44" y="122" width="552" height="72" fill="#f1f5f9" stroke="#cbd5e1" stroke-width="1.5" rx="8" />
+      <text x="64" y="165" fill="#0f172a" font-size="18" font-weight="600" font-family="system-ui, sans-serif">
+        {spec.line1}
+      </text>
+      <rect x="44" y="216" width="552" height="72" fill="#eff6ff" stroke="#93c5fd" stroke-width="1.5" rx="8" />
+      <text x="64" y="259" fill="#1e40af" font-size="18" font-weight="600" font-family="system-ui, sans-serif">
+        {spec.line2}
+      </text>
+    </svg>
+    <figcaption class="mt-2 text-center text-sm text-slate-600">{spec.caption}</figcaption>
+  </figure>
+)}

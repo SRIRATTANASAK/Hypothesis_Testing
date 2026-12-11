@@ -6,6 +6,7 @@ import Quiz from './Quiz';
 import FigTDist from './figures/FigTDist.astro';
 import FigPaired from './figures/FigPaired.astro';
 import H4SlideVisual from './figures/H4SlideVisual.astro';
+import H5SlideVisual from './figures/H5SlideVisual.astro';
 
 interface Props {
   lesson: LessonContent;
@@ -31,6 +32,7 @@ function formatEnTerms(text: string): string {
     <h3 class="text-xs font-bold uppercase tracking-wider text-sky-700">1. คำถามชวนคิด (Hook)</h3>
     <p class="mt-1.5 text-base font-medium leading-relaxed text-slate-900" set:html={formatEnTerms(lesson.hook)} />
     <H4SlideVisual lessonId={lesson.id} sectionKey="hook" />
+    <H5SlideVisual lessonId={lesson.id} sectionKey="hook" />
   </section>
 
   {/* 2. Objectives */}
@@ -42,6 +44,7 @@ function formatEnTerms(text: string): string {
       ))}
     </ul>
     <H4SlideVisual lessonId={lesson.id} sectionKey="objectives" />
+    <H5SlideVisual lessonId={lesson.id} sectionKey="objectives" />
   </section>
 
   {/* 3. Concept */}
@@ -58,9 +61,8 @@ function formatEnTerms(text: string): string {
       ))}
     </div>
     {lesson.id === 'h4-1' ? <FigTDist /> : <H4SlideVisual lessonId={lesson.id} sectionKey="concept" />}
+    {lesson.id === 'h5-1' ? <FigPaired /> : <H5SlideVisual lessonId={lesson.id} sectionKey="concept" />}
   </section>
-
-  {lesson.id.startsWith('h5') && <FigPaired />}
 
   {/* 4. Example */}
   <section id={`${lesson.id}-example`} class="rounded-xl border border-slate-200 bg-slate-50 p-4">
@@ -71,6 +73,7 @@ function formatEnTerms(text: string): string {
       ))}
     </ol>
     <H4SlideVisual lessonId={lesson.id} sectionKey="example" />
+    <H5SlideVisual lessonId={lesson.id} sectionKey="example" />
   </section>
 
   {/* 5. Sim */}
@@ -90,6 +93,7 @@ function formatEnTerms(text: string): string {
       <p class="mt-1.5 text-sm leading-relaxed text-slate-600" set:html={formatEnTerms(lesson.sim.note)} />
     )}
     <H4SlideVisual lessonId={lesson.id} sectionKey="sim" />
+    <H5SlideVisual lessonId={lesson.id} sectionKey="sim" />
   </section>
 
   {/* 6. Exercise */}
@@ -106,6 +110,7 @@ function formatEnTerms(text: string): string {
       </div>
     </div>
     <H4SlideVisual lessonId={lesson.id} sectionKey="exercise" />
+    <H5SlideVisual lessonId={lesson.id} sectionKey="exercise" />
   </section>
 
   {/* 7. Quiz */}
@@ -121,6 +126,7 @@ function formatEnTerms(text: string): string {
       </p>
     )}
     <H4SlideVisual lessonId={lesson.id} sectionKey="quiz" />
+    <H5SlideVisual lessonId={lesson.id} sectionKey="quiz" />
   </section>
 
   {/* 8. Summary */}
@@ -139,5 +145,6 @@ function formatEnTerms(text: string): string {
       ))}
     </div>
     <H4SlideVisual lessonId={lesson.id} sectionKey="summary" />
+    <H5SlideVisual lessonId={lesson.id} sectionKey="summary" />
   </section>
 </div>

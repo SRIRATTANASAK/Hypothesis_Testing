@@ -3,6 +3,7 @@ import { H5_LESSONS } from '../content/lessons/h5';
 import type { Lesson } from '../lib/course';
 import Quiz from './Quiz';
 import FigPaired from './figures/FigPaired.astro';
+import H5SlideVisual from './figures/H5SlideVisual.astro';
 
 interface Props {
   lessons: readonly Lesson[];
@@ -42,6 +43,7 @@ function formatEnTerms(text: string): string {
           <section id={`${content.id}-hook`} class="rounded-xl border border-sky-200 bg-sky-50 p-4">
             <h3 class="text-xs font-bold uppercase tracking-wider text-sky-700">1. คำถามชวนคิด (Hook)</h3>
             <p class="mt-1.5 text-base font-medium leading-relaxed text-slate-900" set:html={formatEnTerms(content.hook)} />
+            <H5SlideVisual lessonId={content.id} sectionKey="hook" />
           </section>
 
           {/* 2. Objectives */}
@@ -52,6 +54,7 @@ function formatEnTerms(text: string): string {
                 <li set:html={formatEnTerms(obj)} />
               ))}
             </ul>
+            <H5SlideVisual lessonId={content.id} sectionKey="objectives" />
           </section>
 
           {/* 3. Concept */}
@@ -67,6 +70,7 @@ function formatEnTerms(text: string): string {
                 <div>{f}</div>
               ))}
             </div>
+            {content.id === 'h5-1' ? <FigPaired /> : <H5SlideVisual lessonId={content.id} sectionKey="concept" />}
           </section>
 
           {/* 4. Example */}
@@ -77,9 +81,8 @@ function formatEnTerms(text: string): string {
                 <li set:html={formatEnTerms(step)} />
               ))}
             </ol>
+            <H5SlideVisual lessonId={content.id} sectionKey="example" />
           </section>
-
-          {content.id === 'h5-1' && <FigPaired />}
 
           {/* 5. Note (no sim) */}
           <p class="rounded-xl border border-slate-200 bg-white px-4 py-3 text-sm text-slate-600" set:html={formatEnTerms(content.sim.note)} />
@@ -97,6 +100,7 @@ function formatEnTerms(text: string): string {
                 <p class="mt-1" set:html={formatEnTerms(content.exercise.independent)} />
               </div>
             </div>
+            <H5SlideVisual lessonId={content.id} sectionKey="exercise" />
           </section>
 
           {/* 7. Quiz */}
@@ -111,6 +115,7 @@ function formatEnTerms(text: string): string {
                 ยังไม่มีแบบทดสอบในบทนี้
               </p>
             )}
+            <H5SlideVisual lessonId={content.id} sectionKey="quiz" />
           </section>
 
           {/* 8. Summary */}
@@ -128,6 +133,7 @@ function formatEnTerms(text: string): string {
                 </span>
               ))}
             </div>
+            <H5SlideVisual lessonId={content.id} sectionKey="summary" />
           </section>
         </div>
       </article>
