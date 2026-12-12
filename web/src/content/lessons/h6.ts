@@ -175,7 +175,7 @@ export const H6_LESSONS: H6LessonContent[] = [
         ],
         formulas: ['df_within (CRD) = N − k (มากที่สุดเมื่อไม่มีตัวกวน)'],
         enReference:
-          'CRD applies when three conditions hold: the units are alike, no known factor shifts results over time, and the run count is small enough that grouping is impractical. Its strength is the most error degrees of freedom; its weakness is that any known nuisance factor pours straight into SSW.',
+          'CRD applies when three conditions hold: the units are uniform, such as parts from one lot; no known factor, such as shift, operator or room temperature, changes the results; and the runs are independent of each other. Its strength is the most error degrees of freedom; its weakness is that any known nuisance factor pours straight into SSW.',
       },
       {
         key: 's3',

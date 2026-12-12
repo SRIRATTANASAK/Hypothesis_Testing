@@ -62,7 +62,7 @@
    "seconds": 34,
    "audioId": "AUD-H5-06",
    "audioFile": "/audio/h5/AUD-H5-06.mp3",
-   "enReference": "In this guided exercise, calculate the mean difference d-bar and SE for five paired measurements, then check if zero lies inside the 95% confidence interval."
+   "enReference": "Time for an exercise. Level 1, guided: in the example above, d-bar is -0.0880 mm and the 95% CI is [-0.0961, -0.0799] mm. What does the negative sign mean, and why is df 9? Suggested answer: the parts got shorter after heat treatment, and df = n - 1, where n is 10 pairs. Then try Level 2."
   },
   {
    "index": 6,
@@ -72,7 +72,7 @@
    "seconds": 12,
    "audioId": "AUD-H5-07",
    "audioFile": "/audio/h5/AUD-H5-07.mp3",
-   "enReference": "Quick knowledge check on Lesson 5.1. Make sure you know why df equals n - 1 pairs rather than 2n - 2."
+   "enReference": "Quick knowledge check on the Paired t-test, comparing matched pairs. Read each question carefully to see whether it asks for a definition, a calculation, or an interpretation, then choose your answer."
   },
   {
    "index": 7,

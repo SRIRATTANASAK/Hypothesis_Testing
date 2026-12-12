@@ -72,7 +72,7 @@
    "seconds": 37,
    "audioId": "AUD-H6-02-02",
    "audioFile": "/audio/h6/AUD-H6-02-02.mp3",
-   "enReference": "CRD applies when three conditions hold: the units are alike, no known factor shifts results over time, and the run count is small enough that grouping is impractical. Its strength is the most error degrees of freedom; its weakness is that any known nuisance factor pours straight into SSW."
+   "enReference": "CRD applies when three conditions hold: the units are uniform, such as parts from one lot; no known factor, such as shift, operator or room temperature, changes the results; and the runs are independent of each other. Its strength is the most error degrees of freedom; its weakness is that any known nuisance factor pours straight into SSW."
   },
   {
    "index": 7,

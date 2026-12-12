@@ -42,7 +42,7 @@
    "seconds": 33,
    "audioId": "AUD-H3-04",
    "audioFile": "/audio/h3/AUD-H3-04.mp3",
-   "enReference": "Direct links to lessons in SPC_Training: Hypothesis and p-value (SPC M3L1-S01), Type I and Type II errors (SPC M3L1-S03), Practical vs Statistical significance (SPC M3L1-S04), and One-tailed vs Two-tailed tests (SPC M3L1-S05)."
+   "enReference": "Direct links to lessons in SPC_Training: H0 and H1 (SPC M3L3-S01), Alpha Type I error (SPC M3L3-S02), Beta and Power (SPC M3L3-S03), p-value (SPC M3L3-S04), and Statistical vs Practical significance (SPC M3L3-S05)."
   }
  ]
 }

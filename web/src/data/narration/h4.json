@@ -32,7 +32,7 @@
    "seconds": 37,
    "audioId": "AUD-H4-03",
    "audioFile": "/audio/h4/AUD-H4-03.mp3",
-   "enReference": "Explain when to use a 2-Sample t-test and list its three assumptions. Compare Welch versus Pooled t-test and explain why Welch is the safer default. Compute and interpret the 95% confidence interval for the mean difference. Next, let us go to Concept."
+   "enReference": "Explain when to use a 2-Sample t-test and set up H0 and Ha for the difference in means. Identify the assumptions of the Welch and Pooled methods, including the limits of small samples (n = 6 and n = 7). Interpret the 95% CI for A minus B in mm. Next, let us go to Concept."
   },
   {
    "index": 3,
@@ -52,7 +52,7 @@
    "seconds": 59,
    "audioId": "AUD-H4-05",
    "audioFile": "/audio/h4/AUD-H4-05.mp3",
-   "enReference": "Welch's t-test does not assume equal variances and adjusts df automatically, so it is the safer default. Pooled t-test assumes equal variances and is only used when variances are clearly similar. Next, let us go to Real-World Example."
+   "enReference": "Machine A, with 6 parts, averages 12.1500 mm (SD = 0.1871 mm). Machine B, with 7 parts, averages 12.7000 mm (SD = 0.2160 mm). A minus B is -0.5500 mm, so A is lower than B. The Welch 95% CI is [-0.7961, -0.3039] mm. It does not include zero, which is evidence that the two means differ. Next, let us go to Interactive Simulator."
   },
   {
    "index": 5,
@@ -62,7 +62,7 @@
    "seconds": 16,
    "audioId": "AUD-H4-06",
    "audioFile": "/audio/h4/AUD-H4-06.mp3",
-   "enReference": "In our demo dataset, Machine A averages 25.12 mm and Machine B averages 25.38 mm. Welch's t-test gives t = -2.41, df = 21.3, p-value = 0.025, and 95% CI [-0.48, -0.04] mm. Next, let us go to Interactive Simulator."
+   "enReference": "This lesson has no interactive simulator. It focuses on the assumptions and on reading the confidence interval before you reach simulator S10 in Lesson 4.2. Next, let us go to Exercise."
   },
   {
    "index": 6,
@@ -72,7 +72,7 @@
    "seconds": 26,
    "audioId": "AUD-H4-07",
    "audioFile": "/audio/h4/AUD-H4-07.mp3",
-   "enReference": "Try adjusting the group means, SD, and sample size in the simulator to see how the t-statistic, df, and p-value respond in real time. Next, let us go to Exercise."
+   "enReference": "Time for an exercise. Level 1, guided: look at the Welch 95% CI from the example above. If zero is not inside the interval, should we reject H0? Answer: yes, reject H0, because the 95% confidence interval does not include zero. Then try Level 2."
   },
   {
    "index": 7,
@@ -82,7 +82,7 @@
    "seconds": 11,
    "audioId": "AUD-H4-08",
    "audioFile": "/audio/h4/AUD-H4-08.mp3",
-   "enReference": "Time for an exercise. In Level 1 Guided practice, look at the 95% CI [-0.48, -0.04] mm. Does it include zero, and what does that tell you about the two machines?"
+   "enReference": "Quick knowledge check on the 2-Sample t-test for two independent groups. Read each question carefully to see whether it asks for a definition, a calculation, or an interpretation, then choose your answer."
   },
   {
    "index": 8,
@@ -102,7 +102,7 @@
    "seconds": 14,
    "audioId": "AUD-H4-10",
    "audioFile": "/audio/h4/AUD-H4-10.mp3",
-   "enReference": "Key takeaway for Lesson 4.1: Always start with Welch's 2-Sample t-test as your default when comparing two independent groups, and report the 95% confidence interval alongside the p-value."
+   "enReference": "Virtual Production Line. Once we get a clearly negative t value and a very small p-value, should we order a machine adjustment right away? Next, let us go to Learning Objectives."
   },
   {
    "index": 10,
@@ -132,7 +132,7 @@
    "seconds": 75,
    "audioId": "AUD-H4-13",
    "audioFile": "/audio/h4/AUD-H4-13.mp3",
-   "enReference": "The t-test is fairly robust to mild non-normality when n is 15 or more per group, thanks to the Central Limit Theorem. However, independence between groups is mandatory and cannot be fixed by sample size. Next, let us go to Real-World Example."
+   "enReference": "Step by step with the production line data. Machine A has n = 6, mean 12.1500 mm, SD 0.1871 mm. Machine B has n = 7, mean 12.7000 mm, SD 0.2160 mm. Welch gives t = -4.9193, df = 10.9935, p = 0.000458. A minus B is -0.5500 mm, so A is shorter, with 95% CI [-0.7961, -0.3039] mm. Compare 0.5500 mm with the process spec before adjusting. Next, let us go to Interactive Simulator (S10)."
   },
   {
    "index": 13,
@@ -142,7 +142,7 @@
    "seconds": 42,
    "audioId": "AUD-H4-14",
    "audioFile": "/audio/h4/AUD-H4-14.mp3",
-   "enReference": "In a supplier comparison with skewed cycle times, one extreme outlier shifts the mean and inflates SD. Checking a boxplot first reveals the outlier before you run the test. Next, let us go to Interactive Simulator."
+   "enReference": "Simulator S10, the Virtual Production Line, runs a Welch 2-Sample t-test on Machine A and Machine B. The difference is -0.5500 mm, with t = -4.9193, df = 10.9935, p = 0.000458, and 95% CI [-0.7961, -0.3039] mm. The dots on the chart are fixed illustrations and are not used to calculate t or p. Next, let us go to Exercise."
   },
   {
    "index": 14,
@@ -162,7 +162,7 @@
    "seconds": 11,
    "audioId": "AUD-H4-16",
    "audioFile": "/audio/h4/AUD-H4-16.mp3",
-   "enReference": "In this guided exercise, you have n = 8 per group with a clear outlier. Should you trust a standard t-test result right away, or inspect the raw data first?"
+   "enReference": "Quick knowledge check on the 2-Sample t-test for two independent groups. Read each question carefully to see whether it asks for a definition, a calculation, or an interpretation, then choose your answer."
   },
   {
    "index": 16,
@@ -182,7 +182,7 @@
    "seconds": 19,
    "audioId": "AUD-H4-18",
    "audioFile": "/audio/h4/AUD-H4-18.mp3",
-   "enReference": "Key takeaway for Lesson 4.2: Independence is mandatory, normality matters most at small sample sizes, and always plot your data before trusting any p-value."
+   "enReference": "Welch vs Pooled, and reading the results. Why does software report df as a decimal, 10.9935, while textbooks round it down to the whole number 10? Next, let us go to Learning Objectives."
   },
   {
    "index": 18,
@@ -222,7 +222,7 @@
    "seconds": 13,
    "audioId": "AUD-H4-22",
    "audioFile": "/audio/h4/AUD-H4-22.mp3",
-   "enReference": "A difference of 0.05 mm has p-value = 0.01, so it is statistically significant. But if the tolerance is plus or minus 0.50 mm, it has no practical impact on quality. Next, let us go to Exercise."
+   "enReference": "Simulator S11 compares the Welch and Pooled methods. Next, let us go to Exercise."
   },
   {
    "index": 22,
@@ -232,7 +232,7 @@
    "seconds": 30,
    "audioId": "AUD-H4-23",
    "audioFile": "/audio/h4/AUD-H4-23.mp3",
-   "enReference": "In this guided exercise, read the Minitab-style output and write a two-sentence conclusion that states both the statistical result and the engineering decision."
+   "enReference": "Time for an exercise. Level 1, guided: in the example above, why is the Welch df (10.9935) different from the Pooled df (11)? Suggested answer: Pooled uses nA + nB - 2 directly, while Welch lowers df according to the differences in variance and sample size. Then try Level 2."
   },
   {
    "index": 23,
@@ -242,7 +242,7 @@
    "seconds": 11,
    "audioId": "AUD-H4-24",
    "audioFile": "/audio/h4/AUD-H4-24.mp3",
-   "enReference": "Quick knowledge check on Lesson 4.3. Check whether each conclusion accurately reflects both the p-value and the confidence interval."
+   "enReference": "Quick knowledge check on the 2-Sample t-test for two independent groups. Read each question carefully to see whether it asks for a definition, a calculation, or an interpretation, then choose your answer."
   },
   {
    "index": 24,
@@ -252,7 +252,7 @@
    "seconds": 38,
    "audioId": "AUD-H4-25",
    "audioFile": "/audio/h4/AUD-H4-25.mp3",
-   "enReference": "Summary: Welch (df = 10.9935) and Pooled (df = 11) give similar results on Machine A vs B. Textbooks round Welch df down to an integer (10 gives p = 0.000605), while software keeps decimals. Using Welch by default prevents errors when n is small."
+   "enReference": "Summary: Welch (df = 10.9935) and Pooled (df = 11) give similar results on Machine A vs B. Textbooks round Welch df down to an integer (10 gives p = 0.000605), while software keeps decimals. Using Welch by default is modern practice that guards against errors when sample sizes and SDs differ."
   }
  ]
 }
