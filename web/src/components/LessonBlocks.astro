@@ -4,7 +4,6 @@ import SimTwoSampleLine from './SimTwoSampleLine';
 import SimWelchToggle from './SimWelchToggle';
 import Quiz from './Quiz';
 import FigTDist from './figures/FigTDist.astro';
-import FigPaired from './figures/FigPaired.astro';
 import H4SlideVisual from './figures/H4SlideVisual.astro';
 import H5SlideVisual from './figures/H5SlideVisual.astro';
 
@@ -61,7 +60,7 @@ function formatEnTerms(text: string): string {
       ))}
     </div>
     {lesson.id === 'h4-1' ? <FigTDist /> : <H4SlideVisual lessonId={lesson.id} sectionKey="concept" />}
-    {lesson.id === 'h5-1' ? <FigPaired /> : <H5SlideVisual lessonId={lesson.id} sectionKey="concept" />}
+    <H5SlideVisual lessonId={lesson.id} sectionKey="concept" />
   </section>
 
   {/* 4. Example */}
