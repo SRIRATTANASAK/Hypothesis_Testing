@@ -269,27 +269,37 @@ export const OUTCOMES = [
   {
     code: 'L1',
     text: 'แยก common cause กับ special cause และประเมินต้นทุนความผันผวนได้',
+    textEn: 'Tell common cause from special cause, and estimate the cost of variation',
     where: 'ทบทวนที่ H1 (recap) · วัดผลจริงในหลักสูตร SPC_Training M2L1 + M1L1-S03',
+    whereEn: 'Reviewed in H1 (recap) · measured in practice in SPC_Training M2L1 + M1L1-S03',
   },
   {
     code: 'L2',
     text: 'อธิบายความน่าจะเป็นและการแจกแจงที่ใช้ในโรงงาน (normal/binomial/Poisson)',
+    textEn: 'Explain probability and the distributions used in a factory (normal/binomial/Poisson)',
     where: 'ทบทวนที่ H2 (recap) · วัดผลจริงในหลักสูตร SPC_Training M2L2–M2L4',
+    whereEn: 'Reviewed in H2 (recap) · measured in practice in SPC_Training M2L2–M2L4',
   },
   {
     code: 'L3',
     text: 'อ่าน p-value อย่างถูกต้อง และแยกนัยสำคัญทางสถิติกับทางธุรกิจ',
+    textEn: 'Read a p-value correctly, and separate statistical significance from business significance',
     where: 'ทบทวนที่ H3 (recap) · วัดผลจริงในหลักสูตร SPC_Training M3L3',
+    whereEn: 'Reviewed in H3 (recap) · measured in practice in SPC_Training M3L3',
   },
   {
     code: 'L4',
     text: 'เลือกและตีความ 2-sample t / paired t ได้ถูก รวมถึงอ่าน CI',
+    textEn: 'Choose and interpret 2-sample t and paired t correctly, including reading a CI',
     where: 'H4–H5 แบบฝึกหัด + interpretation quiz',
+    whereEn: 'H4–H5 exercises + interpretation quiz',
   },
   {
     code: 'L5',
     text: 'เปรียบเทียบหลายกลุ่มด้วย ANOVA, CRD, RCBD และเลือกวิธีถูก',
+    textEn: 'Compare several groups with ANOVA, CRD and RCBD, and choose the right method',
     where: 'H6 ANOVA sims + method selector',
+    whereEn: 'H6 ANOVA sims + method selector',
   },
 ] as const;
 

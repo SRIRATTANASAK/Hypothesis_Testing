@@ -208,7 +208,8 @@ const moduleEnSubtitles: Record<string, string> = {
           <li class="rounded-xl border border-slate-200 bg-white p-4">
             <p class="text-xs font-bold text-sky-700">{o.code}</p>
             <p class="mt-1 text-sm font-medium text-slate-900">{o.text}</p>
-            <p class="mt-1 text-xs text-slate-500">วัดที่ · Measured at: {o.where}</p>
+            <p class="mt-0.5 text-xs leading-relaxed text-slate-500">{o.textEn}</p>
+            <p class="mt-1 text-xs text-slate-500">วัดที่ · Measured at: {o.where}<span class="block text-slate-400">{o.whereEn}</span></p>
           </li>
         ))
       }
