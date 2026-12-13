@@ -10,14 +10,20 @@ import { modulePath, withBase } from '../lib/urls';
 interface Props {
   title: string;
   description?: string;
+  descriptionEn?: string;
   tone?: 'dark' | 'stage';
 }
 
 const {
   title,
-  description = 'หลักสูตร Hypothesis Testing สำหรับวิศวกรโรงงาน: variation → probability → p-value → t-test → paired t → ANOVA',
+  description,
+  descriptionEn,
   tone = 'stage',
 } = Astro.props;
+
+const THAI_DEFAULT = 'หลักสูตร Hypothesis Testing สำหรับวิศวกรโรงงาน: variation → probability → p-value → t-test → paired t → ANOVA';
+const EN_DEFAULT = 'Hypothesis Testing course: variation → probability → p-value → t-test → ANOVA';
+const seoDescription = description ?? `${THAI_DEFAULT} · ${descriptionEn ?? EN_DEFAULT}`;
 
 const isStage = tone === 'stage';
 
@@ -32,10 +38,10 @@ const h1Href = modulePath('h1');
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <title>{title} · Hypothesis Testing for Manufacturing</title>
-    <meta name="description" content={description} />
+    <meta name="description" content={seoDescription} />
     <link rel="canonical" href={new URL(Astro.url.pathname, Astro.site).href} />
     <meta property="og:title" content={`${title} · Hypothesis Testing for Manufacturing`} />
-    <meta property="og:description" content={description} />
+    <meta property="og:description" content={seoDescription} />
     <meta property="og:type" content="website" />
   </head>
   <body class:list={['min-h-screen bg-slate-100 text-slate-900 antialiased', isStage ? 'bg-slate-100! text-slate-900!' : '']}>
@@ -82,13 +88,23 @@ const h1Href = modulePath('h1');
           <p>
             หลักสูตร Hypothesis Testing 6 โมดูล (H1–H6) · ปูพื้นฐานสถิติโรงงานตั้งแต่ Variation ถึง ANOVA, CRD, RCBD · เรียนในเบราว์เซอร์ ไม่ต้องติดตั้งโปรแกรม
           </p>
+          <p class="mt-1 text-slate-400">
+            Hypothesis Testing course: 6 modules (H1–H6) · factory statistics from Variation to ANOVA, CRD and RCBD · runs in the browser, no installation
+          </p>
           <p class="mt-1">
             หลักสูตรต่อยอด:
             <a class="text-sky-600 underline hover:text-sky-500" href="https://github.com/SRIRATTANASAK/DOE_Training">
               หลักสูตรออกแบบการทดลอง (Design of Experiments)
             </a>
           </p>
+          <p class="mt-1 text-slate-400">
+            Next course:
+            <a class="text-sky-600 underline hover:text-sky-500" href="https://github.com/SRIRATTANASAK/DOE_Training">
+              Design of Experiments
+            </a>
+          </p>
           <p class="mt-1">สถานะ: พร้อมเรียน 6 โมดูล (H1–H6) · 9 บท</p>
+          <p class="mt-1 text-slate-400">Status: 6 modules ready (H1–H6) · 9 lessons</p>
         </div>
       </footer>
     </div>
