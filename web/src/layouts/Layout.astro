@@ -45,6 +45,10 @@ const h1Href = modulePath('h1');
     <meta property="og:title" content={`${title} · Hypothesis Testing for Manufacturing`} />
     <meta property="og:description" content={seoDescription} />
     <meta property="og:type" content="website" />
+    <meta name="twitter:card" content="summary" />
+    <meta name="twitter:title" content={`${title} · Hypothesis Testing for Manufacturing`} />
+    <link rel="icon" href={withBase('/favicon.svg')} type="image/svg+xml" />
+    <link rel="icon" href={withBase('/favicon.ico')} sizes="any" />
   </head>
   <body class:list={['min-h-screen bg-slate-100 text-slate-900 antialiased', isStage ? 'bg-slate-100! text-slate-900!' : '']}>
     <div class="min-h-screen overflow-x-hidden bg-slate-100 text-slate-900">

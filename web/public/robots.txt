@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://srirattanasak.github.io/Hypothesis_Testing/sitemap.xml
