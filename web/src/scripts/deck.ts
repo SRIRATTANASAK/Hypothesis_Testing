@@ -16,7 +16,7 @@
  */
 
 import { getSlidesRead, recordSlidesRead } from '../lib/progress';
-import { formatHtHeaderCode, formatHtScreenCode } from '../lib/screenRef';
+import { buildHtScreenRefs } from '../lib/screenRef';
 import { withBase } from '../lib/urls';
 
 type Group = {
@@ -283,6 +283,8 @@ export async function initDeck() {
   }
   const codeMatch = heading.match(/\bH\d\b/);
   const moduleCode = codeMatch ? codeMatch[0] : moduleId.toUpperCase();
+  const articleIds = groups.map((group) => group.elements[0]?.closest('article')?.id ?? null);
+  const screenRefs = buildHtScreenRefs(moduleCode, articleIds);
   const baseDocumentTitle = document.title;
   const base = import.meta.env.BASE_URL.endsWith('/') ? import.meta.env.BASE_URL : `${import.meta.env.BASE_URL}/`;
 
@@ -576,8 +578,9 @@ export async function initDeck() {
     durEl.textContent = `(${Math.round(total)} sec)`;
     range.value = String(Math.round((elapsed / total) * 1000));
     timeEl.textContent = `${clock(elapsed)} / ${clock(total)}`;
-    const screenCode = formatHtScreenCode(moduleCode, index + 1);
-    codeEl.textContent = formatHtHeaderCode(moduleCode, index + 1);
+    const screenRef = screenRefs[index];
+    const screenCode = screenRef?.screenCode ?? '';
+    codeEl.textContent = screenRef?.headerCode ?? '';
     const screenTitle = groups[index]?.title ?? heading;
     titleEl.textContent = screenTitle;
     titleEl.title = groups[index]?.title ?? '';
@@ -783,7 +786,7 @@ export async function initDeck() {
     const li = document.createElement('li');
     const btn = document.createElement('button');
     btn.type = 'button';
-    btn.innerHTML = `<span class="lp-toc-num">${formatHtScreenCode(moduleCode, i + 1)}</span><span>${group.title || 'หน้า ' + (i + 1)}</span>`;
+    btn.innerHTML = `<span class="lp-toc-num">${screenRefs[i]?.screenCode ?? ''}</span><span>${group.title || 'หน้า ' + (i + 1)}</span>`;
     btn.addEventListener('click', () => {
       setPanel(null);
       go(i);
