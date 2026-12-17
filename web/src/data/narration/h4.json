@@ -22,7 +22,7 @@
    "seconds": 14,
    "audioId": "AUD-H4-02",
    "audioFile": "/audio/h4/AUD-H4-02.mp3",
-   "enReference": "Do Machine A and Machine B really produce different part lengths, or is it just random variation? Let us look at the data before deciding. Next, let us go to the Learning Objectives."
+   "enReference": "Do Machine A and Machine B really produce different part lengths, or is it just natural variation from random sampling? Next, let us go to Learning Objectives."
   },
   {
    "index": 2,
@@ -42,7 +42,7 @@
    "seconds": 74,
    "audioId": "AUD-H4-04",
    "audioFile": "/audio/h4/AUD-H4-04.mp3",
-   "enReference": "When we compare the means of two independent populations without knowing the population standard deviation (sigma), we use a 2-Sample t-test to check whether the difference in sample means (x-bar A minus x-bar B) is statistically significant. Both Welch and Pooled methods share the same core assumptions. Next, let us go to Factory Example."
+   "enReference": "When we want to compare the means of two independent populations (independent samples) without knowing the population standard deviation (sigma), we use a 2-Sample t-test to see whether the difference in sample means (x-bar A minus x-bar B) is statistically significant. The shared assumptions for both the Welch and Pooled methods are (1) the two groups are independent (independence), and (2) each group is approximately normally distributed (approximate normality), which textbooks note is robust to moderate departures. The equal variance assumption applies only to the Pooled method. For small sample sizes (nA = 6 and nB = 7), we cannot formally test normality, so we should use a dot plot to inspect trends and outliers instead. In modern practice, Welch is preferred as the default (practice advice, not textbook order). Next, let us go to Factory Example: Comparing Part Lengths of Machine A vs Machine B (mm)."
   },
   {
    "index": 4,
@@ -92,7 +92,7 @@
    "seconds": 32,
    "audioId": "AUD-H4-09",
    "audioFile": "/audio/h4/AUD-H4-09.mp3",
-   "enReference": "Summary: a 2-Sample t-test compares two independent group means on a continuous scale like mm. Main assumptions are independence and approximate normality (for n=6 or 7, check a dot plot). Equal variance applies only to Pooled. Difference A minus B = -0.5500. Next, go to Virtual Production Line (A vs B)."
+   "enReference": "Quick summary of key points: a 2-Sample t-test compares the means of two independent groups on a continuous scale (such as mm). The main assumptions are independence and approximate normality (for n = 6, 7 we cannot formally test normality, so we must check a dot plot). Equal variance applies only to Pooled. The difference A minus B = -0.5500 mm (Machine A is lower than B), and Welch 95% CI = [-0.7961, -0.3039] mm. When ready, let us go to Virtual Production Line (A vs B)."
   },
   {
    "index": 9,
@@ -152,7 +152,7 @@
    "seconds": 25,
    "audioId": "AUD-H4-15",
    "audioFile": "/audio/h4/AUD-H4-15.mp3",
-   "enReference": "Guided Level 1 exercise: if difference A minus B has 95% CI = [-0.7961, -0.3039] mm and p = 0.000458, while both machines stay in spec and stable, compare this 95% CI against the practically significant difference (delta)."
+   "enReference": "Time for an exercise. Level 1, guided: if the difference A minus B has 95% CI = [-0.7961, -0.3039] mm and p = 0.000458, while both machines are still in spec and the process is stable, should we compare this 95% CI of the difference against the pre-agreed practically significant difference (delta) before deciding to stop the line and adjust the machine?"
   },
   {
    "index": 15,
@@ -172,7 +172,7 @@
    "seconds": 29,
    "audioId": "AUD-H4-17",
    "audioFile": "/audio/h4/AUD-H4-17.mp3",
-   "enReference": "Summary: Machine A vs B gives Welch t = -4.9193, df = 10.9935, p = 0.000458. Statistical significance does not mean practical importance; compare difference size (mm) to the process spec. Watch the sign: A minus B = -0.5500 mm. Next, go to Welch vs Pooled and Reading Results."
+   "enReference": "Quick summary of key points: the Machine A vs B dataset gives Welch t = -4.9193, df = 10.9935, p = 0.000458. Statistical significance does not mean practical importance; always compare the difference size (mm) against the process spec. The sign of the difference (A minus B = -0.5500 mm) tells us which group has a higher or lower mean. When ready, let us go to Welch vs Pooled + Reading Results."
   },
   {
    "index": 17,
@@ -202,7 +202,7 @@
    "seconds": 61,
    "audioId": "AUD-H4-20",
    "audioFile": "/audio/h4/AUD-H4-20.mp3",
-   "enReference": "Standard textbooks such as Montgomery or AS often teach the Pooled t-test (assuming equal variances, df = nA + nB - 2) first, before introducing Welch's method (not assuming equal variances). Choosing Welch as the default is therefore modern practice advice rather than textbook order. Next, let us go to Comparing Welch vs Pooled on Machine A vs B Data (mm)."
+   "enReference": "Standard textbooks (such as Montgomery / AS) often teach the Pooled t-test (assuming equal variance, df = nA + nB - 2) first, before introducing Welch's method (not assuming equal variance). Choosing Welch as the default is therefore modern practice advice rather than textbook order. In addition, textbooks recommend rounding Welch df down to a whole number to look up t tables (for example, rounding 10.9935 down to 10 changes p from 0.000458 to 0.000605), whereas statistical software keeps the decimal value. For the Machine A vs B dataset, both methods give very similar results, but when the smaller sample has a much larger SD, the Pooled method underestimates the error and can even flip the conclusion. Next, let us go to Comparing Welch vs Pooled on Machine A vs B Data (mm)."
   },
   {
    "index": 20,
@@ -212,7 +212,7 @@
    "seconds": 31,
    "audioId": "AUD-H4-21",
    "audioFile": "/audio/h4/AUD-H4-21.mp3",
-   "enReference": "Comparing Welch vs Pooled on Machine A vs B data. Welch gives t = -4.9193, df = 10.9935, p = 0.000458, and 95% CI = [-0.7961, -0.3039] mm. Pooled gives t = -4.8608, df = 11, p = 0.000502, and 95% CI = [-0.7990, -0.3010] mm. Calculating by hand with Welch df rounded down to 10 gives p = 0.000605. Next, go to Interactive Simulator (S11)."
+   "enReference": "Comparing Welch vs Pooled on Machine A vs B. Welch method: t = -4.9193, df = 10.9935, p = 0.000458, 95% CI = [-0.7961, -0.3039] mm. Pooled method: t = -4.8608, df = 11, p = 0.000502, 95% CI = [-0.7990, -0.3010] mm. Calculating by hand per textbook by rounding Welch df down to 10 gives p = 0.000605, which differs slightly from software but leads to the same conclusion. Next, let us go to Interactive Simulator (S11)."
   },
   {
    "index": 21,

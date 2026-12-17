@@ -22,7 +22,7 @@
    "seconds": 33,
    "audioId": "AUD-H6-01-02",
    "audioFile": "/audio/h6/AUD-H6-01-02.mp3",
-   "enReference": "With three machines, many people test every pair separately: three t-tests. Each test allows a five percent false alarm, but three tests do not keep that risk at five percent; it climbs to about fourteen percent. ANOVA answers one question, whether at least one group differs, while holding the risk at five percent once."
+   "enReference": "With three machines, many people test every pair separately: three t-tests. Each test allows a five percent false alarm, but three tests do not keep that risk at five percent; it climbs to about fourteen percent. ANOVA answers one question, whether at least one group differs, while holding the risk at five percent once. Next, let us go to Concept: Splitting Variation into Two Piles."
   },
   {
    "index": 2,
@@ -32,7 +32,7 @@
    "seconds": 35,
    "audioId": "AUD-H6-01-03",
    "audioFile": "/audio/h6/AUD-H6-01-03.mp3",
-   "enReference": "ANOVA does not compare pairs. It splits total variation into two piles: between groups, called SSB, and within groups, called SSW. The two add up to the total, SST. The F statistic is MSB divided by MSW. If all groups come from the same population F sits near one; if groups really differ, F grows."
+   "enReference": "ANOVA does not compare pairs. It splits total variation into two piles: between groups, called SSB, and within groups, called SSW. The two add up to the total, SST. The F statistic is MSB divided by MSW. If all groups come from the same population F sits near one; if groups really differ, F grows. Next, let us go to Real Example: Three Machines, 18 Parts."
   },
   {
    "index": 3,
@@ -42,7 +42,7 @@
    "seconds": 39,
    "audioId": "AUD-H6-01-04",
    "audioFile": "/audio/h6/AUD-H6-01-04.mp3",
-   "enReference": "In our data machine A averages 12.183 mm, machine B 12.700 mm and machine C 12.403 mm. SSB is 0.8067, SSW is 0.1659, and SST is 0.9726. F equals 36.48 with a p-value below 0.001, so at least one machine clearly differs."
+   "enReference": "In our real data, machine A averages 12.183 mm, machine B 12.700 mm, and machine C 12.403 mm. SSB is 0.8067 and SSW is 0.1659, giving SST of 0.9726. MSB is 0.4034, MSW is 0.0111, F equals 36.48, df is (2, 15), pooled standard deviation is 0.105 mm, and the p-value is below 0.001, meaning at least one machine clearly differs from the others. Next, let us go to Lesson 6.1 Summary and Exercise."
   },
   {
    "index": 4,
@@ -62,7 +62,7 @@
    "seconds": 41,
    "audioId": "AUD-H6-02-01",
    "audioFile": "/audio/h6/AUD-H6-02-01.mp3",
-   "enReference": "The last lesson showed how ANOVA splits variation. This lesson asks how we should collect the data. A completely randomised design, CRD, randomises the whole run order with no grouping. Every run has an equal chance, which suits experimental units that are alike and when nothing known changes with time."
+   "enReference": "The last lesson showed how ANOVA splits variation. This lesson asks how we should collect the data. A completely randomized design, CRD, randomizes the whole run order with no grouping. Every run has an equal chance, which suits experimental units that are alike and when nothing known changes with time. Understand the structure of a Completely Randomized Design (CRD). See the effect of hidden morning-versus-evening shift noise in the 8-run data. Explain why an inflated SSW causes CRD to miss a real difference. Next, let us go to When CRD Fits."
   },
   {
    "index": 6,
@@ -72,7 +72,7 @@
    "seconds": 37,
    "audioId": "AUD-H6-02-02",
    "audioFile": "/audio/h6/AUD-H6-02-02.mp3",
-   "enReference": "CRD applies when three conditions hold: the units are uniform, such as parts from one lot; no known factor, such as shift, operator or room temperature, changes the results; and the runs are independent of each other. Its strength is the most error degrees of freedom; its weakness is that any known nuisance factor pours straight into SSW."
+   "enReference": "CRD applies when three conditions hold: the units are uniform, such as parts from one lot; no known factor, such as shift, operator or room temperature, changes the results; and the runs are independent of each other. Its strength is the most error degrees of freedom; its weakness is that any known nuisance factor pours straight into SSW. Next, let us go to Hidden Noise: Morning vs Evening Shift."
   },
   {
    "index": 7,
@@ -82,7 +82,7 @@
    "seconds": 33,
    "audioId": "AUD-H6-02-03",
    "audioFile": "/audio/h6/AUD-H6-02-03.mp3",
-   "enReference": "Our eight cure runs actually came from two shifts. Morning runs read about 50.6 mm and evening runs about 48.3 mm, a gap above two millimetres, even though both shifts ran both recipes A and B in equal numbers. If we ignore the shift, that gap becomes enormous noise that buries the real recipe difference of 0.85 mm."
+   "enReference": "Our eight cure runs actually came from two shifts. Morning runs read about 50.6 mm and evening runs about 48.3 mm, a gap above two millimetres, even though both shifts ran both recipes A and B in equal numbers. If we ignore the shift, that gap becomes enormous noise that buries the real recipe difference of 0.85 mm. Next, let us go to Actual Result with CRD."
   },
   {
    "index": 8,
@@ -92,7 +92,7 @@
    "seconds": 29,
    "audioId": "AUD-H6-02-04",
    "audioFile": "/audio/h6/AUD-H6-02-04.mp3",
-   "enReference": "Analysed as a CRD, group A averages 49.025 mm and group B 49.875 mm, a real difference of 0.85 mm. But SSW balloons to 10.25, giving MSW of 1.71. F falls to only 0.85 with p equal to 0.393, so the CRD finds no difference even though a real one exists."
+   "enReference": "Analyzed as a CRD, group A averages 49.025 mm and group B 49.875 mm, a difference of 0.85 mm. But SSW balloons to 10.255, divided by df 6 giving MSW of 1.709. F falls to only 0.85 with p equal to 0.393, concluding that CRD finds no difference even though a real one exists. Next, let us go to Lesson 6.2 Summary and Exercise."
   },
   {
    "index": 9,
@@ -112,7 +112,7 @@
    "seconds": 36,
    "audioId": "AUD-H6-03-01",
    "audioFile": "/audio/h6/AUD-H6-03-01.mp3",
-   "enReference": "Last lesson the shift buried the result. This lesson is the fix: a randomised complete block design. Split the runs into blocks, give every treatment the same number of runs inside each block, and randomise the order within the block. A block is whatever creates the shift, such as a morning or evening shift."
+   "enReference": "Last lesson the shift buried the result. This lesson is the fix: a randomized complete block design, RCBD. Split the runs into blocks, give every treatment the same number of runs inside each block, and randomize the order within the block. A block is whatever creates the shift, such as a morning or evening shift. Block so that units within the same block are uniform. Separate SS_block from SSE so that MSE becomes much smaller. Understand the 4 limitations of RCBD and the cost in df. Next, let us go to Mechanism: Separating Block Variation."
   },
   {
    "index": 11,
@@ -122,7 +122,7 @@
    "seconds": 26,
    "audioId": "AUD-H6-03-02",
    "audioFile": "/audio/h6/AUD-H6-03-02.mp3",
-   "enReference": "RCBD splits variation into three piles instead of two: treatment, block, and the remaining error, SSE. The shift difference moves out of the error pile into its own, so MSE becomes much smaller. The price is degrees of freedom: you give up one for each extra block."
+   "enReference": "RCBD splits variation into three piles instead of two: treatment, block, and the remaining error, SSE. The shift difference moves out of the error pile into its own, so MSE becomes much smaller. The price is degrees of freedom: you give up one for each extra block. Next, let us go to Actual Result with Blocking."
   },
   {
    "index": 12,
@@ -132,7 +132,7 @@
    "seconds": 28,
    "audioId": "AUD-H6-03-03",
    "audioFile": "/audio/h6/AUD-H6-03-03.mp3",
-   "enReference": "The same eight runs, analysed as an RCBD, keep the treatment sum of squares at 1.445, but the block term now takes 10.125, leaving SSE at only 0.13. MSE drops to 0.026, so F jumps to 55.58 with p equal to 0.0007. Now the difference is found."
+   "enReference": "The same eight runs, analysed as an RCBD, keep the treatment sum of squares at 1.445, but the block term now takes 10.125, leaving SSE at only 0.13. MSE drops to 0.026, so F jumps to 55.58 with p equal to 0.0007. Now the difference is found. Next, let us go to Limitations of Blocking."
   },
   {
    "index": 13,
@@ -142,7 +142,7 @@
    "seconds": 30,
    "audioId": "AUD-H6-03-04",
    "audioFile": "/audio/h6/AUD-H6-03-04.mp3",
-   "enReference": "RCBD is not magic. Four cautions. First, you must know the block before collecting, not after. Second, every block must contain every treatment or the analysis breaks. Third, the key assumption is no treatment by block interaction; if it is real the result misleads. Fourth, many blocks cost you a lot of error degrees of freedom."
+   "enReference": "RCBD is not magic. Four cautions. First, you must know the block before collecting, not after. Second, every block must contain every treatment or the analysis breaks. Third, the key assumption is no treatment by block interaction; if it is real the result misleads. Fourth, many blocks cost you a lot of error degrees of freedom. Next, let us go to Lesson 6.3 Summary and Exercise."
   },
   {
    "index": 14,
@@ -162,7 +162,7 @@
    "seconds": 37,
    "audioId": "AUD-H6-04-01",
    "audioFile": "/audio/h6/AUD-H6-04-01.mp3",
-   "enReference": "The last three lessons gave you three tools: the t-test for two groups, ANOVA for three or more, and blocking to remove known noise. This final lesson is the decision table: which tool to pick for a real shop-floor question, and the traps that make people choose wrong."
+   "enReference": "The last three lessons gave you three tools: the t-test for two groups, ANOVA for three or more, and blocking to remove known noise. This final lesson is the decision table: which tool to pick for a real shop-floor question, and the traps that make people choose wrong. Always ask 3 questions before choosing a test method. Choose the right fit among Welch t, Paired t, One-Way ANOVA, or RCBD. Avoid 4 common shop-floor traps. Next, let us go to Ask Three Questions Before Choosing a Method."
   },
   {
    "index": 16,
@@ -172,7 +172,7 @@
    "seconds": 28,
    "audioId": "AUD-H6-04-02",
    "audioFile": "/audio/h6/AUD-H6-04-02.mp3",
-   "enReference": "Before any calculation, ask three questions. How many groups are you comparing: two, or more than two? Are the data paired, meaning the same part or person measured twice? And is there a known nuisance factor you could block on, such as shift, machine, operator or material lot? Those three answers pick the method almost every time."
+   "enReference": "Before any calculation, ask three questions. How many groups are you comparing: two, or more than two? Are the data paired, meaning the same part or person measured twice? And is there a known nuisance factor you could block on, such as shift, machine, operator or material lot? Those three answers pick the method almost every time. Next, let us go to Method Selection Table."
   },
   {
    "index": 17,
@@ -182,7 +182,7 @@
    "seconds": 49,
    "audioId": "AUD-H6-04-03",
    "audioFile": "/audio/h6/AUD-H6-04-03.mp3",
-   "enReference": "Two groups unpaired: Welch t-test, the modern default because it does not assume equal variances. Two groups paired: the paired t-test. Three or more groups: one-way ANOVA, or RCBD when a block exists. Two factors at once: a factorial design, which belongs to the DOE course. In every case read the confidence interval, not only the p-value."
+   "enReference": "Two groups unpaired: use Welch t-test as the default because it does not assume equal variances. Two groups paired: use the paired t-test. Three or more groups unpaired: use one-way ANOVA, or RCBD when a block exists. Two factors at once: use a factorial design, which belongs to the DOE course. In every case, inspect the confidence interval as well, not only the p-value. 2 independent groups, no block -> Welch 2-Sample t-test. 2 paired groups on the same part -> Paired t-test. 3 or more groups, no block -> One-Way ANOVA (CRD). Known nuisance factor that can be blocked -> RCBD. 2 main factors simultaneously -> Factorial Design (DOE course). Next, let us go to Common Traps."
   },
   {
    "index": 18,
@@ -192,7 +192,7 @@
    "seconds": 33,
    "audioId": "AUD-H6-04-04",
    "audioFile": "/audio/h6/AUD-H6-04-04.mp3",
-   "enReference": "Four common traps. Running repeated t-tests on three groups, which inflates the false-alarm rate. Reading a p-value above 0.05 as proof that nothing happens, when the study may simply be too small. Forgetting a known block and concluding the factor has no effect. And using the wrong standard deviation, such as per-group SD where the method requires a pooled one."
+   "enReference": "Four common traps. Running repeated t-tests on three groups, which inflates the false-alarm rate. Reading a p-value above 0.05 as proof that nothing happens, when the study may simply be too small. Forgetting a known block and concluding the factor has no effect. And using the wrong standard deviation, such as per-group SD where the method requires a pooled one. Next, let us go to Course Summary and Next Steps."
   },
   {
    "index": 19,
