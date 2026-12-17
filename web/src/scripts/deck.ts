@@ -16,6 +16,7 @@
  */
 
 import { getSlidesRead, recordSlidesRead } from '../lib/progress';
+import { formatHtHeaderCode, formatHtScreenCode } from '../lib/screenRef';
 import { withBase } from '../lib/urls';
 
 type Group = {
@@ -282,6 +283,7 @@ export async function initDeck() {
   }
   const codeMatch = heading.match(/\bH\d\b/);
   const moduleCode = codeMatch ? codeMatch[0] : moduleId.toUpperCase();
+  const baseDocumentTitle = document.title;
   const base = import.meta.env.BASE_URL.endsWith('/') ? import.meta.env.BASE_URL : `${import.meta.env.BASE_URL}/`;
 
   /* ------------------------------------------------------------- player UI */
@@ -294,7 +296,7 @@ export async function initDeck() {
       <div class="lp-inner">
         <a class="lp-brand" href="${base}">Hypothesis <span>Testing</span></a>
         <span class="lp-sep" aria-hidden="true">|</span>
-        <span class="lp-code">${moduleCode ? `โมดูล ${moduleCode}` : ''}</span>
+        <span class="lp-code" data-lp-code></span>
         <span class="lp-title" data-lp-title></span>
         <span class="lp-hint" data-lp-nosound>${hasScript ? 'บทบรรยายพร้อม · ยังไม่มีไฟล์เสียง' : 'ยังไม่มีไฟล์เสียง'}</span>
         <div class="lp-spacer"></div>
@@ -419,6 +421,7 @@ export async function initDeck() {
   const playButton = $<HTMLButtonElement>('[data-lp-play]');
   const icon = $<HTMLElement>('[data-lp-icon]');
   const durEl = $<HTMLElement>('[data-lp-dur]');
+  const codeEl = $<HTMLElement>('[data-lp-code]');
   const titleEl = $<HTMLElement>('[data-lp-title]');
   const noSound = $<HTMLElement>('[data-lp-nosound]');
   const progressFill = $<HTMLElement>('[data-lp-fill]');
@@ -573,8 +576,12 @@ export async function initDeck() {
     durEl.textContent = `(${Math.round(total)} sec)`;
     range.value = String(Math.round((elapsed / total) * 1000));
     timeEl.textContent = `${clock(elapsed)} / ${clock(total)}`;
-    titleEl.textContent = groups[index]?.title ?? heading;
+    const screenCode = formatHtScreenCode(moduleCode, index + 1);
+    codeEl.textContent = formatHtHeaderCode(moduleCode, index + 1);
+    const screenTitle = groups[index]?.title ?? heading;
+    titleEl.textContent = screenTitle;
     titleEl.title = groups[index]?.title ?? '';
+    document.title = screenTitle ? `${screenCode} — ${screenTitle}` : `${screenCode} — ${baseDocumentTitle}`;
     countEl.textContent = `${index + 1} / ${groups.length} ( ${slidesRead} อ่านแล้ว)`;
     progressFill.style.width = `${((index + 1) / groups.length) * 100}%`;
     volNum.textContent = `${muted ? 0 : volume}%`;
@@ -776,7 +783,7 @@ export async function initDeck() {
     const li = document.createElement('li');
     const btn = document.createElement('button');
     btn.type = 'button';
-    btn.innerHTML = `<span class="lp-toc-num">${i + 1}</span><span>${group.title || 'หน้า ' + (i + 1)}</span>`;
+    btn.innerHTML = `<span class="lp-toc-num">${formatHtScreenCode(moduleCode, i + 1)}</span><span>${group.title || 'หน้า ' + (i + 1)}</span>`;
     btn.addEventListener('click', () => {
       setPanel(null);
       go(i);
