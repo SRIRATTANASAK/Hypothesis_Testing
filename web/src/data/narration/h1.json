@@ -28,8 +28,8 @@
    "index": 2,
    "title": "หน้า 3",
    "displayScriptTh": "เนื้อหาหลักของบทนี้สอนอยู่ในหลักสูตรก่อนหน้า SPC_Training บททบทวนอย่างย่อ ถ้าต้องการเรียนเนื้อหาเต็ม กรุณากลับไปเรียนที่หลักสูตร SPC_Training ตามลิงก์ด้านล่าง",
-   "ttsCleanTh": "เนื้อหาหลักของบทนี้สอนอยู่ในหลักสูตรก่อนหน้า เอส พี ซี ที อาร์ เอ ไอ เอ็น ไอ เอ็น จี บททบทวนอย่างย่อ ถ้าต้องการเรียนเนื้อหาเต็ม กรุณากลับไปเรียนที่หลักสูตร เอส พี ซี ที อาร์ เอ ไอ เอ็น ไอ เอ็น จี ตามลิงก์ด้านล่าง",
-   "seconds": 18,
+   "ttsCleanTh": "เนื้อหาหลักของบทนี้สอนอยู่ในหลักสูตรก่อนหน้า เอส พี ซี เทรนนิง บททบทวนอย่างย่อ ถ้าต้องการเรียนเนื้อหาเต็ม กรุณากลับไปเรียนที่หลักสูตร เอส พี ซี เทรนนิง ตามลิงก์ด้านล่าง",
+   "seconds": 13,
    "audioId": "AUD-H1-03",
    "audioFile": "/audio/h1/AUD-H1-03.mp3",
    "enReference": "The main content of this module is taught in the earlier SPC_Training course. This is a brief review. If you want the full lessons, please return to SPC_Training using the links below."
@@ -38,8 +38,8 @@
    "index": 3,
    "title": "หน้า 4",
    "displayScriptTh": "ลิงก์ตรงไปยังบทเรียนในหลักสูตร SPC_Training (เปิดหลักสูตรอื่น) Common vs Special cause (SPC M2L1-S02) ↗ Cost of Poor Quality COPQ (SPC M1L1-S03) ↗",
-   "ttsCleanTh": "ลิงก์ตรงไปยังบทเรียนในหลักสูตร เอส พี ซี ที อาร์ เอ ไอ เอ็น ไอ เอ็น จี (เปิดหลักสูตรอื่น) คอมมอน วี เอส สเปเชียลคอส (เอส พี ซี เอ็มสองแอลหนึ่งเอสศูนย์สอง) คอสต์ ออฟ พัวร์ ควอลิตี ซีโอพีคิว (เอส พี ซี เอ็มหนึ่งแอลหนึ่งเอสศูนย์สาม)",
-   "seconds": 19,
+   "ttsCleanTh": "ลิงก์ตรงไปยังบทเรียนในหลักสูตร เอส พี ซี เทรนนิง (เปิดหลักสูตรอื่น) คอมมอน เทียบกับ สเปเชียลคอส (เอส พี ซี เอ็มสองแอลหนึ่งเอสศูนย์สอง) คอสต์ ออฟ พัวร์ ควอลิตี ซีโอพีคิว (เอส พี ซี เอ็มหนึ่งแอลหนึ่งเอสศูนย์สาม)",
+   "seconds": 12,
    "audioId": "AUD-H1-04",
    "audioFile": "/audio/h1/AUD-H1-04.mp3",
    "enReference": "Direct links to lessons in SPC_Training (opens another course): Common vs Special cause (SPC M2L1-S02), and Cost of Poor Quality COPQ (SPC M1L1-S03)."
