@@ -17,12 +17,12 @@
   {
    "index": 1,
    "title": "หน้า 2",
-   "displayScriptTh": "สรุปประเด็นทบทวน variation แบ่งเป็น common cause และ special cause การปรับแก้ที่ต้นเหตุเป็น common cause ทำให้ผลแย่ลง (tampering) COPQ คือต้นทุนที่เกิดจากความผันผวน แยกสองชนิดนี้ได้ก่อนจึงจะเลือกเครื่องมือทางสถิติถูก",
-   "ttsCleanTh": "สรุปประเด็นทบทวน เวริเอชัน แบ่งเป็น คอมมอนคอส และ สเปเชียลคอส การปรับแก้ที่ต้นเหตุเป็น คอมมอนคอส ทำให้ผลแย่ลง (แทมเปอริง) ซีโอพีคิว คือต้นทุนที่เกิดจากความผันผวน แยกสองชนิดนี้ได้ก่อนจึงจะเลือกเครื่องมือทางสถิติถูก",
-   "seconds": 18,
+   "displayScriptTh": "สรุปประเด็นทบทวน variation แบ่งเป็น common cause และ special cause การปรับเครื่องตามความผันผวนแบบ common cause ทีละค่า (tampering) ทำให้ผลแย่ลง ส่วนการแก้ที่ต้นเหตุเชิงระบบเป็นสิ่งที่ควรทำ COPQ คือต้นทุนที่เกิดจากความผันผวน แยกสองชนิดนี้ได้ก่อนจึงจะเลือกเครื่องมือทางสถิติถูก",
+   "ttsCleanTh": "สรุปประเด็นทบทวน เวริเอชัน แบ่งเป็น คอมมอนคอส และ สเปเชียลคอส การปรับเครื่องตามความผันผวนแบบ คอมมอนคอส ทีละค่า (แทมเปอริง) ทำให้ผลแย่ลง ส่วนการแก้ที่ต้นเหตุเชิงระบบเป็นสิ่งที่ควรทำ ซีโอพีคิว คือต้นทุนที่เกิดจากความผันผวน แยกสองชนิดนี้ได้ก่อนจึงจะเลือกเครื่องมือทางสถิติถูก",
+   "seconds": 23,
    "audioId": "AUD-H1-02",
    "audioFile": "/audio/h1/AUD-H1-02.mp3",
-   "enReference": "Review summary: variation splits into common cause and special cause. Adjusting for common cause makes results worse, which is tampering. COPQ is the cost of variation. Separate these two causes first so you pick the right statistical tool."
+   "enReference": "Review summary: variation splits into common cause and special cause. Adjusting the machine point-by-point for common-cause variation (tampering) makes results worse, while fixing systemic root causes is what should be done. COPQ is the cost of variation. Separate these two causes first so you pick the right statistical tool."
   },
   {
    "index": 2,
