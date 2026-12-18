@@ -78,25 +78,26 @@ const quizSum = mod.lessons.reduce((s, l) => s + l.quizCount, 0);
     {mod.recap ? (
       <div class="mt-4 space-y-5">
         <div class="space-y-4">
+          <H123SlideVisual moduleId={mod.id as 'h1' | 'h2' | 'h3'} screen={1} />
           <div class="mb-4 border-b border-slate-200 pb-3">
             <h2 class="text-2xl font-bold text-slate-900">{mod.code} — {mod.title}</h2>
             <p class="mt-1.5 text-sm text-slate-500">ทบทวน · {mod.recap.minutes} นาที</p>
           </div>
           <p class="max-w-3xl text-sm leading-relaxed text-slate-700">{mod.goal}</p>
-          <H123SlideVisual moduleId={mod.id as 'h1' | 'h2' | 'h3'} screen={1} />
         </div>
 
         <div class="rounded-xl border border-sky-300 bg-sky-50 p-4">
+          <H123SlideVisual moduleId={mod.id as 'h1' | 'h2' | 'h3'} screen={2} />
           <p class="text-sm font-semibold text-slate-900">สรุปประเด็นทบทวน</p>
           <ul class="mt-2 list-disc space-y-1.5 pl-5 text-sm text-slate-700">
             {mod.recap.bullets.map((b) => (
               <li>{b}</li>
             ))}
           </ul>
-          <H123SlideVisual moduleId={mod.id as 'h1' | 'h2' | 'h3'} screen={2} />
         </div>
 
         <div class="rounded-xl border border-amber-300 bg-amber-50 p-4">
+          <H123SlideVisual moduleId={mod.id as 'h1' | 'h2' | 'h3'} screen={3} />
           <p class="text-sm font-semibold text-amber-900">
             เนื้อหาหลักของบทนี้สอนอยู่ในหลักสูตรก่อนหน้า — SPC_Training
           </p>
@@ -113,10 +114,10 @@ const quizSum = mod.lessons.reduce((s, l) => s + l.quizCount, 0);
               ไปเรียนเนื้อหาหลักที่ SPC_Training
             </a>
           </div>
-          <H123SlideVisual moduleId={mod.id as 'h1' | 'h2' | 'h3'} screen={3} />
         </div>
 
         <div class="rounded-xl border border-slate-200 bg-slate-50 p-4">
+          <H123SlideVisual moduleId={mod.id as 'h1' | 'h2' | 'h3'} screen={4} />
           <p class="text-sm font-semibold text-slate-900">
             ลิงก์ตรงไปยังบทเรียนในหลักสูตร SPC_Training (เปิดหลักสูตรอื่น)
           </p>
@@ -135,7 +136,6 @@ const quizSum = mod.lessons.reduce((s, l) => s + l.quizCount, 0);
               </li>
             ))}
           </ul>
-          <H123SlideVisual moduleId={mod.id as 'h1' | 'h2' | 'h3'} screen={4} />
         </div>
       </div>
     ) : mod.id === 'h4' ? (

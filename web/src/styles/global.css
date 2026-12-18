@@ -506,8 +506,11 @@ body.deck-active [data-bottom-nav] {
 }
 .fig-frame svg {
   display: block;
-  width: 100%;
+  width: auto;
+  max-width: 100%;
   height: auto;
+  max-height: 42vh;
+  margin-inline: auto;
 }
 .fig-cap {
   @apply mt-2 border-t border-slate-100 pt-2 text-xs leading-relaxed text-slate-600;

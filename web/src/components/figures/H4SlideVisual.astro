@@ -213,7 +213,7 @@ const spec = visuals[lessonId]?.[sectionKey];
 
 {spec && (
   <figure class="mt-4 not-prose" data-ht-visual={`${lessonId}-${sectionKey}`}>
-    <div class="w-full aspect-video rounded-xl border border-slate-200 bg-slate-50 overflow-hidden shadow-sm">
+    <div class="rounded-xl border border-slate-200 bg-slate-50 overflow-hidden shadow-sm" style="height:42vh;width:auto;aspect-ratio:16/9;margin-inline:auto">
       <svg viewBox="0 0 800 450" class="w-full h-full" role="img" aria-label={spec.alt}>
         <title>{spec.alt}</title>
         <rect width="800" height="450" fill="#f8fafc" />
