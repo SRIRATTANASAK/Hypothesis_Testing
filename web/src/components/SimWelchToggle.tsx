@@ -110,14 +110,14 @@ export default function SimWelchToggle() {
               <td className="px-3 py-2 font-sans">Welch</td>
               <td className="px-3 py-2">{welch.t.toFixed(4)}</td>
               <td className="px-3 py-2">{welch.df.toFixed(4)}</td>
-              <td className="px-3 py-2">{welch.p.toFixed(6)}</td>
+              <td className="px-3 py-2">{(welch.p < 0.000001 ? '< 0.000001' : welch.p.toFixed(6))}</td>
               <td className="px-3 py-2">[{welch.ci[0].toFixed(4)}, {welch.ci[1].toFixed(4)}]</td>
             </tr>
             <tr className={method === 'pooled' ? 'bg-sky-50 font-semibold' : ''}>
               <td className="px-3 py-2 font-sans">Pooled</td>
               <td className="px-3 py-2">{pooled.t.toFixed(4)}</td>
               <td className="px-3 py-2">{pooled.df}</td>
-              <td className="px-3 py-2">{pooled.p.toFixed(6)}</td>
+              <td className="px-3 py-2">{(pooled.p < 0.000001 ? '< 0.000001' : pooled.p.toFixed(6))}</td>
               <td className="px-3 py-2">[{pooled.ci[0].toFixed(4)}, {pooled.ci[1].toFixed(4)}]</td>
             </tr>
           </tbody>

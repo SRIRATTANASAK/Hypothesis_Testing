@@ -114,7 +114,7 @@ export default function SimBlockingGame() {
             <li>SS_block = {rcbd.ssBlock.toFixed(3)} (df = {rcbd.dfBlock})</li>
             <li>SSE = {rcbd.sse.toFixed(3)} (df = {rcbd.dfError}) · MSE = {rcbd.mse.toFixed(3)}</li>
             <li className="font-bold text-emerald-700">
-              F = {rcbd.fTreat.toFixed(2)} · p = {rcbd.pTreat < 0.0001 ? '< 0.0001' : rcbd.pTreat.toFixed(4)}
+              F = {rcbd.fTreat.toFixed(2)} · {rcbd.pTreat < 0.0001 ? 'p < 0.0001' : `p = ${rcbd.pTreat.toFixed(4)}`}
             </li>
           </ul>
         </div>
@@ -124,7 +124,7 @@ export default function SimBlockingGame() {
             <li>SSB = {crd.ssb.toFixed(3)} (df = {crd.dfBetween})</li>
             <li>SSW = {crd.ssw.toFixed(3)} (df = {crd.dfWithin}) · MSW = {crd.msw.toFixed(3)}</li>
             <li className="font-bold text-rose-700">
-              F = {crd.f.toFixed(2)} · p = {crd.p < 0.0001 ? '< 0.0001' : crd.p.toFixed(4)}
+              F = {crd.f.toFixed(2)} · {crd.p < 0.0001 ? 'p < 0.0001' : `p = ${crd.p.toFixed(4)}`}
             </li>
           </ul>
         </div>

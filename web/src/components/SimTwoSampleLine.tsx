@@ -177,7 +177,7 @@ export default function SimTwoSampleLine() {
         </div>
         <div>
           <span className="text-slate-500">p-value</span>
-          <p className="font-mono font-bold text-slate-900">{res.p.toFixed(6)}</p>
+          <p className="font-mono font-bold text-slate-900">{(res.p < 0.000001 ? '< 0.000001' : res.p.toFixed(6))}</p>
         </div>
         <div className="col-span-2 sm:col-span-1">
           <span className="text-slate-500">CI95</span>
@@ -231,7 +231,7 @@ export default function SimTwoSampleLine() {
               <td>{res.diff.toFixed(4)}</td>
               <td>{res.t.toFixed(4)}</td>
               <td>{res.df.toFixed(4)}</td>
-              <td>{res.p.toFixed(6)}</td>
+              <td>{(res.p < 0.000001 ? '< 0.000001' : res.p.toFixed(6))}</td>
               <td>[{res.ci[0].toFixed(4)}, {res.ci[1].toFixed(4)}]</td>
             </tr>
           </tbody>

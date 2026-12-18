@@ -91,7 +91,7 @@ export default function SimHiddenNoise() {
       <p className="mt-3 rounded-lg bg-white p-3 text-xs leading-relaxed text-slate-700">
         {includeShiftNoise
           ? `โหมด CRD ปกติ (ไม่แยกกะ): ความต่างระหว่างกะไหลเข้า SSW = ${withNoise.ssw.toFixed(3)} ทำให้ F เหลือ ${withNoise.f.toFixed(2)} และ p = ${withNoise.p.toFixed(3)} (พลาดความต่างจริง 0.85 mm)`
-          : `โหมด RCBD (แยกกะเป็นบล็อก 1 df): SSW ${withNoise.ssw.toFixed(3)} แยกเป็น SS_block ${(withNoise.ssw - withoutNoise.ssw).toFixed(3)} กับ SSE ${withoutNoise.ssw.toFixed(3)} เหลือ df คลาดเคลื่อน 5 ทำให้ F = ${withoutNoise.f.toFixed(2)} และ p = ${withoutNoise.p < 0.0001 ? '< 0.0001' : withoutNoise.p.toFixed(4)} — ตัวเลขชุดนี้คือชุดเดียวกับบท 6.3`}
+          : `โหมด RCBD (แยกกะเป็นบล็อก 1 df): SSW ${withNoise.ssw.toFixed(3)} แยกเป็น SS_block ${(withNoise.ssw - withoutNoise.ssw).toFixed(3)} กับ SSE ${withoutNoise.ssw.toFixed(3)} เหลือ df คลาดเคลื่อน 5 ทำให้ F = ${withoutNoise.f.toFixed(2)} และ ${withoutNoise.p < 0.0001 ? 'p < 0.0001' : `p = ${withoutNoise.p.toFixed(4)}`} — ตัวเลขชุดนี้คือชุดเดียวกับบท 6.3`}
       </p>
     </div>
   );
