@@ -67,12 +67,12 @@
   {
    "index": 6,
    "title": "6. แบบฝึกหัด (Exercise)",
-   "displayScriptTh": "ถึงเวลาลงมือทำแบบฝึกหัดกัน ระดับ 1 มีแนวทาง (Guided) ลองดูช่วงความเชื่อมั่น Welch CI95 ของตัวอย่างข้างต้น: หากค่า 0 ไม่อยู่ในช่วง [lo, hi] เราควรปฏิเสธ H0 หรือไม่? (คำตอบ: ปฏิเสธ H0 เพราะช่วงความเชื่อมั่น 95% ไม่รวมค่า 0) ระดับ 2",
-   "ttsCleanTh": "ถึงเวลาลงมือทำแบบฝึกหัดกัน ระดับ หนึ่ง มีแนวทาง (ไกเด็ด) ลองดูช่วงความเชื่อมั่น เวลช์ ซี ไอเก้าสิบห้า ของตัวอย่างข้างต้น: หากค่า ศูนย์ ไม่อยู่ในช่วง โล, ไฮ เราควรปฏิเสธ เอชศูนย์ หรือไม่? (คำตอบ: ปฏิเสธ เอชศูนย์ เพราะช่วงความเชื่อมั่น เก้าสิบห้า เปอร์เซ็นต์ ไม่รวมค่า ศูนย์) ระดับ สอง",
-   "seconds": 19,
+   "displayScriptTh": "ถึงเวลาลงมือทำแบบฝึกหัดกัน ระดับ 1 มีแนวทาง (Guided) ลองดูช่วงความเชื่อมั่น Welch CI95 ของตัวอย่างข้างต้น: หากค่า 0 ไม่อยู่ในช่วง [lo, hi] เราควรปฏิเสธ H0 หรือไม่? (คำตอบ: ปฏิเสธ H0 เพราะช่วงความเชื่อมั่น 95% ไม่รวมค่า 0) ระดับ 2 ทำเอง (Independent) หากทีมวิศวกรสุ่มชิ้นงานจากสายการผลิต C (n=6) และ D (n=7) แล้วได้ dot plot ที่ไม่มีค่าผิดปกติรุนแรง แต่ SD ของทั้งสองกลุ่มต่างกันมาก ควรเลือกวิธี Welch หรือ Pooled? อธิบายเหตุผลโดยอ้างอิงข้อสมมติ",
+   "ttsCleanTh": "ถึงเวลาลงมือทำแบบฝึกหัดกัน ระดับ หนึ่ง มีแนวทาง (ไกเด็ด) ลองดูช่วงความเชื่อมั่น เวลช์ ซี ไอเก้าสิบห้า ของตัวอย่างข้างต้น: หากค่า ศูนย์ ไม่อยู่ในช่วง โล, ไฮ เราควรปฏิเสธ เอชศูนย์ หรือไม่? (คำตอบ: ปฏิเสธ เอชศูนย์ เพราะช่วงความเชื่อมั่น เก้าสิบห้า เปอร์เซ็นต์ ไม่รวมค่า ศูนย์) ระดับ สอง ทำเอง (อินดิเพนเดนต์) หากทีมวิศวกรสุ่มชิ้นงานจากสายการผลิต ซี (เอ็น เท่ากับ หก) และ ดี (เอ็น เท่ากับ เจ็ด) แล้วได้ ดอต พลอต ที่ไม่มีค่าผิดปกติรุนแรง แต่ เอสดี ของทั้งสองกลุ่มต่างกันมาก ควรเลือกวิธี เวลช์ หรือ พูลด์? อธิบายเหตุผลโดยอ้างอิงข้อสมมติ",
+   "seconds": 37,
    "audioId": "AUD-H4-07",
    "audioFile": "/audio/h4/AUD-H4-07.mp3",
-   "enReference": "Time for an exercise. Level 1, guided: look at the Welch 95% CI from the example above. If zero is not inside the interval, should we reject H0? Answer: yes, reject H0, because the 95% confidence interval does not include zero. Then try Level 2."
+   "enReference": "Time for an exercise. Level 1, guided: look at the Welch 95% CI from the example above. If zero is not inside the interval, should we reject H0? Answer: yes, reject H0, because the 95% confidence interval does not include zero. Level 2, on your own: if engineers sample parts from production lines C (n = 6) and D (n = 7) and get a dot plot with no severe outliers, but the SDs of the two groups differ greatly, should they choose the Welch or Pooled method? Explain your reasoning based on the assumptions."
   },
   {
    "index": 7,
@@ -227,12 +227,12 @@
   {
    "index": 22,
    "title": "6. แบบฝึกหัด (Exercise)",
-   "displayScriptTh": "ถึงเวลาลงมือทำแบบฝึกหัดกัน ระดับ 1 มีแนวทาง (Guided) จากตัวอย่างข้างต้น ค่า df ของ Welch (10.9935) กับ Pooled (11) ต่างกันเพราะเหตุใด? (แนวคำตอบ: Pooled ใช้ nA + nB − 2 โดยตรง ส่วน Welch ปรับลด df ตามความต่างของความแปรปรวนและขนาดตัวอย่าง) ระดับ 2",
-   "ttsCleanTh": "ถึงเวลาลงมือทำแบบฝึกหัดกัน ระดับ หนึ่ง มีแนวทาง (ไกเด็ด) จากตัวอย่างข้างต้น ค่า ดีเอฟ ของ เวลช์ (สิบ จุด เก้า เก้า สาม ห้า) กับ พูลด์ (สิบเอ็ด) ต่างกันเพราะเหตุใด? (แนวคำตอบ: พูลด์ ใช้ เอ็นเอ บวก เอ็นบี ลบ สอง โดยตรง ส่วน เวลช์ ปรับลด ดีเอฟ ตามความต่างของความแปรปรวนและขนาดตัวอย่าง) ระดับ สอง",
-   "seconds": 20,
+   "displayScriptTh": "ถึงเวลาลงมือทำแบบฝึกหัดกัน ระดับ 1 มีแนวทาง (Guided) จากตัวอย่างข้างต้น ค่า df ของ Welch (10.9935) กับ Pooled (11) ต่างกันเพราะเหตุใด? (แนวคำตอบ: Pooled ใช้ nA + nB − 2 โดยตรง ส่วน Welch ปรับลด df ตามความต่างของความแปรปรวนและขนาดตัวอย่าง) ระดับ 2 ทำเอง (Independent) หากกลุ่ม A มี n=5, SD=0.45 mm และกลุ่ม B มี n=20, SD=0.10 mm เหตุใดการใช้ Pooled จึงเสี่ยงต่อการสรุปว่าต่างกันทั้งที่ Welch ยังไม่พบหลักฐานเพียงพอ?",
+   "ttsCleanTh": "ถึงเวลาลงมือทำแบบฝึกหัดกัน ระดับ หนึ่ง มีแนวทาง (ไกเด็ด) จากตัวอย่างข้างต้น ค่า ดีเอฟ ของ เวลช์ (สิบ จุด เก้า เก้า สาม ห้า) กับ พูลด์ (สิบเอ็ด) ต่างกันเพราะเหตุใด? (แนวคำตอบ: พูลด์ ใช้ เอ็นเอ บวก เอ็นบี ลบ สอง โดยตรง ส่วน เวลช์ ปรับลด ดีเอฟ ตามความต่างของความแปรปรวนและขนาดตัวอย่าง) ระดับ สอง ทำเอง (อินดิเพนเดนต์) หากกลุ่ม เอ มี เอ็น เท่ากับ ห้า, เอสดี เท่ากับ ศูนย์ จุด สี่ ห้า มิลลิเมตร และกลุ่ม บี มี เอ็น เท่ากับ ยี่สิบ, เอสดี เท่ากับ ศูนย์ จุด หนึ่ง ศูนย์ มิลลิเมตร เหตุใดการใช้ พูลด์ จึงเสี่ยงต่อการสรุปว่าต่างกันทั้งที่ เวลช์ ยังไม่พบหลักฐานเพียงพอ?",
+   "seconds": 34,
    "audioId": "AUD-H4-23",
    "audioFile": "/audio/h4/AUD-H4-23.mp3",
-   "enReference": "Time for an exercise. Level 1, guided: in the example above, why is the Welch df (10.9935) different from the Pooled df (11)? Suggested answer: Pooled uses nA + nB - 2 directly, while Welch lowers df according to the differences in variance and sample size. Then try Level 2."
+   "enReference": "Time for an exercise. Level 1, guided: in the example above, why is the Welch df (10.9935) different from the Pooled df (11)? Suggested answer: Pooled uses nA + nB - 2 directly, while Welch lowers df according to the differences in variance and sample size. Level 2, on your own: if Group A has n = 5, SD = 0.45 mm and Group B has n = 20, SD = 0.10 mm, why does using Pooled risk concluding there is a difference when Welch does not yet find sufficient evidence?"
   },
   {
    "index": 23,

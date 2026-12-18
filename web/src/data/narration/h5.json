@@ -57,12 +57,12 @@
   {
    "index": 5,
    "title": "6. แบบฝึกหัด (Exercise)",
-   "displayScriptTh": "ถึงเวลาลงมือทำแบบฝึกหัดกัน ระดับ 1 มีแนวทาง (Guided) จากตัวอย่างข้างต้น ค่า d̄ = -0.0880 mm และ CI95 = [-0.0961, -0.0799] mm เครื่องหมายลบหมายความว่าอย่างไร และทำไม df จึงเท่ากับ 9? (แนวคำตอบ: หลังอบชุบชิ้นงานสั้นลง และ df = n − 1 โดย n = 10 คู่) ระดับ 2",
-   "ttsCleanTh": "ถึงเวลาลงมือทำแบบฝึกหัดกัน ระดับ หนึ่ง มีแนวทาง (ไกเด็ด) จากตัวอย่างข้างต้น ค่า ดีบาร์ เท่ากับ ศูนย์ จุด ศูนย์ แปด แปด ศูนย์ มิลลิเมตร และ ซี ไอเก้าสิบห้า เท่ากับ ศูนย์ จุด ศูนย์ เก้า หก หนึ่ง, ศูนย์ จุด ศูนย์ เจ็ด เก้า เก้า มิลลิเมตร เครื่องหมายลบหมายความว่าอย่างไร และทำไม ดีเอฟ จึงเท่ากับ เก้า? (แนวคำตอบ: หลังอบชุบชิ้นงานสั้นลง และ ดีเอฟ เท่ากับ เอ็น ลบ หนึ่ง โดย เอ็น เท่ากับ สิบ คู่) ระดับ สอง",
-   "seconds": 21,
+   "displayScriptTh": "ถึงเวลาลงมือทำแบบฝึกหัดกัน ระดับ 1 มีแนวทาง (Guided) จากตัวอย่างข้างต้น ค่า d̄ = -0.0880 mm และ CI95 = [-0.0961, -0.0799] mm เครื่องหมายลบหมายความว่าอย่างไร และทำไม df จึงเท่ากับ 9? (แนวคำตอบ: หลังอบชุบชิ้นงานสั้นลง และ df = n − 1 โดย n = 10 คู่) ระดับ 2 ทำเอง (Independent) หากโรงงานวัดชิ้นงานก่อนและหลังล้างผิวโดยไม่มีกลุ่มควบคุม แต่ระหว่างวันอุณหภูมิห้องวัดเปลี่ยนไป 5°C เราสามารถสรุปได้ทันทีหรือไม่ว่าน้ำยาล้างผิวทำให้ขนาดชิ้นงานเปลี่ยน? อธิบายเหตุผล",
+   "ttsCleanTh": "ถึงเวลาลงมือทำแบบฝึกหัดกัน ระดับ หนึ่ง มีแนวทาง (ไกเด็ด) จากตัวอย่างข้างต้น ค่า ดีบาร์ เท่ากับ ศูนย์ จุด ศูนย์ แปด แปด ศูนย์ มิลลิเมตร และ ซี ไอเก้าสิบห้า เท่ากับ ศูนย์ จุด ศูนย์ เก้า หก หนึ่ง, ศูนย์ จุด ศูนย์ เจ็ด เก้า เก้า มิลลิเมตร เครื่องหมายลบหมายความว่าอย่างไร และทำไม ดีเอฟ จึงเท่ากับ เก้า? (แนวคำตอบ: หลังอบชุบชิ้นงานสั้นลง และ ดีเอฟ เท่ากับ เอ็น ลบ หนึ่ง โดย เอ็น เท่ากับ สิบ คู่) ระดับ สอง ทำเอง (อินดิเพนเดนต์) หากโรงงานวัดชิ้นงานก่อนและหลังล้างผิวโดยไม่มีกลุ่มควบคุม แต่ระหว่างวันอุณหภูมิห้องวัดเปลี่ยนไป ห้า องศาเซลเซียส เราสามารถสรุปได้ทันทีหรือไม่ว่าน้ำยาล้างผิวทำให้ขนาดชิ้นงานเปลี่ยน? อธิบายเหตุผล",
+   "seconds": 38,
    "audioId": "AUD-H5-06",
    "audioFile": "/audio/h5/AUD-H5-06.mp3",
-   "enReference": "Time for an exercise. Level 1, guided: in the example above, d-bar is -0.0880 mm and the 95% CI is [-0.0961, -0.0799] mm. What does the negative sign mean, and why is df 9? Suggested answer: the parts got shorter after heat treatment, and df = n - 1, where n is 10 pairs. Then try Level 2."
+   "enReference": "Time for an exercise. Level 1, guided: in the example above, d-bar is -0.0880 mm and the 95% CI is [-0.0961, -0.0799] mm. What does the negative sign mean, and why is df 9? Suggested answer: the parts got shorter after heat treatment, and df = n - 1, where n is 10 pairs. Level 2, on your own: if a factory measures parts before and after surface cleaning without a control group, but the measurement room temperature changes by 5°C during the day, can we immediately conclude that the cleaning solution caused the part size to change? Explain your reasoning."
   },
   {
    "index": 6,
@@ -127,12 +127,12 @@
   {
    "index": 12,
    "title": "6. แบบฝึกหัด (Exercise)",
-   "displayScriptTh": "ถึงเวลาลงมือทำแบบฝึกหัดกัน ระดับ 1 มีแนวทาง (Guided) จากตารางเปรียบเทียบข้อมูลสาธิต เหตุใดวิธี Welch จึงได้ p = 0.3775 ทั้งที่ทุกชิ้นงานหดตัวลงสม่ำเสมอ? (แนวคำตอบ: เพราะความผันผวนระหว่างชิ้นงานปนอยู่ใน SE และข้อมูลสาธิตก่อน/หลังสัมพันธ์กันสูงมาก r ≈ 0.999) ระดับ 2",
-   "ttsCleanTh": "ถึงเวลาลงมือทำแบบฝึกหัดกัน ระดับ หนึ่ง มีแนวทาง (ไกเด็ด) จากตารางเปรียบเทียบข้อมูลสาธิต เหตุใดวิธี เวลช์ จึงได้ พี เท่ากับ ศูนย์ จุด สาม เจ็ด เจ็ด ห้า ทั้งที่ทุกชิ้นงานหดตัวลงสม่ำเสมอ? (แนวคำตอบ: เพราะความผันผวนระหว่างชิ้นงานปนอยู่ใน เอส อี และข้อมูลสาธิตก่อน หรือ หลังสัมพันธ์กันสูงมาก อาร์ ประมาณ ศูนย์ จุด เก้า เก้า เก้า) ระดับ สอง",
-   "seconds": 22,
+   "displayScriptTh": "ถึงเวลาลงมือทำแบบฝึกหัดกัน ระดับ 1 มีแนวทาง (Guided) จากตารางเปรียบเทียบข้อมูลสาธิต เหตุใดวิธี Welch จึงได้ p = 0.3775 ทั้งที่ทุกชิ้นงานหดตัวลงสม่ำเสมอ? (แนวคำตอบ: เพราะความผันผวนระหว่างชิ้นงานปนอยู่ใน SE และข้อมูลสาธิตก่อน/หลังสัมพันธ์กันสูงมาก r ≈ 0.999) ระดับ 2 ทำเอง (Independent) หากเราจับคู่ชิ้นงานที่ไม่ได้มีความเชื่อมโยงกันจริง (จับคู่เทียม) จะเกิดผลเสียอย่างไรต่อค่า df และกำลังทดสอบ?",
+   "ttsCleanTh": "ถึงเวลาลงมือทำแบบฝึกหัดกัน ระดับ หนึ่ง มีแนวทาง (ไกเด็ด) จากตารางเปรียบเทียบข้อมูลสาธิต เหตุใดวิธี เวลช์ จึงได้ พี เท่ากับ ศูนย์ จุด สาม เจ็ด เจ็ด ห้า ทั้งที่ทุกชิ้นงานหดตัวลงสม่ำเสมอ? (แนวคำตอบ: เพราะความผันผวนระหว่างชิ้นงานปนอยู่ใน เอส อี และข้อมูลสาธิตก่อน หรือ หลังสัมพันธ์กันสูงมาก อาร์ ประมาณ ศูนย์ จุด เก้า เก้า เก้า) ระดับ สอง ทำเอง (อินดิเพนเดนต์) หากเราจับคู่ชิ้นงานที่ไม่ได้มีความเชื่อมโยงกันจริง (จับคู่เทียม) จะเกิดผลเสียอย่างไรต่อค่า ดีเอฟ และกำลังทดสอบ?",
+   "seconds": 33,
    "audioId": "AUD-H5-13",
    "audioFile": "/audio/h5/AUD-H5-13.mp3",
-   "enReference": "Time for an exercise. Level 1, guided: from the demo data comparison table, why did Welch give p = 0.3775 even though every part shrank consistently? (Suggested answer: because part-to-part variation is mixed into SE and the before/after demo data are very highly correlated, r ≈ 0.999.) Level 2."
+   "enReference": "Time for an exercise. Level 1, guided: from the demo data comparison table, why did Welch give p = 0.3775 even though every part shrank consistently? (Suggested answer: because part-to-part variation is mixed into SE and the before/after demo data are very highly correlated, r ≈ 0.999.) Level 2, on your own: if we pair parts that have no real connection (spurious pairing), what negative effects does this have on df and test power?"
   },
   {
    "index": 13,
