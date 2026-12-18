@@ -53,7 +53,7 @@ export const H6_LESSONS: H6LessonContent[] = [
         bullets: [
           'เปรียบเทียบค่าเฉลี่ยตั้งแต่ 3 กลุ่มขึ้นไปโดยคุมความเสี่ยงฟ้องผิดรวมไว้ที่ 5%',
           'แตกความผันผวนทั้งหมดออกเป็น SSB (ระหว่างกลุ่ม) และ SSW (ภายในกลุ่ม)',
-          'ตีความค่า F และ p-value จากข้อมูลจริง 3 เครื่องจักร (18 ชิ้น)',
+          'ตีความค่า F และ p-value จากข้อมูลสาธิต 3 เครื่องจักร (18 ชิ้น)',
         ],
         enReference:
           'Welcome to Module H6: ANOVA, CRD and RCBD, where we compare more than two groups. Across four lessons you will learn how to test whether three or more groups really differ, why design matters more than arithmetic, and how blocking removes hidden noise.',
@@ -80,9 +80,9 @@ export const H6_LESSONS: H6LessonContent[] = [
       },
       {
         key: 's4',
-        title: 'ตัวอย่างจริง: สามเครื่อง 18 ชิ้น',
+        title: 'ตัวอย่างสาธิต: สามเครื่อง 18 ชิ้น',
         paragraphs: [
-          `ข้อมูลจริงของเรา เครื่องเอ เฉลี่ย ${f3(anova61.groupMeans[0])} มิลลิเมตร เครื่องบี เฉลี่ย ${f3(anova61.groupMeans[1])} มิลลิเมตร และเครื่องซี เฉลี่ย ${f3(anova61.groupMeans[2])} มิลลิเมตร เอสเอสบีเท่ากับ ${f4(anova61.ssb)} เอสเอสดับบลิวเท่ากับ ${f4(anova61.ssw)} รวมเป็นเอสเอสที ${f4(anova61.sst)} ค่าเอ็มเอสบีเท่ากับ ${f4(anova61.msb)} เอ็มเอสดับบลิวเท่ากับ ${f4(anova61.msw)} ค่าเอฟเท่ากับ ${f2(anova61.f)} ดีเอฟ (${anova61.dfBetween}, ${anova61.dfWithin}) ส่วนเบี่ยงเบนมาตรฐานรวมเท่ากับ ${f3(anova61.pooledSd)} มิลลิเมตร และพีแวลูน้อยกว่า 0.001 แปลว่าอย่างน้อยหนึ่งเครื่องต่างจากเครื่องอื่นอย่างชัดเจน`,
+          `ข้อมูลสาธิตของเรา เครื่องเอ เฉลี่ย ${f3(anova61.groupMeans[0])} มิลลิเมตร เครื่องบี เฉลี่ย ${f3(anova61.groupMeans[1])} มิลลิเมตร และเครื่องซี เฉลี่ย ${f3(anova61.groupMeans[2])} มิลลิเมตร เอสเอสบีเท่ากับ ${f4(anova61.ssb)} เอสเอสดับบลิวเท่ากับ ${f4(anova61.ssw)} รวมเป็นเอสเอสที ${f4(anova61.sst)} ค่าเอ็มเอสบีเท่ากับ ${f4(anova61.msb)} เอ็มเอสดับบลิวเท่ากับ ${f4(anova61.msw)} ค่าเอฟเท่ากับ ${f2(anova61.f)} ดีเอฟ (${anova61.dfBetween}, ${anova61.dfWithin}) ส่วนเบี่ยงเบนมาตรฐานรวมเท่ากับ ${f3(anova61.pooledSd)} มิลลิเมตร และพีแวลูน้อยกว่า 0.001 แปลว่าอย่างน้อยหนึ่งเครื่องต่างจากเครื่องอื่นอย่างชัดเจน`,
         ],
         enReference:
           'In our data machine A averages 12.183 mm, machine B 12.700 mm and machine C 12.403 mm. SSB is 0.8067, SSW is 0.1659, and SST is 0.9726. F equals 36.48 with a p-value below 0.001, so at least one machine clearly differs.',

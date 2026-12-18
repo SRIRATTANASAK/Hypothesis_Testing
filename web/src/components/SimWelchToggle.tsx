@@ -46,7 +46,7 @@ export default function SimWelchToggle() {
                 : 'border border-slate-300 bg-white text-slate-700 hover:bg-slate-100'
             }`}
           >
-            ข้อมูลจริง (A/B)
+            ข้อมูลสาธิต (A/B)
           </button>
           <button
             type="button"

@@ -72,7 +72,7 @@ export default function SimTwoSampleLine() {
           onClick={resetToReal}
           className="min-h-11 rounded-lg bg-sky-600 px-3 py-2 text-xs font-semibold text-white hover:bg-sky-500"
         >
-          ค่าตั้งต้น (ข้อมูลจริง)
+          ค่าตั้งต้น (ข้อมูลสาธิต)
         </button>
       </div>
 

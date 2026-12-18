@@ -37,7 +37,7 @@ export default function SimVarianceDecomposer() {
         <div>
           <p className="text-xs font-bold uppercase tracking-wider text-sky-700">ตัวจำลอง S13 · Variance Decomposer</p>
           <p className="text-sm text-slate-700">
-            เลื่อนค่าเฉลี่ยของเครื่อง A, B, C จากข้อมูลจริง (n = 6 ชิ้น/เครื่อง) แล้วดูสัดส่วน SSB / SSW และค่า F
+            เลื่อนค่าเฉลี่ยของเครื่อง A, B, C จากข้อมูลสาธิต (n = 6 ชิ้น/เครื่อง) แล้วดูสัดส่วน SSB / SSW และค่า F
           </p>
         </div>
         <button
