@@ -32,7 +32,7 @@
    "seconds": 35,
    "audioId": "AUD-H6-01-03",
    "audioFile": "/audio/h6/AUD-H6-01-03.mp3",
-   "enReference": "ANOVA does not compare pairs. It splits total variation into two piles: between groups, called SSB, and within groups, called SSW. The two add up to the total, SST. The F statistic is MSB divided by MSW. If all groups come from the same population F sits near one; if groups really differ, F grows. Next, let us go to Real Example: Three Machines, 18 Parts."
+   "enReference": "ANOVA does not compare pairs. It splits total variation into two piles: between groups, called SSB, and within groups, called SSW. The two add up to the total, SST. The F statistic is MSB divided by MSW. If all groups come from the same population F sits near one; if groups really differ, F grows. Next, let us go to Demo Example: Three Machines, 18 Parts."
   },
   {
    "index": 3,
