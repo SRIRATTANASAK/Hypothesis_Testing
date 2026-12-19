@@ -43,8 +43,8 @@ const visuals: Record<string, Record<string, VisualSpec>> = {
       line2: '2. Compute t, p-value, and 95% CI',
     },
     concept: {
-      alt: 't-distribution decision rule at alpha = 0.05 showing rejection regions in both tails.',
-      caption: 'แนวคิด 2-Sample t: เทียบค่า t กับการแจกแจง t ที่ α = 0.05 (สองหาง)',
+      alt: 'H4.1 concept: assumptions of Welch and Pooled t-tests, and a dot plot for n A = 6 and n B = 7.',
+      caption: 'ข้อสมมติของ Welch และ Pooled และการดู dot plot เมื่อตัวอย่างเล็ก (nA = 6, nB = 7)',
       title: 't-Distribution Decision at α = 0.05',
       line1: 't = (x̄₁ − x̄₂) / SE   ·   Reject H₀ if p < 0.05',
       line2: '95% CI excludes 0  ⇔  statistically significant',
@@ -213,6 +213,7 @@ const customKeys = new Set<string>([
   'h4/intro',
   'h4-1/hook',
   'h4-1/objectives',
+  'h4-1/concept',
   'h4-1/example',
   'h4-1/sim',
   'h4-1/exercise',
@@ -321,6 +322,78 @@ const isCustom = customKeys.has(`${lessonId}/${sectionKey}`);
           <g data-cue="2">
             <rect x="65" y="315" width="670" height="82" rx="16" fill="#fef3c7" stroke="#d97706" stroke-width="2.5" />
             <text x="400" y="364" text-anchor="middle" font-size="21" font-weight="700" fill="#92400e">ต่างกันจริง หรือเป็นแค่ความผันผวนจากการสุ่มตัวอย่าง?</text>
+          </g>
+        </svg>
+      )}
+
+      {lessonId === 'h4-1' && sectionKey === 'concept' && (
+        <svg viewBox="0 0 800 450" class="w-full h-full" role="img" aria-label={spec.alt} data-cue-at="0,0.28,0.54,0.63">
+          <title>{spec.alt}</title>
+          <rect width="800" height="450" fill="#f8fafc" />
+
+          <g data-cue="1">
+            <rect x="50" y="24" width="700" height="60" rx="14" fill="#e0f2fe" stroke="#0284c7" stroke-width="2.5" />
+            <text x="400" y="62" text-anchor="middle" font-size="24" font-weight="700" fill="#0c4a6e">ข้อสมมติของ 2-Sample t-test</text>
+          </g>
+
+          <g data-cue="2">
+            <rect x="40" y="104" width="400" height="236" rx="14" fill="#ffffff" stroke="#cbd5e1" stroke-width="2" />
+            <rect x="40" y="104" width="400" height="52" rx="14" fill="#f1f5f9" />
+            <line x1="40" y1="156" x2="440" y2="156" stroke="#cbd5e1" stroke-width="1.5" />
+            <line x1="40" y1="216" x2="440" y2="216" stroke="#e2e8f0" stroke-width="1.5" />
+            <line x1="40" y1="276" x2="440" y2="276" stroke="#e2e8f0" stroke-width="1.5" />
+            <line x1="240" y1="104" x2="240" y2="340" stroke="#e2e8f0" stroke-width="1.5" />
+            <line x1="340" y1="104" x2="340" y2="340" stroke="#e2e8f0" stroke-width="1.5" />
+
+            <text x="140" y="137" text-anchor="middle" font-size="19" font-weight="700" fill="#0f172a">ข้อสมมติ</text>
+            <text x="290" y="137" text-anchor="middle" font-size="19" font-weight="700" fill="#0f172a">Welch</text>
+            <text x="390" y="137" text-anchor="middle" font-size="19" font-weight="700" fill="#0f172a">Pooled</text>
+
+            <text x="140" y="193" text-anchor="middle" font-size="19" fill="#334155">อิสระต่อกัน</text>
+            <text x="290" y="194" text-anchor="middle" font-size="20" font-weight="700" fill="#059669">✓</text>
+            <text x="390" y="194" text-anchor="middle" font-size="20" font-weight="700" fill="#059669">✓</text>
+
+            <text x="140" y="253" text-anchor="middle" font-size="19" fill="#334155">ใกล้เคียงปกติ</text>
+            <text x="290" y="254" text-anchor="middle" font-size="20" font-weight="700" fill="#059669">✓</text>
+            <text x="390" y="254" text-anchor="middle" font-size="20" font-weight="700" fill="#059669">✓</text>
+
+            <text x="140" y="299" text-anchor="middle" font-size="18" fill="#334155">ความแปรปรวน</text>
+            <text x="140" y="329" text-anchor="middle" font-size="18" fill="#334155">เท่ากัน</text>
+            <text x="290" y="314" text-anchor="middle" font-size="20" font-weight="700" fill="#64748b">—</text>
+            <text x="390" y="314" text-anchor="middle" font-size="20" font-weight="700" fill="#059669">✓</text>
+          </g>
+
+          <g data-cue="3">
+            <rect x="342" y="278" width="96" height="58" rx="8" fill="none" stroke="#d97706" stroke-width="3" />
+            <rect x="285" y="352" width="210" height="36" rx="10" fill="#fef3c7" stroke="#d97706" stroke-width="2" />
+            <text x="390" y="376" text-anchor="middle" font-size="18" font-weight="700" fill="#92400e">ใช้เฉพาะ Pooled</text>
+          </g>
+
+          <g data-cue="4">
+            <rect x="470" y="104" width="290" height="236" rx="14" fill="#ffffff" stroke="#cbd5e1" stroke-width="2" />
+            <text x="615" y="138" text-anchor="middle" font-size="20" font-weight="700" fill="#0f172a">dot plot</text>
+            <text x="615" y="168" text-anchor="middle" font-size="18" fill="#475569">nA = 6 · nB = 7</text>
+
+            <text x="498" y="226" font-size="18" font-weight="700" fill="#0c4a6e">A</text>
+            <line x1="526" y1="220" x2="736" y2="220" stroke="#cbd5e1" stroke-width="2" />
+            <circle cx="546" cy="220" r="7" fill="#0284c7" />
+            <circle cx="568" cy="220" r="7" fill="#0284c7" />
+            <circle cx="586" cy="220" r="7" fill="#0284c7" />
+            <circle cx="604" cy="220" r="7" fill="#0284c7" />
+            <circle cx="628" cy="220" r="7" fill="#0284c7" />
+            <circle cx="654" cy="220" r="7" fill="#0284c7" />
+
+            <text x="498" y="294" font-size="18" font-weight="700" fill="#065f46">B</text>
+            <line x1="526" y1="288" x2="736" y2="288" stroke="#cbd5e1" stroke-width="2" />
+            <circle cx="556" cy="288" r="7" fill="#059669" />
+            <circle cx="592" cy="288" r="7" fill="#059669" />
+            <circle cx="618" cy="288" r="7" fill="#059669" />
+            <circle cx="648" cy="288" r="7" fill="#059669" />
+            <circle cx="674" cy="288" r="7" fill="#059669" />
+            <circle cx="702" cy="288" r="7" fill="#059669" />
+            <circle cx="722" cy="288" r="7" fill="#059669" />
+
+            <text x="615" y="376" text-anchor="middle" font-size="18" fill="#334155">ดูแนวโน้ม · ค่าผิดปกติ</text>
           </g>
         </svg>
       )}

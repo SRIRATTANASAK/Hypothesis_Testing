@@ -3,7 +3,6 @@ import type { LessonContent } from '../content/lessons/h4';
 import SimTwoSampleLine from './SimTwoSampleLine';
 import SimWelchToggle from './SimWelchToggle';
 import Quiz from './Quiz';
-import FigTDist from './figures/FigTDist.astro';
 import H4SlideVisual from './figures/H4SlideVisual.astro';
 import H5SlideVisual from './figures/H5SlideVisual.astro';
 
@@ -49,7 +48,7 @@ function formatEnTerms(text: string): string {
   {/* 3. Concept */}
   <section id={`${lesson.id}-concept`} class="rounded-xl border border-slate-200 bg-white p-4">
     <h3 class="text-sm font-bold text-slate-900">3. แนวคิดและหลักการ (Concept)</h3>
-    {lesson.id === 'h4-1' ? <FigTDist /> : <H4SlideVisual lessonId={lesson.id} sectionKey="concept" />}
+    <H4SlideVisual lessonId={lesson.id} sectionKey="concept" />
     <H5SlideVisual lessonId={lesson.id} sectionKey="concept" />
     <div class="mt-2 space-y-3 text-sm leading-relaxed text-slate-700">
       {lesson.concept.paragraphs.map((p) => (
