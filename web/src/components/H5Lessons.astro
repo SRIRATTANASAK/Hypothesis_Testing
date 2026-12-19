@@ -2,7 +2,6 @@
 import { H5_LESSONS } from '../content/lessons/h5';
 import type { Lesson } from '../lib/course';
 import Quiz from './Quiz';
-import FigPaired from './figures/FigPaired.astro';
 import H5SlideVisual from './figures/H5SlideVisual.astro';
 
 interface Props {
@@ -60,7 +59,7 @@ function formatEnTerms(text: string): string {
           {/* 3. Concept */}
           <section id={`${content.id}-concept`} class="rounded-xl border border-slate-200 bg-white p-4">
             <h3 class="text-sm font-bold text-slate-900">3. แนวคิดและหลักการ (Concept)</h3>
-            {content.id === 'h5-1' ? <FigPaired /> : <H5SlideVisual lessonId={content.id} sectionKey="concept" />}
+            <H5SlideVisual lessonId={content.id} sectionKey="concept" />
             <div class="mt-2 space-y-3 text-sm leading-relaxed text-slate-700">
               {content.concept.paragraphs.map((p) => (
                 <p set:html={formatEnTerms(p)} />
