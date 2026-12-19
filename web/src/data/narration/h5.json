@@ -47,15 +47,25 @@
   {
    "index": 4,
    "title": "4. ตัวอย่างข้อมูลสาธิตเพื่อการสอน: ก่อนและหลังอบชุบ 10 ชิ้น (mm)",
-   "displayScriptTh": "จากข้อมูลสาธิต 10 คู่ คำนวณผลต่างรายคู่ (after − before) ได้ค่าเฉลี่ย d̄ = -0.0880 mm และ SD ของผลต่าง = 0.0114 mm คำนวณค่าสถิติได้ t = -24.5118, df = 9, p น้อยกว่า 0.000001 (≈ 0.0000000015) และ CI95 = [-0.0961, -0.0799] mm เครื่องหมายลบของ d̄ (-0.0880 mm) แสดงว่าหลังอบชุบชิ้นงานสั้นลง และเนื่องจาก CI95 ไม่รวม 0 จึงมีหลักฐานว่าค่าเฉลี่ยหลังอบชุบต่างจากก่อนอบชุบ บทนี้ไม่มีตัวจำลองโต้ตอบ คำนวณจากตารางข้อมูลสาธิตด้านบน จากนั้นไปต่อที่หน้า “แบบฝึกหัด (Exercise)” กัน",
-   "ttsCleanTh": "จากข้อมูลสาธิต สิบ คู่ คำนวณผลต่างรายคู่ (อาฟเตอร์ ลบ บีฟอร์) ได้ค่าเฉลี่ย ดีบาร์ เท่ากับ ศูนย์ จุด ศูนย์ แปด แปด ศูนย์ มิลลิเมตร และ เอสดี ของผลต่าง เท่ากับ ศูนย์ จุด ศูนย์ หนึ่ง หนึ่ง สี่ มิลลิเมตร คำนวณค่าสถิติได้ ที เท่ากับ ยี่สิบสี่ จุด ห้า หนึ่ง หนึ่ง แปด, ดีเอฟ เท่ากับ เก้า, พี น้อยกว่า ศูนย์ จุด ศูนย์ ศูนย์ ศูนย์ ศูนย์ ศูนย์ หนึ่ง ( ประมาณ ศูนย์ จุด ศูนย์ ศูนย์ ศูนย์ ศูนย์ ศูนย์ ศูนย์ ศูนย์ ศูนย์ หนึ่ง ห้า) และ ซี ไอเก้าสิบห้า เท่ากับ ศูนย์ จุด ศูนย์ เก้า หก หนึ่ง, ศูนย์ จุด ศูนย์ เจ็ด เก้า เก้า มิลลิเมตร เครื่องหมายลบของ ดีบาร์ ( ศูนย์ จุด ศูนย์ แปด แปด ศูนย์ มิลลิเมตร) แสดงว่าหลังอบชุบชิ้นงานสั้นลง และเนื่องจาก ซี ไอเก้าสิบห้า ไม่รวม ศูนย์ จึงมีหลักฐานว่าค่าเฉลี่ยหลังอบชุบต่างจากก่อนอบชุบ บทนี้ไม่มีตัวจำลองโต้ตอบ คำนวณจากตารางข้อมูลสาธิตด้านบน จากนั้นไปต่อที่หน้า “แบบฝึกหัด (เอกเซอร์ไซส์)” กัน",
-   "seconds": 39,
+   "displayScriptTh": "จากข้อมูลสาธิต 10 คู่ คำนวณผลต่างรายคู่ (after − before) ได้ค่าเฉลี่ย d̄ = -0.0880 mm และ SD ของผลต่าง = 0.0114 mm คำนวณค่าสถิติได้ t = -24.5118, df = 9, p น้อยกว่า 0.000001 (≈ 0.0000000015) และ CI95 = [-0.0961, -0.0799] mm เครื่องหมายลบของ d̄ (-0.0880 mm) แสดงว่าหลังอบชุบชิ้นงานสั้นลง และเนื่องจาก CI95 ไม่รวม 0 จึงมีหลักฐานว่าค่าเฉลี่ยหลังอบชุบต่างจากก่อนอบชุบ จากนั้นไปต่อที่หน้า “ตัวจำลองโต้ตอบ (S12)” กัน",
+   "ttsCleanTh": "จากข้อมูลสาธิต สิบ คู่ คำนวณผลต่างรายคู่ (อาฟเตอร์ ลบ บีฟอร์) ได้ค่าเฉลี่ย ดีบาร์ เท่ากับ ศูนย์ จุด ศูนย์ แปด แปด ศูนย์ มิลลิเมตร และ เอสดี ของผลต่าง เท่ากับ ศูนย์ จุด ศูนย์ หนึ่ง หนึ่ง สี่ มิลลิเมตร คำนวณค่าสถิติได้ ที เท่ากับ ยี่สิบสี่ จุด ห้า หนึ่ง หนึ่ง แปด, ดีเอฟ เท่ากับ เก้า, พี น้อยกว่า ศูนย์ จุด ศูนย์ ศูนย์ ศูนย์ ศูนย์ ศูนย์ หนึ่ง ( ประมาณ ศูนย์ จุด ศูนย์ ศูนย์ ศูนย์ ศูนย์ ศูนย์ ศูนย์ ศูนย์ ศูนย์ หนึ่ง ห้า) และ ซี ไอเก้าสิบห้า เท่ากับ ศูนย์ จุด ศูนย์ เก้า หก หนึ่ง, ศูนย์ จุด ศูนย์ เจ็ด เก้า เก้า มิลลิเมตร เครื่องหมายลบของ ดีบาร์ ( ศูนย์ จุด ศูนย์ แปด แปด ศูนย์ มิลลิเมตร) แสดงว่าหลังอบชุบชิ้นงานสั้นลง และเนื่องจาก ซี ไอเก้าสิบห้า ไม่รวม ศูนย์ จึงมีหลักฐานว่าค่าเฉลี่ยหลังอบชุบต่างจากก่อนอบชุบ จากนั้นไปต่อที่หน้า “ตัวจำลองโต้ตอบ (เอสสิบสอง)” กัน",
+   "seconds": 34,
    "audioId": "AUD-H5-05",
    "audioFile": "/audio/h5/AUD-H5-05.mp3",
-   "enReference": "From 10 pairs in the demo dataset, the paired differences (after minus before) give mean d-bar = -0.0880 mm and SD of differences = 0.0114 mm. The test gives t = -24.5118, df = 9, p less than 0.000001 (about 0.0000000015), and 95% CI = [-0.0961, -0.0799] mm. The negative sign of d-bar (-0.0880 mm) shows that the parts became shorter after heat treatment, and since the 95% CI does not include 0, there is evidence that the mean after heat treatment differs from before. This lesson has no interactive simulator; calculations are based on the demo data table above. Next, let us go to Exercise."
+   "enReference": "From 10 pairs in the demo dataset, the paired differences (after minus before) give mean d-bar = -0.0880 mm and SD of differences = 0.0114 mm. The test gives t = -24.5118, df = 9, p less than 0.000001 (about 0.0000000015), and 95% CI = [-0.0961, -0.0799] mm. The negative sign of d-bar (-0.0880 mm) shows that the parts became shorter after heat treatment, and since the 95% CI does not include 0, there is evidence that the mean after heat treatment differs from before. Next, let us go to the Interactive Simulator."
   },
   {
    "index": 5,
+   "title": "5. ตัวจำลองโต้ตอบ (S12)",
+   "displayScriptTh": "ตัวจำลองโต้ตอบ S12: Before–After Connector เส้นแต่ละเส้นเชื่อมชิ้นงานชิ้นเดิม จากค่าก่อนอบชุบไปยังค่าหลังอบชุบ ลองสังเกตว่าเส้นลาดลงไปทางเดียวกันเกือบทุกเส้น แล้วดูผลต่างเฉลี่ย ค่า t ค่า df และค่า p ที่ได้จากผลต่างรายคู่ จากนั้นไปต่อที่หน้า “แบบฝึกหัด (Exercise)” กัน",
+   "ttsCleanTh": "ตัวจำลองโต้ตอบ เอสสิบสอง: บีฟอร์ แอฟเตอร์ คอนเน็กเตอร์ เส้นแต่ละเส้นเชื่อมชิ้นงานชิ้นเดิม จากค่าก่อนอบชุบไปยังค่าหลังอบชุบ ลองสังเกตว่าเส้นลาดลงไปทางเดียวกันเกือบทุกเส้น แล้วดูผลต่างเฉลี่ย ค่า ที ค่า ดีเอฟ และค่า พี ที่ได้จากผลต่างรายคู่ จากนั้นไปต่อที่หน้า “แบบฝึกหัด (เอกเซอร์ไซส์)” กัน",
+   "seconds": 23,
+   "audioId": "AUD-H5-16",
+   "audioFile": "/audio/h5/AUD-H5-16.mp3",
+   "enReference": "Simulator S12, the Before-After Connector. Each line joins the same part from its value before heat treatment to its value after. Notice that almost every line slopes down in the same direction, then read the mean difference, t, df, and p from the paired differences. Next, let us go to Exercise."
+  },
+  {
+   "index": 6,
    "title": "6. แบบฝึกหัด (Exercise)",
    "displayScriptTh": "ถึงเวลาลงมือทำแบบฝึกหัดกัน ระดับ 1 มีแนวทาง (Guided) จากตัวอย่างข้างต้น ค่า d̄ = -0.0880 mm และ CI95 = [-0.0961, -0.0799] mm เครื่องหมายลบหมายความว่าอย่างไร และทำไม df จึงเท่ากับ 9? (แนวคำตอบ: หลังอบชุบชิ้นงานสั้นลง และ df = n − 1 โดย n = 10 คู่) ระดับ 2 ทำเอง (Independent) หากโรงงานวัดชิ้นงานก่อนและหลังล้างผิวโดยไม่มีกลุ่มควบคุม แต่ระหว่างวันอุณหภูมิห้องวัดเปลี่ยนไป 5°C เราสามารถสรุปได้ทันทีหรือไม่ว่าน้ำยาล้างผิวทำให้ขนาดชิ้นงานเปลี่ยน? อธิบายเหตุผล",
    "ttsCleanTh": "ถึงเวลาลงมือทำแบบฝึกหัดกัน ระดับ หนึ่ง มีแนวทาง (ไกเด็ด) จากตัวอย่างข้างต้น ค่า ดีบาร์ เท่ากับ ศูนย์ จุด ศูนย์ แปด แปด ศูนย์ มิลลิเมตร และ ซี ไอเก้าสิบห้า เท่ากับ ศูนย์ จุด ศูนย์ เก้า หก หนึ่ง, ศูนย์ จุด ศูนย์ เจ็ด เก้า เก้า มิลลิเมตร เครื่องหมายลบหมายความว่าอย่างไร และทำไม ดีเอฟ จึงเท่ากับ เก้า? (แนวคำตอบ: หลังอบชุบชิ้นงานสั้นลง และ ดีเอฟ เท่ากับ เอ็น ลบ หนึ่ง โดย เอ็น เท่ากับ สิบ คู่) ระดับ สอง ทำเอง (อินดิเพนเดนต์) หากโรงงานวัดชิ้นงานก่อนและหลังล้างผิวโดยไม่มีกลุ่มควบคุม แต่ระหว่างวันอุณหภูมิห้องวัดเปลี่ยนไป ห้า องศาเซลเซียส เราสามารถสรุปได้ทันทีหรือไม่ว่าน้ำยาล้างผิวทำให้ขนาดชิ้นงานเปลี่ยน? อธิบายเหตุผล",
@@ -65,7 +75,7 @@
    "enReference": "Time for an exercise. Level 1, guided: in the example above, d-bar is -0.0880 mm and the 95% CI is [-0.0961, -0.0799] mm. What does the negative sign mean, and why is df 9? Suggested answer: the parts got shorter after heat treatment, and df = n - 1, where n is 10 pairs. Level 2, on your own: if a factory measures parts before and after surface cleaning without a control group, but the measurement room temperature changes by 5°C during the day, can we immediately conclude that the cleaning solution caused the part size to change? Explain your reasoning."
   },
   {
-   "index": 6,
+   "index": 7,
    "title": "7. แบบทดสอบท้ายบท (Quiz)",
    "displayScriptTh": "ทดสอบความเข้าใจเรื่อง Paired t — เปรียบเทียบแบบจับคู่ สั้น ๆ อ่านโจทย์ให้ดีว่าถามนิยาม การคำนวณ หรือการตีความ แล้วค่อยเลือกคำตอบ",
    "ttsCleanTh": "ทดสอบความเข้าใจเรื่อง แพร์ด ที เปรียบเทียบแบบจับคู่ สั้น ๆ อ่านโจทย์ให้ดีว่าถามนิยาม การคำนวณ หรือการตีความ แล้วค่อยเลือกคำตอบ",
@@ -75,7 +85,7 @@
    "enReference": "Quick knowledge check on the Paired t-test, comparing matched pairs. Read each question carefully to see whether it asks for a definition, a calculation, or an interpretation, then choose your answer."
   },
   {
-   "index": 7,
+   "index": 8,
    "title": "8. สรุปสาระสำคัญ (Summary)",
    "displayScriptTh": "สรุปสั้น ๆ สาระสำคัญ Paired t-test วิเคราะห์ผลต่างรายคู่ (after − before) จาก 10 คู่ ได้ d̄ = -0.0880 mm, t = -24.5118, df = 9, CI95 = [-0.0961, -0.0799] mm df = n − 1 โดย n คือจำนวนคู่ และข้อสมมติความใกล้เคียงปกติอยู่ที่ผลต่างรายคู่ (n=10 ดู dot plot ) ต้องมีเหตุผลเชิงกายภาพของการจับคู่ก่อนเก็บข้อมูล และระวังปัจจัยแทรกซ้อนหากไม่มีกลุ่มควบคุม ผลต่าง 0.088 mm ชัดทางสถิติ แต่จะสำคัญต่องานหรือไม่ ต้องเทียบกับเกณฑ์ที่ตกลงไว้ก่อนเก็บข้อมูล ถ้าพร้อมแล้วไปต่อที่หน้า “เคสจริง 3 แบบ + โทษของการไม่จับคู่” กัน",
    "ttsCleanTh": "สรุปสั้น ๆ สาระสำคัญ แพร์ด ทีเทสต์ วิเคราะห์ผลต่างรายคู่ (อาฟเตอร์ ลบ บีฟอร์) จาก สิบ คู่ ได้ ดีบาร์ เท่ากับ ศูนย์ จุด ศูนย์ แปด แปด ศูนย์ มิลลิเมตร, ที เท่ากับ ยี่สิบสี่ จุด ห้า หนึ่ง หนึ่ง แปด, ดีเอฟ เท่ากับ เก้า, ซี ไอเก้าสิบห้า เท่ากับ ศูนย์ จุด ศูนย์ เก้า หก หนึ่ง, ศูนย์ จุด ศูนย์ เจ็ด เก้า เก้า มิลลิเมตร ดีเอฟ เท่ากับ เอ็น ลบ หนึ่ง โดย เอ็น คือจำนวนคู่ และข้อสมมติความใกล้เคียงปกติอยู่ที่ผลต่างรายคู่ (เอ็น เท่ากับ สิบ ดู ดอต พลอต ) ต้องมีเหตุผลเชิงกายภาพของการจับคู่ก่อนเก็บข้อมูล และระวังปัจจัยแทรกซ้อนหากไม่มีกลุ่มควบคุม ผลต่าง ศูนย์ จุด ศูนย์ แปด แปด มิลลิเมตร ชัดทางสถิติ แต่จะสำคัญต่องานหรือไม่ ต้องเทียบกับเกณฑ์ที่ตกลงไว้ก่อนเก็บข้อมูล ถ้าพร้อมแล้วไปต่อที่หน้า “เคสจริง สาม แบบ บวก โทษของการไม่จับคู่” กัน",
@@ -85,7 +95,7 @@
    "enReference": "Quick summary of key points: Paired t-test analyzes paired differences (after minus before) from 10 pairs, giving d-bar = -0.0880 mm, t = -24.5118, df = 9, 95% CI = [-0.0961, -0.0799] mm. Here df = n - 1 where n is the number of pairs, and the approximate normality assumption applies to the paired differences (for n = 10, check a dot plot). There must be a physical reason for pairing before data collection, and watch out for confounding factors if there is no control group. A difference of 0.088 mm is statistically clear, but whether it matters practically depends on comparing it against criteria agreed upon before data collection. When ready, let us go to 3 Real Cases + Penalty of Not Pairing."
   },
   {
-   "index": 8,
+   "index": 9,
    "title": "5.2 — เคสจริง 3 แบบ + โทษของการไม่จับคู่",
    "displayScriptTh": "ถ้าเรามีข้อมูลสาธิตแบบจับคู่ 10 ชิ้น แต่เผลอนำไปวิเคราะห์แบบ 2 กลุ่มอิสระ ( Welch ) ผลลัพธ์จากข้อมูลสาธิตจะเปลี่ยนจาก p น้อยมากเป็น 0.3775 ได้อย่างไร? จากนั้นไปต่อที่หน้า “วัตถุประสงค์การเรียนรู้” กัน",
    "ttsCleanTh": "ถ้าเรามีข้อมูลสาธิตแบบจับคู่ สิบ ชิ้น แต่เผลอนำไปวิเคราะห์แบบ สอง กลุ่มอิสระ ( เวลช์ ) ผลลัพธ์จากข้อมูลสาธิตจะเปลี่ยนจาก พี น้อยมากเป็น ศูนย์ จุด สาม เจ็ด เจ็ด ห้า ได้อย่างไร? จากนั้นไปต่อที่หน้า “วัตถุประสงค์การเรียนรู้” กัน",
@@ -95,7 +105,7 @@
    "enReference": "If we have a paired demo dataset of 10 parts, but mistakenly analyze it as 2 independent groups (Welch), how does the result from the demo data change from a very small p to 0.3775? Next, let us go to Learning Objectives."
   },
   {
-   "index": 9,
+   "index": 10,
    "title": "2. วัตถุประสงค์การเรียนรู้",
    "displayScriptTh": "ระบุเคสโรงงานที่ใช้การออกแบบแบบจับคู่ได้ถูกต้อง 3 รูปแบบ (ชิ้นเดิมก่อน/หลัง, 2 เครื่องวัดบนชิ้นชุดเดียวกัน, 2 พนักงานวัดชิ้นชุดเดียวกัน) อธิบายได้ว่าเหตุใดการไม่จับคู่จึงทำให้กำลังทดสอบลดลงในข้อมูลที่มีสหสัมพันธ์สูง และเหตุใด Welch จึงใช้ไม่ได้กับดีไซน์นี้ เข้าใจข้อเสียของการจับคู่ผิดคู่ (เสีย df โดยเปล่าประโยชน์) และความจำเป็นในการสุ่ม/ถ่วงดุลลำดับการวัด จากนั้นไปต่อที่หน้า “แนวคิดและหลักการ (Concept)” กัน",
    "ttsCleanTh": "ระบุเคสโรงงานที่ใช้การออกแบบแบบจับคู่ได้ถูกต้อง สาม รูปแบบ (ชิ้นเดิมก่อน หรือ หลัง, สอง เครื่องวัดบนชิ้นชุดเดียวกัน, สอง พนักงานวัดชิ้นชุดเดียวกัน) อธิบายได้ว่าเหตุใดการไม่จับคู่จึงทำให้กำลังทดสอบลดลงในข้อมูลที่มีสหสัมพันธ์สูง และเหตุใด เวลช์ จึงใช้ไม่ได้กับดีไซน์นี้ เข้าใจข้อเสียของการจับคู่ผิดคู่ (เสีย ดีเอฟ โดยเปล่าประโยชน์) และความจำเป็นในการสุ่ม หรือ ถ่วงดุลลำดับการวัด จากนั้นไปต่อที่หน้า “แนวคิดและหลักการ (คอนเซปต์)” กัน",
@@ -105,7 +115,7 @@
    "enReference": "Identify 3 factory cases that properly use a paired design: same part before/after, 2 gauges on the same set of parts, and 2 operators measuring the same set of parts. Explain why failing to pair reduces test power in highly correlated data, and why Welch does not apply to this design. Understand the penalty of mismatching pairs (wasting df) and the need to randomize or counterbalance measurement order. Next, let us go to Concept."
   },
   {
-   "index": 10,
+   "index": 11,
    "title": "3. แนวคิดและหลักการ (Concept)",
    "displayScriptTh": "เคสจริง 3 แบบที่เหมาะสมกับการวิเคราะห์แบบจับคู่ในโรงงาน ได้แก่ (ก) ชิ้นงานเดิมก่อนและหลังอบชุบ (ข้อมูลบทนี้), (ข) เครื่องวัด 2 ตัววัด \"ชิ้นงานชุดเดียวกัน\" เพื่อตัดความผันผวนระหว่างชิ้นงานออกก่อนดูความเอนเอียง (bias) ของเครื่องวัด และ (ค) พนักงาน 2 คนวัด \"ชิ้นงานชุดเดียวกัน (คู่ = ชิ้นเดียวกัน)\" พร้อมสุ่มลำดับการวัดเพื่อไม่ให้ความจำหรือความเหนื่อยล้ามาทำให้ผลเอียง โทษของการไม่จับคู่: หากนำข้อมูลสาธิตชุดเดียวกันนี้ไปวิเคราะห์แบบ 2 กลุ่มอิสระ ( Welch ) จะได้ t = -0.9049, df = 17.9767, p = 0.3775 ข้อมูลชุดนี้ยังไม่พอจะปฏิเสธ H0 ในการวิเคราะห์แบบนี้ (ไม่ได้แปลว่าไม่มีความต่าง) ทั้งนี้ มี 2 ประเด็นที่แยกจากกัน: (1) กำลังทดสอบลดลงเพราะความผันผวนระหว่างชิ้นงานปนเข้ามาใน SE และ (2) Welch ไม่เหมาะกับดีไซน์นี้ตั้งแต่ต้นเพราะคู่ข้อมูลไม่เป็นอิสระต่อกัน (เป็นเหตุผลด้านความถูกต้องของวิธี แยกจากเรื่องกำลังทดสอบ) ในชุดข้อมูลสาธิตนี้ ค่าก่อนและหลังอบชุบสัมพันธ์กันสูงมาก (r ≈ 0.999) จึงเห็นความต่างระหว่างสองวิธีชัดเจน หากความสัมพันธ์ต่ำลง ผลต่างระหว่างวิธีจับคู่กับไม่จับคู่จะเล็กลง นอกจากนี้หากจับคู่ผิดคู่โดยไม่มีเหตุผลเชิงกายภาพ จะเสียองศาอิสระไปฟรีๆ (เหลือ df = 9 แทนที่จะเป็น 18) และหากมีผลกระทบจากลำดับหรือ carry-over ต้องถ่วงดุลลำดับการวัดเสมอ จากนั้นไปต่อที่หน้า “ตารางเปรียบเทียบ Paired vs ไม่จับคู่ (Welch) บนข้อมูลสาธิต 10 คู่” กัน",
    "ttsCleanTh": "เคสจริง สาม แบบที่เหมาะสมกับการวิเคราะห์แบบจับคู่ในโรงงาน ได้แก่ (ก) ชิ้นงานเดิมก่อนและหลังอบชุบ (ข้อมูลบทนี้), (ข) เครื่องวัด สอง ตัววัด \"ชิ้นงานชุดเดียวกัน\" เพื่อตัดความผันผวนระหว่างชิ้นงานออกก่อนดูความเอนเอียง (ไบแอส) ของเครื่องวัด และ (ค) พนักงาน สอง คนวัด \"ชิ้นงานชุดเดียวกัน (คู่ เท่ากับ ชิ้นเดียวกัน)\" พร้อมสุ่มลำดับการวัดเพื่อไม่ให้ความจำหรือความเหนื่อยล้ามาทำให้ผลเอียง โทษของการไม่จับคู่: หากนำข้อมูลสาธิตชุดเดียวกันนี้ไปวิเคราะห์แบบ สอง กลุ่มอิสระ ( เวลช์ ) จะได้ ที เท่ากับ ศูนย์ จุด เก้า ศูนย์ สี่ เก้า, ดีเอฟ เท่ากับ สิบเจ็ด จุด เก้า เจ็ด หก เจ็ด, พี เท่ากับ ศูนย์ จุด สาม เจ็ด เจ็ด ห้า ข้อมูลชุดนี้ยังไม่พอจะปฏิเสธ เอชศูนย์ ในการวิเคราะห์แบบนี้ (ไม่ได้แปลว่าไม่มีความต่าง) ทั้งนี้ มี สอง ประเด็นที่แยกจากกัน: (หนึ่ง) กำลังทดสอบลดลงเพราะความผันผวนระหว่างชิ้นงานปนเข้ามาใน เอส อี และ (สอง) เวลช์ ไม่เหมาะกับดีไซน์นี้ตั้งแต่ต้นเพราะคู่ข้อมูลไม่เป็นอิสระต่อกัน (เป็นเหตุผลด้านความถูกต้องของวิธี แยกจากเรื่องกำลังทดสอบ) ในชุดข้อมูลสาธิตนี้ ค่าก่อนและหลังอบชุบสัมพันธ์กันสูงมาก (อาร์ ประมาณ ศูนย์ จุด เก้า เก้า เก้า) จึงเห็นความต่างระหว่างสองวิธีชัดเจน หากความสัมพันธ์ต่ำลง ผลต่างระหว่างวิธีจับคู่กับไม่จับคู่จะเล็กลง นอกจากนี้หากจับคู่ผิดคู่โดยไม่มีเหตุผลเชิงกายภาพ จะเสียองศาอิสระไปฟรีๆ (เหลือ ดีเอฟ เท่ากับ เก้า แทนที่จะเป็น สิบแปด) และหากมีผลกระทบจากลำดับหรือ แคร์รีโอเวอร์ ต้องถ่วงดุลลำดับการวัดเสมอ จากนั้นไปต่อที่หน้า “ตารางเปรียบเทียบ แพร์ด เทียบกับ ไม่จับคู่ (เวลช์) บนข้อมูลสาธิต สิบ คู่” กัน",
@@ -115,17 +125,27 @@
    "enReference": "Three real factory cases suited for paired analysis are: (a) the same parts before and after heat treatment (this lesson's data), (b) 2 gauges measuring the same set of parts to remove part-to-part variation before checking gauge bias, and (c) 2 operators measuring the same set of parts (pair = same part) with randomized measurement order so memory or fatigue does not bias the result. Penalty of not pairing: if this same demo dataset is analyzed as 2 independent groups (Welch), we get t = -0.9049, df = 17.9767, p = 0.3775. This dataset is not enough to reject H0 under this analysis (which does not mean there is no difference). There are 2 separate issues here: (1) test power drops because part-to-part variation enters SE, and (2) Welch is invalid for this design from the start because the paired data are not independent (a method-validity issue separate from power). In this demo dataset, before and after values are very highly correlated (r ≈ 0.999), so the difference between the two methods is clear; if correlation were lower, the difference between paired and unpaired would be smaller. Also, mismatching pairs without a physical reason wastes degrees of freedom (leaving df = 9 instead of 18), and if order or carry-over effects exist, always counterbalance measurement order. Next, let us go to Paired vs Unpaired (Welch) Comparison Table on 10-Pair Demo Data."
   },
   {
-   "index": 11,
+   "index": 12,
    "title": "4. ตารางเปรียบเทียบ Paired vs ไม่จับคู่ (Welch) บนข้อมูลสาธิต 10 คู่",
-   "displayScriptTh": "วิธี Paired (ถูกต้องตามดีไซน์): t = -24.5118, df = 9, p น้อยกว่า 0.000001 (≈ 0.0000000015), CI95 = [-0.0961, -0.0799] mm วิธีไม่จับคู่ ( Welch ไม่เหมาะกับดีไซน์นี้): t = -0.9049, df = 17.9767, p = 0.3775, CI95 = [-0.2923, 0.1163] mm บทสรุปที่ถูก: ในชุดข้อมูลสาธิตนี้ที่ before/after สัมพันธ์กันสูง การไม่จับคู่ทำให้ความผันผวนระหว่างชิ้นงานปนเข้ามาใน SE จนกำลังทดสอบลดลงและพลาดความต่างที่มีจริง บทนี้ไม่มีตัวจำลองโต้ตอบ เปรียบเทียบผลลัพธ์จากตารางด้านบน จากนั้นไปต่อที่หน้า “แบบฝึกหัด (Exercise)” กัน",
-   "ttsCleanTh": "วิธี แพร์ด (ถูกต้องตามดีไซน์): ที เท่ากับ ยี่สิบสี่ จุด ห้า หนึ่ง หนึ่ง แปด, ดีเอฟ เท่ากับ เก้า, พี น้อยกว่า ศูนย์ จุด ศูนย์ ศูนย์ ศูนย์ ศูนย์ ศูนย์ หนึ่ง ( ประมาณ ศูนย์ จุด ศูนย์ ศูนย์ ศูนย์ ศูนย์ ศูนย์ ศูนย์ ศูนย์ ศูนย์ หนึ่ง ห้า), ซี ไอเก้าสิบห้า เท่ากับ ศูนย์ จุด ศูนย์ เก้า หก หนึ่ง, ศูนย์ จุด ศูนย์ เจ็ด เก้า เก้า มิลลิเมตร วิธีไม่จับคู่ ( เวลช์ ไม่เหมาะกับดีไซน์นี้): ที เท่ากับ ศูนย์ จุด เก้า ศูนย์ สี่ เก้า, ดีเอฟ เท่ากับ สิบเจ็ด จุด เก้า เจ็ด หก เจ็ด, พี เท่ากับ ศูนย์ จุด สาม เจ็ด เจ็ด ห้า, ซี ไอเก้าสิบห้า เท่ากับ ศูนย์ จุด สอง เก้า สอง สาม, ศูนย์ จุด หนึ่ง หนึ่ง หก สาม มิลลิเมตร บทสรุปที่ถูก: ในชุดข้อมูลสาธิตนี้ที่ บีฟอร์ หรือ อาฟเตอร์ สัมพันธ์กันสูง การไม่จับคู่ทำให้ความผันผวนระหว่างชิ้นงานปนเข้ามาใน เอส อี จนกำลังทดสอบลดลงและพลาดความต่างที่มีจริง บทนี้ไม่มีตัวจำลองโต้ตอบ เปรียบเทียบผลลัพธ์จากตารางด้านบน จากนั้นไปต่อที่หน้า “แบบฝึกหัด (เอกเซอร์ไซส์)” กัน",
-   "seconds": 42,
+   "displayScriptTh": "วิธี Paired (ถูกต้องตามดีไซน์): t = -24.5118, df = 9, p น้อยกว่า 0.000001 (≈ 0.0000000015), CI95 = [-0.0961, -0.0799] mm วิธีไม่จับคู่ ( Welch ไม่เหมาะกับดีไซน์นี้): t = -0.9049, df = 17.9767, p = 0.3775, CI95 = [-0.2923, 0.1163] mm บทสรุปที่ถูก: ในชุดข้อมูลสาธิตนี้ที่ before/after สัมพันธ์กันสูง การไม่จับคู่ทำให้ความผันผวนระหว่างชิ้นงานปนเข้ามาใน SE จนกำลังทดสอบลดลงและพลาดความต่างที่มีจริง จากนั้นไปต่อที่หน้า “ตัวจำลองโต้ตอบ (S12)” กัน",
+   "ttsCleanTh": "วิธี แพร์ด (ถูกต้องตามดีไซน์): ที เท่ากับ ยี่สิบสี่ จุด ห้า หนึ่ง หนึ่ง แปด, ดีเอฟ เท่ากับ เก้า, พี น้อยกว่า ศูนย์ จุด ศูนย์ ศูนย์ ศูนย์ ศูนย์ ศูนย์ หนึ่ง ( ประมาณ ศูนย์ จุด ศูนย์ ศูนย์ ศูนย์ ศูนย์ ศูนย์ ศูนย์ ศูนย์ ศูนย์ หนึ่ง ห้า), ซี ไอเก้าสิบห้า เท่ากับ ศูนย์ จุด ศูนย์ เก้า หก หนึ่ง, ศูนย์ จุด ศูนย์ เจ็ด เก้า เก้า มิลลิเมตร วิธีไม่จับคู่ ( เวลช์ ไม่เหมาะกับดีไซน์นี้): ที เท่ากับ ศูนย์ จุด เก้า ศูนย์ สี่ เก้า, ดีเอฟ เท่ากับ สิบเจ็ด จุด เก้า เจ็ด หก เจ็ด, พี เท่ากับ ศูนย์ จุด สาม เจ็ด เจ็ด ห้า, ซี ไอเก้าสิบห้า เท่ากับ ศูนย์ จุด สอง เก้า สอง สาม, ศูนย์ จุด หนึ่ง หนึ่ง หก สาม มิลลิเมตร บทสรุปที่ถูก: ในชุดข้อมูลสาธิตนี้ที่ บีฟอร์ หรือ อาฟเตอร์ สัมพันธ์กันสูง การไม่จับคู่ทำให้ความผันผวนระหว่างชิ้นงานปนเข้ามาใน เอส อี จนกำลังทดสอบลดลงและพลาดความต่างที่มีจริง จากนั้นไปต่อที่หน้า “ตัวจำลองโต้ตอบ (เอสสิบสอง)” กัน",
+   "seconds": 37,
    "audioId": "AUD-H5-12",
    "audioFile": "/audio/h5/AUD-H5-12.mp3",
-   "enReference": "Paired method (correct for this design): t = -24.5118, df = 9, p less than 0.000001 (about 0.0000000015), 95% CI = [-0.0961, -0.0799] mm. Unpaired method (Welch is unsuitable for this design): t = -0.9049, df = 17.9767, p = 0.3775, 95% CI = [-0.2923, 0.1163] mm. Correct conclusion: in this demo dataset where before and after are highly correlated, failing to pair lets part-to-part variation enter SE, reducing test power and missing a real difference. This lesson has no interactive simulator; compare the results from the table above. Next, let us go to Exercise."
+   "enReference": "Paired method (correct for this design): t = -24.5118, df = 9, p less than 0.000001 (about 0.0000000015), 95% CI = [-0.0961, -0.0799] mm. Unpaired method (Welch is unsuitable for this design): t = -0.9049, df = 17.9767, p = 0.3775, 95% CI = [-0.2923, 0.1163] mm. Correct conclusion: in this demo dataset where before and after are highly correlated, failing to pair lets part-to-part variation enter SE, reducing test power and missing a real difference. Next, let us go to the Interactive Simulator."
   },
   {
-   "index": 12,
+   "index": 13,
+   "title": "5. ตัวจำลองโต้ตอบ (S12)",
+   "displayScriptTh": "ตัวจำลองโต้ตอบ S12: Before–After Connector หน้านี้มีปุ่มสลับเป็นแบบไม่จับคู่ ลองกดแล้วดูว่าเส้นเชื่อมหายไป ความผันผวนระหว่างชิ้นงานปนเข้ามา ทำให้ค่า t ลดลงและค่า p แย่ลงมากเมื่อเทียบกับวิธี Paired จากนั้นไปต่อที่หน้า “แบบฝึกหัด (Exercise)” กัน",
+   "ttsCleanTh": "ตัวจำลองโต้ตอบ เอสสิบสอง: บีฟอร์ แอฟเตอร์ คอนเน็กเตอร์ หน้านี้มีปุ่มสลับเป็นแบบไม่จับคู่ ลองกดแล้วดูว่าเส้นเชื่อมหายไป ความผันผวนระหว่างชิ้นงานปนเข้ามา ทำให้ค่า ที ลดลงและค่า พี แย่ลงมากเมื่อเทียบกับวิธี แพร์ด จากนั้นไปต่อที่หน้า “แบบฝึกหัด (เอกเซอร์ไซส์)” กัน",
+   "seconds": 22,
+   "audioId": "AUD-H5-17",
+   "audioFile": "/audio/h5/AUD-H5-17.mp3",
+   "enReference": "Simulator S12, the Before-After Connector. This page has a button to switch to the unpaired method. Press it and watch the connecting lines disappear: part-to-part variation enters the comparison, so t drops and p becomes much worse than with the paired method. Next, let us go to Exercise."
+  },
+  {
+   "index": 14,
    "title": "6. แบบฝึกหัด (Exercise)",
    "displayScriptTh": "ถึงเวลาลงมือทำแบบฝึกหัดกัน ระดับ 1 มีแนวทาง (Guided) จากตารางเปรียบเทียบข้อมูลสาธิต เหตุใดวิธี Welch จึงได้ p = 0.3775 ทั้งที่ทุกชิ้นงานหดตัวลงสม่ำเสมอ? (แนวคำตอบ: เพราะความผันผวนระหว่างชิ้นงานปนอยู่ใน SE และข้อมูลสาธิตก่อน/หลังสัมพันธ์กันสูงมาก r ≈ 0.999) ระดับ 2 ทำเอง (Independent) หากเราจับคู่ชิ้นงานที่ไม่ได้มีความเชื่อมโยงกันจริง (จับคู่เทียม) จะเกิดผลเสียอย่างไรต่อค่า df และกำลังทดสอบ?",
    "ttsCleanTh": "ถึงเวลาลงมือทำแบบฝึกหัดกัน ระดับ หนึ่ง มีแนวทาง (ไกเด็ด) จากตารางเปรียบเทียบข้อมูลสาธิต เหตุใดวิธี เวลช์ จึงได้ พี เท่ากับ ศูนย์ จุด สาม เจ็ด เจ็ด ห้า ทั้งที่ทุกชิ้นงานหดตัวลงสม่ำเสมอ? (แนวคำตอบ: เพราะความผันผวนระหว่างชิ้นงานปนอยู่ใน เอส อี และข้อมูลสาธิตก่อน หรือ หลังสัมพันธ์กันสูงมาก อาร์ ประมาณ ศูนย์ จุด เก้า เก้า เก้า) ระดับ สอง ทำเอง (อินดิเพนเดนต์) หากเราจับคู่ชิ้นงานที่ไม่ได้มีความเชื่อมโยงกันจริง (จับคู่เทียม) จะเกิดผลเสียอย่างไรต่อค่า ดีเอฟ และกำลังทดสอบ?",
@@ -135,7 +155,7 @@
    "enReference": "Time for an exercise. Level 1, guided: from the demo data comparison table, why did Welch give p = 0.3775 even though every part shrank consistently? (Suggested answer: because part-to-part variation is mixed into SE and the before/after demo data are very highly correlated, r ≈ 0.999.) Level 2, on your own: if we pair parts that have no real connection (spurious pairing), what negative effects does this have on df and test power?"
   },
   {
-   "index": 13,
+   "index": 15,
    "title": "7. แบบทดสอบท้ายบท (Quiz)",
    "displayScriptTh": "ทดสอบความเข้าใจเรื่อง Paired t — เปรียบเทียบแบบจับคู่ สั้น ๆ อ่านโจทย์ให้ดีว่าถามนิยาม การคำนวณ หรือการตีความ แล้วค่อยเลือกคำตอบ",
    "ttsCleanTh": "ทดสอบความเข้าใจเรื่อง แพร์ด ที เปรียบเทียบแบบจับคู่ สั้น ๆ อ่านโจทย์ให้ดีว่าถามนิยาม การคำนวณ หรือการตีความ แล้วค่อยเลือกคำตอบ",
@@ -145,7 +165,7 @@
    "enReference": "Quick knowledge check on Paired t — comparing matched pairs. Read each question carefully to see whether it asks for a definition, a calculation, or an interpretation, then choose your answer."
   },
   {
-   "index": 14,
+   "index": 16,
    "title": "8. สรุปสาระสำคัญ (Summary)",
    "displayScriptTh": "สรุปสั้น ๆ สาระสำคัญ เคสจับคู่ที่ถูกต้อง: ชิ้นเดิมก่อน/หลัง, 2 เครื่องวัดบนชิ้นชุดเดียวกัน, และ 2 พนักงานวัดชิ้นชุดเดียวกันโดยสุ่มลำดับ ในชุดข้อมูลสาธิตนี้ที่ before/after สัมพันธ์กันสูง (r ≈ 0.999) การไม่จับคู่ให้ Welch t = -0.9049, df = 17.9767, p = 0.3775 พลาดความต่างที่มีจริงและผิดดีไซน์เพราะขาดความเป็นอิสระ อย่าจับคู่เทียมเพราะเสีย df ฟรีๆ และต้องถ่วงดุลลำดับการวัดเมื่อมีโอกาสเกิด carry-over",
    "ttsCleanTh": "สรุปสั้น ๆ สาระสำคัญ เคสจับคู่ที่ถูกต้อง: ชิ้นเดิมก่อน หรือ หลัง, สอง เครื่องวัดบนชิ้นชุดเดียวกัน, และ สอง พนักงานวัดชิ้นชุดเดียวกันโดยสุ่มลำดับ ในชุดข้อมูลสาธิตนี้ที่ บีฟอร์ หรือ อาฟเตอร์ สัมพันธ์กันสูง (อาร์ ประมาณ ศูนย์ จุด เก้า เก้า เก้า) การไม่จับคู่ให้ เวลช์ ที เท่ากับ ศูนย์ จุด เก้า ศูนย์ สี่ เก้า, ดีเอฟ เท่ากับ สิบเจ็ด จุด เก้า เจ็ด หก เจ็ด, พี เท่ากับ ศูนย์ จุด สาม เจ็ด เจ็ด ห้า พลาดความต่างที่มีจริงและผิดดีไซน์เพราะขาดความเป็นอิสระ อย่าจับคู่เทียมเพราะเสีย ดีเอฟ ฟรีๆ และต้องถ่วงดุลลำดับการวัดเมื่อมีโอกาสเกิด แคร์รีโอเวอร์",

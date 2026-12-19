@@ -18,7 +18,7 @@ describe('lessons/h5.ts — Round 2 full content, quiz & guards', () => {
       expect(l.concept.formulas.length).toBeGreaterThan(0);
       expect(l.example.title.trim().length).toBeGreaterThan(0);
       expect(l.example.steps.length).toBeGreaterThan(0);
-      expect(l.sim.id).toBe('');
+      expect(l.sim.id).toBe('S12');
       expect(l.sim.note.trim().length).toBeGreaterThan(0);
       expect(l.exercise.guided.trim().length).toBeGreaterThan(0);
       expect(l.exercise.independent.trim().length).toBeGreaterThan(0);
@@ -56,7 +56,6 @@ describe('lessons/h5.ts — Round 2 full content, quiz & guards', () => {
       'mann-whitney',
       'จับคู่ดีกว่าเสมอ',
       'ผิดเสมอ',
-      's12',
     ];
     const allText = JSON.stringify(H5_LESSONS).toLowerCase();
     for (const term of forbidden) {

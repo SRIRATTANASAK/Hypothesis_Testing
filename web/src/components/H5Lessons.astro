@@ -2,6 +2,7 @@
 import { H5_LESSONS } from '../content/lessons/h5';
 import type { Lesson } from '../lib/course';
 import Quiz from './Quiz';
+import SimBeforeAfter from './SimBeforeAfter';
 import H5SlideVisual from './figures/H5SlideVisual.astro';
 
 interface Props {
@@ -83,8 +84,13 @@ function formatEnTerms(text: string): string {
             </ol>
             </section>
 
-          {/* 5. Note (no sim) */}
-          <p class="rounded-xl border border-slate-200 bg-white px-4 py-3 text-sm text-slate-600" set:html={formatEnTerms(content.sim.note)} />
+          {/* 5. Sim */}
+          <section id={`${content.id}-sim`} class="rounded-xl border border-slate-200 bg-white p-4">
+            <h3 class="text-sm font-bold text-slate-900">5. ตัวจำลองโต้ตอบ ({content.sim.id})</h3>
+            <div class="mt-2">
+              <SimBeforeAfter client:load allowUnpair={content.id === 'h5-2'} />
+            </div>
+          </section>
 
           {/* 6. Exercise */}
           <section id={`${content.id}-exercise`} class="rounded-xl border border-slate-200 bg-white p-4">

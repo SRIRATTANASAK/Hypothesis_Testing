@@ -17,7 +17,7 @@ export interface H5LessonContent {
     steps: string[];
   };
   sim: {
-    id: '';
+    id: 'S12';
     note: string;
   };
   exercise: {
@@ -105,8 +105,8 @@ export const H5_LESSONS: Record<'h5-1' | 'h5-2', H5LessonContent> = {
       ],
     },
     sim: {
-      id: '',
-      note: 'บทนี้ไม่มีตัวจำลองโต้ตอบ — คำนวณจากตารางข้อมูลสาธิตด้านบน',
+      id: 'S12',
+      note: 'ตัวจำลอง S12 (Before–After Connector): ลากเส้นเชื่อมชิ้นงานเดิมก่อน–หลัง แล้วอ่านผลต่างรายคู่ t, df และ p',
     },
     exercise: {
       guided:
@@ -219,8 +219,8 @@ export const H5_LESSONS: Record<'h5-1' | 'h5-2', H5LessonContent> = {
       ],
     },
     sim: {
-      id: '',
-      note: 'บทนี้ไม่มีตัวจำลองโต้ตอบ — เปรียบเทียบผลลัพธ์จากตารางด้านบน',
+      id: 'S12',
+      note: 'ตัวจำลอง S12 (Before–After Connector): กดสลับเป็นไม่จับคู่แล้วดู p ที่แย่ลงมากเมื่อเทียบกับวิธี Paired',
     },
     exercise: {
       guided:

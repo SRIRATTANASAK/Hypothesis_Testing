@@ -32,9 +32,9 @@ const FORBIDDEN = [
 ];
 
 describe('บทบรรยายโทน SPC', () => {
-  it('มีครบทุกโมดูลและครบ 72 หน้าจอ', () => {
+  it('มีครบทุกโมดูลและครบ 74 หน้าจอ', () => {
     expect(files.length).toBe(6);
-    expect(all.length).toBe(72);
+    expect(all.length).toBe(74);
   });
 
   it('ทุกหน้าใช้งหัสและพาธไฟล์เสียงที่สม่ำเสมอ', () => {
