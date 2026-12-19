@@ -209,26 +209,244 @@ const visuals: Record<string, Record<string, VisualSpec>> = {
 };
 
 const spec = visuals[lessonId]?.[sectionKey];
+const customKeys = new Set<string>([
+  'h4/intro',
+  'h4-1/hook',
+  'h4-1/objectives',
+  'h4-1/example',
+  'h4-1/sim',
+  'h4-1/exercise',
+  'h4-1/quiz',
+  'h4-1/summary',
+]);
+const isCustom = customKeys.has(`${lessonId}/${sectionKey}`);
 ---
 
 {spec && (
   <figure class="mt-4 not-prose" data-ht-visual={`${lessonId}-${sectionKey}`}>
     <div class="rounded-xl border border-slate-200 bg-slate-50 overflow-hidden shadow-sm" style="height:42vh;width:auto;aspect-ratio:16/9;margin-inline:auto">
-      <svg viewBox="0 0 800 450" class="w-full h-full" role="img" aria-label={spec.alt}>
-        <title>{spec.alt}</title>
-        <rect width="800" height="450" fill="#f8fafc" />
-        <rect x="60" y="95" width="680" height="260" rx="16" fill="#ffffff" stroke="#0284c7" stroke-width="2.5" />
-        <rect x="60" y="95" width="680" height="56" rx="16" fill="#e0f2fe" />
-        <text x="90" y="132" font-size="22" font-weight="700" fill="#0c4a6e">{spec.title}</text>
-        {spec.badge && (
-          <g>
-            <rect x="610" y="107" width="110" height="32" rx="16" fill="#0284c7" />
-            <text x="665" y="129" text-anchor="middle" font-size="16" font-weight="700" fill="#ffffff">{spec.badge}</text>
+      {!isCustom && (
+        <svg viewBox="0 0 800 450" class="w-full h-full" role="img" aria-label={spec.alt}>
+          <title>{spec.alt}</title>
+          <rect width="800" height="450" fill="#f8fafc" />
+          <rect x="60" y="95" width="680" height="260" rx="16" fill="#ffffff" stroke="#0284c7" stroke-width="2.5" />
+          <rect x="60" y="95" width="680" height="56" rx="16" fill="#e0f2fe" />
+          <text x="90" y="132" font-size="22" font-weight="700" fill="#0c4a6e">{spec.title}</text>
+          {spec.badge && (
+            <g>
+              <rect x="610" y="107" width="110" height="32" rx="16" fill="#0284c7" />
+              <text x="665" y="129" text-anchor="middle" font-size="16" font-weight="700" fill="#ffffff">{spec.badge}</text>
+            </g>
+          )}
+          <text x="400" y="215" text-anchor="middle" font-size="22" font-weight="700" fill="#0f172a">{spec.line1}</text>
+          <text x="400" y="275" text-anchor="middle" font-size="19" fill="#334155">{spec.line2}</text>
+        </svg>
+      )}
+
+      {lessonId === 'h4' && sectionKey === 'intro' && (
+        <svg viewBox="0 0 800 450" class="w-full h-full" role="img" aria-label={spec.alt} data-cue-at="0,0.46,0.75">
+          <title>{spec.alt}</title>
+          <rect width="800" height="450" fill="#f8fafc" />
+          <g data-cue="1">
+            <rect x="50" y="34" width="700" height="72" rx="16" fill="#e0f2fe" stroke="#0284c7" stroke-width="2.5" />
+            <text x="400" y="78" text-anchor="middle" font-size="24" font-weight="700" fill="#0c4a6e">H4: 2-Sample t-test เปรียบเทียบสองกลุ่มอิสระ</text>
           </g>
-        )}
-        <text x="400" y="215" text-anchor="middle" font-size="22" font-weight="700" fill="#0f172a">{spec.line1}</text>
-        <text x="400" y="275" text-anchor="middle" font-size="19" fill="#334155">{spec.line2}</text>
-      </svg>
+          <g data-cue="2">
+            <rect x="40" y="150" width="210" height="140" rx="14" fill="#ffffff" stroke="#0284c7" stroke-width="2" />
+            <text x="145" y="198" text-anchor="middle" font-size="20" font-weight="700" fill="#0c4a6e">4.1 แนวคิด</text>
+            <text x="145" y="232" text-anchor="middle" font-size="18" fill="#334155">ข้อสมมติ · CI</text>
+
+            <line x1="254" y1="220" x2="288" y2="220" stroke="#0284c7" stroke-width="3" />
+            <polygon points="286,213 298,220 286,227" fill="#0284c7" />
+
+            <rect x="300" y="150" width="200" height="140" rx="14" fill="#ffffff" stroke="#059669" stroke-width="2" />
+            <text x="400" y="198" text-anchor="middle" font-size="20" font-weight="700" fill="#065f46">4.2 S10</text>
+            <text x="400" y="232" text-anchor="middle" font-size="18" fill="#334155">สายการผลิต</text>
+
+            <line x1="504" y1="220" x2="538" y2="220" stroke="#059669" stroke-width="3" />
+            <polygon points="536,213 548,220 536,227" fill="#059669" />
+
+            <rect x="550" y="150" width="210" height="140" rx="14" fill="#ffffff" stroke="#d97706" stroke-width="2" />
+            <text x="655" y="198" text-anchor="middle" font-size="20" font-weight="700" fill="#92400e">4.3 Welch</text>
+            <text x="655" y="232" text-anchor="middle" font-size="18" fill="#334155">vs Pooled</text>
+          </g>
+          <g data-cue="3">
+            <rect x="110" y="336" width="580" height="68" rx="14" fill="#d1fae5" stroke="#059669" stroke-width="2" />
+            <text x="400" y="378" text-anchor="middle" font-size="21" font-weight="700" fill="#065f46">อ่านผลและเขียนสรุปให้คนอื่นเข้าใจ</text>
+          </g>
+        </svg>
+      )}
+
+      {lessonId === 'h4-1' && sectionKey === 'hook' && (
+        <svg viewBox="0 0 800 450" class="w-full h-full" role="img" aria-label={spec.alt} data-cue-at="0,0.38">
+          <title>{spec.alt}</title>
+          <rect width="800" height="450" fill="#f8fafc" />
+          <g data-cue="1">
+            <rect x="50" y="45" width="700" height="230" rx="16" fill="#ffffff" stroke="#cbd5e1" stroke-width="2" />
+            <text x="90" y="118" font-size="22" font-weight="700" fill="#0c4a6e">เครื่อง A</text>
+            <line x1="210" y1="112" x2="700" y2="112" stroke="#cbd5e1" stroke-width="2.5" />
+            <circle cx="290" cy="112" r="10" fill="#0284c7" />
+            <circle cx="330" cy="112" r="10" fill="#0284c7" />
+            <circle cx="355" cy="112" r="10" fill="#0284c7" />
+            <circle cx="385" cy="112" r="10" fill="#0284c7" />
+            <circle cx="415" cy="112" r="10" fill="#0284c7" />
+            <circle cx="455" cy="112" r="10" fill="#0284c7" />
+
+            <text x="90" y="210" font-size="22" font-weight="700" fill="#065f46">เครื่อง B</text>
+            <line x1="210" y1="204" x2="700" y2="204" stroke="#cbd5e1" stroke-width="2.5" />
+            <circle cx="395" cy="204" r="10" fill="#059669" />
+            <circle cx="440" cy="204" r="10" fill="#059669" />
+            <circle cx="475" cy="204" r="10" fill="#059669" />
+            <circle cx="505" cy="204" r="10" fill="#059669" />
+            <circle cx="535" cy="204" r="10" fill="#059669" />
+            <circle cx="570" cy="204" r="10" fill="#059669" />
+            <circle cx="610" cy="204" r="10" fill="#059669" />
+          </g>
+          <g data-cue="2">
+            <rect x="65" y="315" width="670" height="82" rx="16" fill="#fef3c7" stroke="#d97706" stroke-width="2.5" />
+            <text x="400" y="364" text-anchor="middle" font-size="21" font-weight="700" fill="#92400e">ต่างกันจริง หรือเป็นแค่ความผันผวนจากการสุ่มตัวอย่าง?</text>
+          </g>
+        </svg>
+      )}
+
+      {lessonId === 'h4-1' && sectionKey === 'objectives' && (
+        <svg viewBox="0 0 800 450" class="w-full h-full" role="img" aria-label={spec.alt} data-cue-at="0,0.27,0.59">
+          <title>{spec.alt}</title>
+          <rect width="800" height="450" fill="#f8fafc" />
+          <g data-cue="1">
+            <rect x="60" y="42" width="680" height="106" rx="16" fill="#ffffff" stroke="#0284c7" stroke-width="2.5" />
+            <rect x="80" y="65" width="46" height="46" rx="12" fill="#e0f2fe" />
+            <text x="103" y="96" text-anchor="middle" font-size="22" font-weight="700" fill="#0c4a6e">1</text>
+            <text x="148" y="88" font-size="20" font-weight="700" fill="#0f172a">ใช้ 2-Sample t เมื่อไร</text>
+            <text x="148" y="122" font-size="18" fill="#334155">ตั้ง H0, Ha ของผลต่างค่าเฉลี่ย</text>
+          </g>
+          <g data-cue="2">
+            <rect x="60" y="172" width="680" height="106" rx="16" fill="#ffffff" stroke="#059669" stroke-width="2.5" />
+            <rect x="80" y="195" width="46" height="46" rx="12" fill="#d1fae5" />
+            <text x="103" y="226" text-anchor="middle" font-size="22" font-weight="700" fill="#065f46">2</text>
+            <text x="148" y="218" font-size="20" font-weight="700" fill="#0f172a">ข้อสมมติ Welch vs Pooled</text>
+            <text x="148" y="252" font-size="18" fill="#334155">ข้อจำกัดเมื่อ n เล็ก (n=6, n=7)</text>
+          </g>
+          <g data-cue="3">
+            <rect x="60" y="302" width="680" height="106" rx="16" fill="#ffffff" stroke="#d97706" stroke-width="2.5" />
+            <rect x="80" y="325" width="46" height="46" rx="12" fill="#fef3c7" />
+            <text x="103" y="356" text-anchor="middle" font-size="22" font-weight="700" fill="#92400e">3</text>
+            <text x="148" y="348" font-size="20" font-weight="700" fill="#0f172a">ตีความ CI95 ของผลต่าง A − B (mm)</text>
+            <text x="148" y="382" font-size="18" fill="#334155">อ่านทิศทางและขนาดของความต่าง</text>
+          </g>
+        </svg>
+      )}
+
+      {lessonId === 'h4-1' && sectionKey === 'example' && (
+        <svg viewBox="0 0 800 450" class="w-full h-full" role="img" aria-label={spec.alt} data-cue-at="0,0.35,0.61">
+          <title>{spec.alt}</title>
+          <rect width="800" height="450" fill="#f8fafc" />
+          <g data-cue="1">
+            <rect x="40" y="30" width="345" height="118" rx="14" fill="#ffffff" stroke="#0284c7" stroke-width="2.5" />
+            <text x="65" y="72" font-size="20" font-weight="700" fill="#0c4a6e">เครื่อง A: n = 6</text>
+            <text x="65" y="108" font-size="18" fill="#0f172a">mean 12.1500 mm · SD 0.1871 mm</text>
+
+            <rect x="415" y="30" width="345" height="118" rx="14" fill="#ffffff" stroke="#059669" stroke-width="2.5" />
+            <text x="440" y="72" font-size="20" font-weight="700" fill="#065f46">เครื่อง B: n = 7</text>
+            <text x="440" y="108" font-size="18" fill="#0f172a">mean 12.7000 mm · SD 0.2160 mm</text>
+          </g>
+          <g data-cue="2">
+            <rect x="130" y="172" width="540" height="68" rx="14" fill="#e0f2fe" stroke="#0284c7" stroke-width="2" />
+            <text x="400" y="214" text-anchor="middle" font-size="21" font-weight="700" fill="#0c4a6e">A − B = −0.5500 mm (A ต่ำกว่า B)</text>
+          </g>
+          <g data-cue="3">
+            <rect x="40" y="264" width="720" height="156" rx="16" fill="#ffffff" stroke="#cbd5e1" stroke-width="2" />
+            <line x1="90" y1="322" x2="710" y2="322" stroke="#64748b" stroke-width="2.5" />
+            <line x1="590" y1="286" x2="590" y2="354" stroke="#e11d48" stroke-width="3" stroke-dasharray="6 4" />
+            <text x="590" y="280" text-anchor="middle" font-size="18" font-weight="700" fill="#e11d48">0</text>
+            <rect x="210" y="310" width="230" height="24" rx="8" fill="#0284c7" />
+            <circle cx="325" cy="322" r="7" fill="#ffffff" />
+            <text x="325" y="362" text-anchor="middle" font-size="18" font-weight="700" fill="#0c4a6e">CI95 [−0.7961, −0.3039] mm</text>
+            <text x="400" y="400" text-anchor="middle" font-size="19" font-weight="700" fill="#065f46">ไม่คร่อม 0 → มีหลักฐานว่าต่างกัน</text>
+          </g>
+        </svg>
+      )}
+
+      {lessonId === 'h4-1' && sectionKey === 'sim' && (
+        <svg viewBox="0 0 800 450" class="w-full h-full" role="img" aria-label={spec.alt} data-cue-at="0,0.17">
+          <title>{spec.alt}</title>
+          <rect width="800" height="450" fill="#f8fafc" />
+          <g data-cue="1">
+            <rect x="140" y="54" width="520" height="106" rx="16" fill="#f1f5f9" stroke="#64748b" stroke-width="2.5" />
+            <text x="400" y="115" text-anchor="middle" font-size="24" font-weight="700" fill="#0f172a">บทนี้ไม่มีตัวจำลองโต้ตอบ</text>
+          </g>
+          <g data-cue="2">
+            <line x1="400" y1="166" x2="400" y2="232" stroke="#0284c7" stroke-width="3.5" />
+            <polygon points="391,228 400,244 409,228" fill="#0284c7" />
+            <rect x="80" y="250" width="640" height="136" rx="16" fill="#e0f2fe" stroke="#0284c7" stroke-width="2.5" />
+            <text x="400" y="306" text-anchor="middle" font-size="21" font-weight="700" fill="#0c4a6e">ปูพื้นฐานข้อสมมติและการอ่าน CI</text>
+            <text x="400" y="346" text-anchor="middle" font-size="21" font-weight="700" fill="#0c4a6e">ก่อนเข้า S10 ในบท 4.2</text>
+          </g>
+        </svg>
+      )}
+
+      {lessonId === 'h4-1' && sectionKey === 'exercise' && (
+        <svg viewBox="0 0 800 450" class="w-full h-full" role="img" aria-label={spec.alt} data-cue-at="0,0.5">
+          <title>{spec.alt}</title>
+          <rect width="800" height="450" fill="#f8fafc" />
+          <g data-cue="1">
+            <rect x="50" y="42" width="700" height="162" rx="16" fill="#ffffff" stroke="#0284c7" stroke-width="2.5" />
+            <rect x="74" y="64" width="210" height="36" rx="10" fill="#e0f2fe" />
+            <text x="179" y="88" text-anchor="middle" font-size="18" font-weight="700" fill="#0c4a6e">ระดับ 1 (มีแนวทาง)</text>
+            <text x="74" y="136" font-size="20" fill="#0f172a">ดู Welch CI95 ของตัวอย่าง</text>
+            <text x="74" y="172" font-size="20" fill="#0f172a">ถ้า 0 ไม่อยู่ในช่วง [lo, hi] ควรปฏิเสธ H0 หรือไม่?</text>
+          </g>
+          <g data-cue="2">
+            <rect x="50" y="234" width="700" height="174" rx="16" fill="#ffffff" stroke="#d97706" stroke-width="2.5" />
+            <rect x="74" y="256" width="180" height="36" rx="10" fill="#fef3c7" />
+            <text x="164" y="280" text-anchor="middle" font-size="18" font-weight="700" fill="#92400e">ระดับ 2 (ทำเอง)</text>
+            <text x="74" y="328" font-size="20" fill="#0f172a">สาย C (n=6) กับ D (n=7) dot plot ไม่มีค่าผิดปกติ</text>
+            <text x="74" y="364" font-size="20" fill="#0f172a">แต่ SD ต่างกันมาก เลือก Welch หรือ Pooled? อธิบายด้วยข้อสมมติ</text>
+          </g>
+        </svg>
+      )}
+
+      {lessonId === 'h4-1' && sectionKey === 'quiz' && (
+        <svg viewBox="0 0 800 450" class="w-full h-full" role="img" aria-label={spec.alt} data-cue-at="0,0.5">
+          <title>{spec.alt}</title>
+          <rect width="800" height="450" fill="#f8fafc" />
+          <g data-cue="1">
+            <rect x="90" y="95" width="620" height="106" rx="18" fill="#e0f2fe" stroke="#0284c7" stroke-width="2.5" />
+            <text x="400" y="158" text-anchor="middle" font-size="28" font-weight="700" fill="#0c4a6e">เช็กความเข้าใจ 2-Sample t</text>
+          </g>
+          <g data-cue="2">
+            <rect x="90" y="250" width="180" height="72" rx="16" fill="#ffffff" stroke="#0284c7" stroke-width="2.5" />
+            <text x="180" y="294" text-anchor="middle" font-size="22" font-weight="700" fill="#0c4a6e">นิยาม</text>
+
+            <rect x="310" y="250" width="180" height="72" rx="16" fill="#ffffff" stroke="#059669" stroke-width="2.5" />
+            <text x="400" y="294" text-anchor="middle" font-size="22" font-weight="700" fill="#065f46">การคำนวณ</text>
+
+            <rect x="530" y="250" width="180" height="72" rx="16" fill="#ffffff" stroke="#d97706" stroke-width="2.5" />
+            <text x="620" y="294" text-anchor="middle" font-size="22" font-weight="700" fill="#92400e">การตีความ</text>
+          </g>
+        </svg>
+      )}
+
+      {lessonId === 'h4-1' && sectionKey === 'summary' && (
+        <svg viewBox="0 0 800 450" class="w-full h-full" role="img" aria-label={spec.alt} data-cue-at="0,0.25,0.61">
+          <title>{spec.alt}</title>
+          <rect width="800" height="450" fill="#f8fafc" />
+          <g data-cue="1">
+            <rect x="50" y="34" width="700" height="106" rx="16" fill="#ffffff" stroke="#0284c7" stroke-width="2.5" />
+            <text x="80" y="78" font-size="20" font-weight="700" fill="#0c4a6e">1. 2-Sample t เทียบค่าเฉลี่ย 2 กลุ่มอิสระ</text>
+            <text x="80" y="114" font-size="18" fill="#334155">ใช้กับข้อมูลต่อเนื่อง เช่น mm</text>
+          </g>
+          <g data-cue="2">
+            <rect x="50" y="164" width="700" height="126" rx="16" fill="#ffffff" stroke="#059669" stroke-width="2.5" />
+            <text x="80" y="208" font-size="20" font-weight="700" fill="#065f46">2. ข้อสมมติหลัก: อิสระ + ใกล้เคียงปกติ (n=6, 7 ดู dot plot)</text>
+            <text x="80" y="246" font-size="18" fill="#334155">ความแปรปรวนเท่ากันใช้เฉพาะ Pooled</text>
+          </g>
+          <g data-cue="3">
+            <rect x="50" y="314" width="700" height="102" rx="16" fill="#d1fae5" stroke="#059669" stroke-width="2.5" />
+            <text x="400" y="372" text-anchor="middle" font-size="21" font-weight="700" fill="#065f46">A − B = −0.5500 mm · Welch CI95 = [−0.7961, −0.3039] mm</text>
+          </g>
+        </svg>
+      )}
     </div>
     <figcaption class="mt-2 text-sm text-slate-600 text-center">{spec.caption}</figcaption>
   </figure>
