@@ -16,6 +16,16 @@ type VisualSpec = {
 };
 
 const visuals: Record<string, Record<string, VisualSpec>> = {
+  'h5': {
+    intro: {
+      alt: 'H5 intro: independent two groups versus measuring the same unit twice.',
+      caption: 'ยินดีต้อนรับสู่ H5 Paired t-test: ทำไมการวัดชิ้นเดิมซ้ำสองครั้งจึงไวและตรงกว่าการเทียบสองกลุ่มอิสระ',
+      title: 'H5: Paired t-test การทดสอบแบบจับคู่',
+      line1: '2 กลุ่มอิสระ (noise ปนอยู่) vs วัดชิ้นเดิมซ้ำ 2 ครั้ง (ตัด noise ออก)',
+      line2: 'จับคู่ → ไวและตรงกว่า',
+      badge: 'Paired',
+    },
+  },
   'h5-1': {
     hook: {
       alt: 'Paired t-test hook: measuring the same part before and after heat treatment to cancel between-part variation.',
@@ -142,6 +152,7 @@ const visuals: Record<string, Record<string, VisualSpec>> = {
 const spec = visuals[lessonId]?.[sectionKey];
 
 const customKeys = new Set<string>([
+  'h5/intro',
   'h5-1/hook',
   'h5-1/objectives',
   'h5-1/concept',
@@ -198,6 +209,55 @@ const isCustom = customKeys.has(`${lessonId}/${sectionKey}`);
 
     {isCustom && (
       <div class="rounded-xl border border-slate-200 bg-slate-50 overflow-hidden shadow-sm" style="height:42vh;width:auto;aspect-ratio:16/9;margin-inline:auto">
+        {lessonId === 'h5' && sectionKey === 'intro' && (
+          <svg viewBox="0 0 800 450" class="w-full h-full" role="img" aria-label={spec.alt} data-cue-at="0,0.4,0.7">
+            <title>{spec.alt}</title>
+            <rect width="800" height="450" fill="#f8fafc" />
+            <g data-cue="1">
+              <rect x="50" y="34" width="700" height="72" rx="16" fill="#e0f2fe" stroke="#0284c7" stroke-width="2.5" />
+              <text x="400" y="78" text-anchor="middle" font-size="24" font-weight="700" fill="#0c4a6e">H5: Paired t-test การทดสอบแบบจับคู่</text>
+            </g>
+            <g data-cue="2">
+              <rect x="40" y="135" width="340" height="190" rx="14" fill="#fffbeb" stroke="#d97706" stroke-width="2.5" />
+              <text x="210" y="168" text-anchor="middle" font-size="20" font-weight="700" fill="#b45309">2 กลุ่มอิสระ</text>
+              <text x="210" y="198" text-anchor="middle" font-size="18" fill="#475569">noise ปนอยู่</text>
+              <text x="72" y="236" font-size="18" font-weight="700" fill="#d97706">A</text>
+              <circle cx="115" cy="230" r="7" fill="#f59e0b" />
+              <circle cx="165" cy="230" r="7" fill="#f59e0b" />
+              <circle cx="245" cy="230" r="7" fill="#f59e0b" />
+              <circle cx="310" cy="230" r="7" fill="#f59e0b" />
+              <text x="72" y="274" font-size="18" font-weight="700" fill="#d97706">B</text>
+              <circle cx="135" cy="268" r="7" fill="#ea580c" />
+              <circle cx="205" cy="268" r="7" fill="#ea580c" />
+              <circle cx="280" cy="268" r="7" fill="#ea580c" />
+              <circle cx="335" cy="268" r="7" fill="#ea580c" />
+              <text x="210" y="308" text-anchor="middle" font-size="18" font-weight="600" fill="#92400e">ชิ้นต่างกัน</text>
+
+              <text x="400" y="236" text-anchor="middle" font-size="18" font-weight="700" fill="#64748b">vs</text>
+
+              <rect x="420" y="135" width="340" height="190" rx="14" fill="#ecfdf5" stroke="#059669" stroke-width="2.5" />
+              <text x="590" y="168" text-anchor="middle" font-size="20" font-weight="700" fill="#047857">วัดชิ้นเดิมซ้ำ 2 ครั้ง</text>
+              <text x="590" y="198" text-anchor="middle" font-size="18" fill="#475569">ตัด noise ออก</text>
+              <line x1="485" y1="226" x2="485" y2="270" stroke="#059669" stroke-width="2.5" />
+              <circle cx="485" cy="226" r="7" fill="#10b981" />
+              <circle cx="485" cy="270" r="7" fill="#047857" />
+              <line x1="555" y1="226" x2="555" y2="270" stroke="#059669" stroke-width="2.5" />
+              <circle cx="555" cy="226" r="7" fill="#10b981" />
+              <circle cx="555" cy="270" r="7" fill="#047857" />
+              <line x1="625" y1="226" x2="625" y2="270" stroke="#059669" stroke-width="2.5" />
+              <circle cx="625" cy="226" r="7" fill="#10b981" />
+              <circle cx="625" cy="270" r="7" fill="#047857" />
+              <line x1="695" y1="226" x2="695" y2="270" stroke="#059669" stroke-width="2.5" />
+              <circle cx="695" cy="226" r="7" fill="#10b981" />
+              <circle cx="695" cy="270" r="7" fill="#047857" />
+              <text x="590" y="308" text-anchor="middle" font-size="18" font-weight="600" fill="#065f46">ชิ้นเดียวกัน</text>
+            </g>
+            <g data-cue="3">
+              <rect x="110" y="350" width="580" height="64" rx="14" fill="#d1fae5" stroke="#059669" stroke-width="2.5" />
+              <text x="400" y="389" text-anchor="middle" font-size="21" font-weight="700" fill="#065f46">จับคู่ → ไวและตรงกว่า</text>
+            </g>
+          </svg>
+        )}
         {lessonId === 'h5-1' && sectionKey === 'hook' && (
           <svg viewBox="0 0 800 450" class="w-full h-full" role="img" aria-label={spec.alt} data-cue-at="0,0.29">
             <title>{spec.alt}</title>

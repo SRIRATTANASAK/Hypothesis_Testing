@@ -141,9 +141,10 @@ function buildGroups(deck: HTMLElement): Group[] {
   const body: HTMLElement[] = [];
   for (const child of children) {
     if (body.length === 0 && intro.length === 0 && child.tagName === 'P') intro.push(child);
+    else if (intro.length > 0 && body.length === 0 && child.tagName === 'FIGURE') intro.push(child);
     else body.push(child);
   }
-  const introText = intro.map((el) => textOf(el)).join(' ');
+  const introText = intro.filter((el) => el.tagName === 'P').map((el) => textOf(el)).join(' ');
   if (intro.length > 0 && introText.length < 200) {
     const band = document.querySelector<HTMLElement>('[data-dark-band]');
     const h1Text = textOf(band?.querySelector('h1') ?? null);

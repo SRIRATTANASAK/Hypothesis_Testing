@@ -4,6 +4,8 @@ import H4Lessons from '../../../components/H4Lessons.astro';
 import H5Lessons from '../../../components/H5Lessons.astro';
 import H6Lessons from '../../../components/H6Lessons.astro';
 import H123SlideVisual from '../../../components/figures/H123SlideVisual.astro';
+import H4SlideVisual from '../../../components/figures/H4SlideVisual.astro';
+import H5SlideVisual from '../../../components/figures/H5SlideVisual.astro';
 import { MODULES, moduleById } from '../../../lib/course';
 import { modulePath, withBase } from '../../../lib/urls';
 
@@ -74,6 +76,8 @@ const quizSum = mod.lessons.reduce((s, l) => s + l.quizCount, 0);
 
   <div data-stage data-deck={mod.slug} class="mt-5 rounded-2xl bg-white p-5 text-slate-900 shadow-sm sm:p-6">
     {mod.id !== 'h6' && !mod.recap && <p class="max-w-3xl text-sm leading-relaxed text-slate-700">{mod.goal}</p>}
+    {mod.id !== 'h6' && !mod.recap && mod.id === 'h4' && <H4SlideVisual lessonId="h4" sectionKey="intro" />}
+    {mod.id !== 'h6' && !mod.recap && mod.id === 'h5' && <H5SlideVisual lessonId="h5" sectionKey="intro" />}
 
     {mod.recap ? (
       <div class="mt-4 space-y-5">
