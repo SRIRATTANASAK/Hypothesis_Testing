@@ -202,6 +202,6 @@ export const H7_LESSONS: H7LessonContent[] = [
   },
 ];
 
-export const H7_LESSON_MAP: Record<string, H7LessonContent> = Object.fromEntries(
-  H7_LESSONS.map((lesson) => [lesson.id, lesson]),
+export const H7_LESSON_MAP = new Map<string, H7LessonContent>(
+  H7_LESSONS.map((l) => [l.id, l]),
 );

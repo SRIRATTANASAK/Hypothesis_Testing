@@ -1,0 +1,290 @@
+---
+interface Props {
+  lessonId: string;
+  screenKey: 's1' | 's2' | 's3' | 's4' | 's5';
+}
+
+const { lessonId, screenKey } = Astro.props;
+
+type VisualMeta = {
+  alt: string;
+  caption: string;
+};
+
+const meta: Record<string, Record<string, VisualMeta>> = {
+  'h7-1': {
+    s1: {
+      alt: 'Two groups A and B with 6 dots each and p > 0.05 label, a supervisor callout asking No difference?, and a power bar at n = 6 showing approximately 35% (0.347) for a 1 SD true difference.',
+      caption: 'ภาพ 7.1.1: เมื่อ n = 6 ต่อกลุ่ม และ p > 0.05 โอกาสเจอผลต่างจริง 1 SD มีเพียง ≈ 35% (0.347)',
+    },
+    s2: {
+      alt: '2x2 decision matrix with truth rows (No difference, True difference) and test columns (Not found, Found) showing Correct, Power (1 - beta), False alarm alpha = 0.05, and Miss beta.',
+      caption: 'ภาพ 7.1.2: ตาราง 2×2 ความสัมพันธ์ระหว่าง α (ฟ้องผิด), β (พลาดไม่เจอ) และ power (1 − β)',
+    },
+    s3: {
+      alt: 'Central sample size box n with four incoming factor arrows: delta up lowers n, SD up raises n, power up raises n, alpha down raises n, and formula d = delta / SD.',
+      caption: 'ภาพ 7.1.3: 4 ปัจจัยหลักที่กำหนดขนาดตัวอย่าง n พร้อมสูตร d = δ/SD',
+    },
+    s4: {
+      alt: 'Compact sample size table for d = 0.5, 1.0, 2.0 across two-sample and paired 80% and 90% power, paired with CI half-width bars for SD = 0.20 mm from n = 6 (±0.2573 mm) to n = 64 (±0.0700 mm).',
+      caption: 'ภาพ 7.1.4: ตารางย่อขนาดตัวอย่างและครึ่งความกว้าง 95% CI เมื่อเพิ่ม n จาก 6 เป็น 64 ชิ้น',
+    },
+    s5: {
+      alt: 'Preview of Simulator S17 showing three sliders (n, delta, SD) and a rising power-vs-n curve with an 80% dashed target line.',
+      caption: 'ภาพ 7.1.5: ตัวจำลอง S17 สำหรับทดลองปรับ n, δ, SD และดูเส้นโค้ง power เทียบเป้า 80%',
+    },
+  },
+};
+
+const cueAtMap: Record<string, string> = {
+  'h7-1-s1': '0,0.4,0.7',
+  'h7-1-s2': '0,0.25,0.5,0.75',
+  'h7-1-s3': '0,0.25,0.5,0.75',
+  'h7-1-s4': '0,0.5',
+  'h7-1-s5': '0,0.5',
+};
+
+const key = `${lessonId}-${screenKey}`;
+const spec = meta[lessonId]?.[screenKey];
+const cueAt = cueAtMap[key] ?? '0';
+---
+
+{spec && (
+  <figure class="my-4" data-h7-visual={key}>
+    <svg
+      viewBox="0 0 640 360"
+      style="height:42vh;width:auto;aspect-ratio:16/9;margin-inline:auto"
+      class="block max-w-full rounded-xl border border-slate-200 bg-white shadow-sm"
+      role="img"
+      aria-label={spec.alt}
+      data-cue-at={cueAt}
+    >
+      <defs>
+        <marker id={`arrow-blue-${key}`} viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+          <path d="M 0 1 L 10 5 L 0 9 z" fill="#1d4ed8" />
+        </marker>
+        <marker id={`arrow-slate-${key}`} viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+          <path d="M 0 1 L 10 5 L 0 9 z" fill="#475569" />
+        </marker>
+      </defs>
+
+      {/* ==================== s1: p > 0.05 แล้ว จบจริงหรือ? ==================== */}
+      {key === 'h7-1-s1' && (
+        <g font-family="system-ui, -apple-system, sans-serif">
+          <rect x="16" y="14" width="608" height="332" fill="#ffffff" stroke="#e2e8f0" stroke-width="1.5" rx="10" />
+          <text x="32" y="44" fill="#1e3a8a" font-size="18" font-weight="800">p &gt; 0.05 แล้ว จบจริงหรือ?</text>
+
+          {/* Base: Group A and B with 6 dots each + p > 0.05 */}
+          <rect x="32" y="64" width="270" height="150" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.5" rx="10" />
+          <text x="52" y="94" fill="#0f172a" font-size="16" font-weight="700">กลุ่ม A (n = 6)</text>
+          {[0, 1, 2, 3, 4, 5].map((i) => (
+            <circle cx={68 + i * 38} cy={120 + (i % 2) * 14} r="8" fill="#3b82f6" />
+          ))}
+
+          <text x="52" y="164" fill="#0f172a" font-size="16" font-weight="700">กลุ่ม B (n = 6)</text>
+          {[0, 1, 2, 3, 4, 5].map((i) => (
+            <circle cx={68 + i * 38} cy={188 + (i % 2) * 14} r="8" fill="#0284c7" />
+          ))}
+
+          <rect x="324" y="64" width="130" height="58" fill="#eff6ff" stroke="#93c5fd" stroke-width="1.5" rx="10" />
+          <text x="389" y="99" fill="#1e3a8a" font-size="18" font-weight="800" text-anchor="middle">p &gt; 0.05</text>
+
+          {/* Cue 1: Supervisor callout */}
+          <g data-cue="1">
+            <rect x="470" y="64" width="138" height="58" fill="#fef3c7" stroke="#f59e0b" stroke-width="1.8" rx="10" />
+            <text x="539" y="90" fill="#92400e" font-size="15" font-weight="700" text-anchor="middle">ความเห็นหัวหน้า</text>
+            <text x="539" y="111" fill="#78350f" font-size="16" font-weight="800" text-anchor="middle">"ไม่ต่าง?"</text>
+          </g>
+
+          {/* Cue 2: Power bar at n = 6, d = 1 SD */}
+          <g data-cue="2">
+            <rect x="32" y="232" width="576" height="96" fill="#fff7ed" stroke="#fdba74" stroke-width="1.8" rx="10" />
+            <text x="52" y="260" fill="#9a3412" font-size="15" font-weight="700">
+              โอกาสเจอ (power) เมื่อผลต่างจริง = 1 SD ที่ n = 6:
+            </text>
+            <rect x="52" y="276" width="400" height="28" fill="#fed7aa" rx="6" />
+            <rect x="52" y="276" width="139" height="28" fill="#ea580c" rx="6" />
+            <text x="470" y="296" fill="#9a3412" font-size="18" font-weight="800">≈ 35% (0.347)</text>
+          </g>
+        </g>
+      )}
+
+      {/* ==================== s2: ตาราง 2x2 alpha, beta, power ==================== */}
+      {key === 'h7-1-s2' && (
+        <g font-family="system-ui, -apple-system, sans-serif">
+          <rect x="16" y="14" width="608" height="332" fill="#ffffff" stroke="#e2e8f0" stroke-width="1.5" rx="10" />
+          <text x="32" y="42" fill="#1e3a8a" font-size="17" font-weight="800">ตารางตัดสินใจ 2×2: ความจริง vs ผลทดสอบ</text>
+
+          {/* Column headers */}
+          <text x="305" y="76" fill="#334155" font-size="15" font-weight="700" text-anchor="middle">ผลทดสอบ: ไม่พบ</text>
+          <text x="500" y="76" fill="#334155" font-size="15" font-weight="700" text-anchor="middle">ผลทดสอบ: พบ</text>
+
+          {/* Row headers */}
+          <text x="110" y="146" fill="#334155" font-size="15" font-weight="700" text-anchor="middle">ความจริง:</text>
+          <text x="110" y="168" fill="#0f172a" font-size="16" font-weight="800" text-anchor="middle">ไม่ต่าง</text>
+
+          <text x="110" y="256" fill="#334155" font-size="15" font-weight="700" text-anchor="middle">ความจริง:</text>
+          <text x="110" y="278" fill="#0f172a" font-size="16" font-weight="800" text-anchor="middle">ต่างจริง</text>
+
+          {/* Empty 2x2 grid */}
+          <rect x="210" y="96" width="190" height="106" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.8" rx="8" />
+          <rect x="410" y="96" width="190" height="106" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.8" rx="8" />
+          <rect x="210" y="212" width="190" height="106" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.8" rx="8" />
+          <rect x="410" y="212" width="190" height="106" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.8" rx="8" />
+
+          {/* Cue 1: Correct & Power (1 - beta) */}
+          <g data-cue="1">
+            <rect x="210" y="96" width="190" height="106" fill="#ecfdf5" stroke="#10b981" stroke-width="2" rx="8" />
+            <text x="305" y="155" fill="#065f46" font-size="18" font-weight="800" text-anchor="middle">ถูกต้อง</text>
+
+            <rect x="410" y="212" width="190" height="106" fill="#ecfdf5" stroke="#10b981" stroke-width="2" rx="8" />
+            <text x="505" y="258" fill="#065f46" font-size="17" font-weight="800" text-anchor="middle">เจอ = power</text>
+            <text x="505" y="282" fill="#047857" font-size="16" font-weight="700" text-anchor="middle">(1 − β)</text>
+          </g>
+
+          {/* Cue 2: False alarm alpha */}
+          <g data-cue="2">
+            <rect x="410" y="96" width="190" height="106" fill="#fef2f2" stroke="#ef4444" stroke-width="2" rx="8" />
+            <text x="505" y="144" fill="#991b1b" font-size="17" font-weight="800" text-anchor="middle">ฟ้องผิด</text>
+            <text x="505" y="168" fill="#b91c1c" font-size="16" font-weight="700" text-anchor="middle">α = 0.05</text>
+          </g>
+
+          {/* Cue 3: Miss beta */}
+          <g data-cue="3">
+            <rect x="210" y="212" width="190" height="106" fill="#fff7ed" stroke="#f97316" stroke-width="2" rx="8" />
+            <text x="305" y="258" fill="#9a3412" font-size="17" font-weight="800" text-anchor="middle">พลาดไม่เจอ</text>
+            <text x="305" y="282" fill="#c2410c" font-size="17" font-weight="800" text-anchor="middle">β</text>
+          </g>
+        </g>
+      )}
+
+      {/* ==================== s3: 4 ปัจจัยกำหนด n ==================== */}
+      {key === 'h7-1-s3' && (
+        <g font-family="system-ui, -apple-system, sans-serif">
+          <rect x="16" y="14" width="608" height="332" fill="#ffffff" stroke="#e2e8f0" stroke-width="1.5" rx="10" />
+          <text x="32" y="42" fill="#1e3a8a" font-size="17" font-weight="800">4 ปัจจัยที่กำหนดขนาดตัวอย่าง (n)</text>
+
+          {/* Center box: n */}
+          <rect x="265" y="138" width="110" height="84" fill="#1d4ed8" stroke="#1e3a8a" stroke-width="2" rx="12" />
+          <text x="320" y="190" fill="#ffffff" font-size="32" font-weight="800" text-anchor="middle">n</text>
+
+          {/* Cue 1: delta & SD */}
+          <g data-cue="1">
+            <rect x="34" y="76" width="176" height="54" fill="#eff6ff" stroke="#3b82f6" stroke-width="1.8" rx="8" />
+            <text x="122" y="109" fill="#1e3a8a" font-size="17" font-weight="800" text-anchor="middle">δ ↑ → n ↓</text>
+            <line x1="210" y1="114" x2="262" y2="156" stroke="#1d4ed8" stroke-width="2.5" marker-end={`url(#arrow-blue-${key})`} />
+
+            <rect x="34" y="232" width="176" height="54" fill="#fff7ed" stroke="#f97316" stroke-width="1.8" rx="8" />
+            <text x="122" y="265" fill="#9a3412" font-size="17" font-weight="800" text-anchor="middle">SD ↑ → n ↑</text>
+            <line x1="210" y1="248" x2="262" y2="204" stroke="#475569" stroke-width="2.5" marker-end={`url(#arrow-slate-${key})`} />
+          </g>
+
+          {/* Cue 2: power */}
+          <g data-cue="2">
+            <rect x="430" y="76" width="176" height="54" fill="#ecfdf5" stroke="#10b981" stroke-width="1.8" rx="8" />
+            <text x="518" y="109" fill="#065f46" font-size="17" font-weight="800" text-anchor="middle">power ↑ → n ↑</text>
+            <line x1="430" y1="114" x2="378" y2="156" stroke="#1d4ed8" stroke-width="2.5" marker-end={`url(#arrow-blue-${key})`} />
+          </g>
+
+          {/* Cue 3: alpha + formula d = delta/SD */}
+          <g data-cue="3">
+            <rect x="430" y="232" width="176" height="54" fill="#fef2f2" stroke="#ef4444" stroke-width="1.8" rx="8" />
+            <text x="518" y="265" fill="#991b1b" font-size="17" font-weight="800" text-anchor="middle">α ↓ → n ↑</text>
+            <line x1="430" y1="248" x2="378" y2="204" stroke="#475569" stroke-width="2.5" marker-end={`url(#arrow-slate-${key})`} />
+
+            <rect x="220" y="294" width="200" height="38" fill="#0f172a" rx="8" />
+            <text x="320" y="319" fill="#7dd3fc" font-size="16" font-weight="700" text-anchor="middle">d = δ / SD</text>
+          </g>
+        </g>
+      )}
+
+      {/* ==================== s4: ตารางย่อ + แถบแท่ง CI ==================== */}
+      {key === 'h7-1-s4' && (
+        <g font-family="system-ui, -apple-system, sans-serif">
+          <rect x="16" y="14" width="608" height="332" fill="#ffffff" stroke="#e2e8f0" stroke-width="1.5" rx="10" />
+          <text x="32" y="40" fill="#1e3a8a" font-size="16" font-weight="800">ตารางย่อขนาดตัวอย่าง (n ต่อกลุ่ม หรือจำนวนคู่)</text>
+
+          {/* Compact 3-row table */}
+          <rect x="32" y="52" width="576" height="30" fill="#f1f5f9" stroke="#cbd5e1" rx="4" />
+          <text x="80" y="72" fill="#0f172a" font-size="14.5" font-weight="700" text-anchor="middle">d</text>
+          <text x="195" y="72" fill="#0f172a" font-size="14.5" font-weight="700" text-anchor="middle">2 กลุ่ม 80%</text>
+          <text x="315" y="72" fill="#0f172a" font-size="14.5" font-weight="700" text-anchor="middle">2 กลุ่ม 90%</text>
+          <text x="435" y="72" fill="#0f172a" font-size="14.5" font-weight="700" text-anchor="middle">จับคู่ 80%</text>
+          <text x="550" y="72" fill="#0f172a" font-size="14.5" font-weight="700" text-anchor="middle">จับคู่ 90%</text>
+
+          {[
+            { d: '0.5', a: '64', b: '86', c: '34', e: '44', y: 102 },
+            { d: '1.0', a: '17', b: '23', c: '10', e: '13', y: 128 },
+            { d: '2.0', a: '6', b: '7', c: '5', e: '5', y: 154 },
+          ].map((r) => (
+            <g>
+              <line x1="32" y1={r.y + 8} x2="608" y2={r.y + 8} stroke="#e2e8f0" />
+              <text x="80" y={r.y} fill="#1e3a8a" font-size="15" font-weight="700" text-anchor="middle">{r.d}</text>
+              <text x="195" y={r.y} fill="#0f172a" font-size="15" text-anchor="middle">{r.a}</text>
+              <text x="315" y={r.y} fill="#0f172a" font-size="15" text-anchor="middle">{r.b}</text>
+              <text x="435" y={r.y} fill="#0f172a" font-size="15" text-anchor="middle">{r.c}</text>
+              <text x="550" y={r.y} fill="#0f172a" font-size="15" text-anchor="middle">{r.e}</text>
+            </g>
+          ))}
+
+          {/* Cue 1: CI half-width bars (SD = 0.20 mm) */}
+          <g data-cue="1">
+            <text x="32" y="190" fill="#0369a1" font-size="15" font-weight="700">ครึ่งความกว้าง 95% CI (SD = 0.20 mm):</text>
+            {[
+              { n: 'n = 6', val: '±0.2573 mm', w: 280, y: 204 },
+              { n: 'n = 10', val: '±0.1879 mm', w: 204, y: 230 },
+              { n: 'n = 20', val: '±0.1280 mm', w: 139, y: 256 },
+              { n: 'n = 40', val: '±0.0890 mm', w: 97, y: 282 },
+              { n: 'n = 64', val: '±0.0700 mm', w: 76, y: 308 },
+            ].map((bar) => (
+              <g>
+                <text x="36" y={bar.y + 15} fill="#334155" font-size="14.5" font-weight="600">{bar.n}</text>
+                <rect x="108" y={bar.y} width={bar.w} height="18" fill="#0284c7" rx="4" />
+                <text x={118 + bar.w} y={bar.y + 15} fill="#0f172a" font-size="14.5" font-weight="600">{bar.val}</text>
+              </g>
+            ))}
+          </g>
+        </g>
+      )}
+
+      {/* ==================== s5: แนะนำตัวจำลอง S17 ==================== */}
+      {key === 'h7-1-s5' && (
+        <g font-family="system-ui, -apple-system, sans-serif">
+          <rect x="16" y="14" width="608" height="332" fill="#ffffff" stroke="#e2e8f0" stroke-width="1.5" rx="10" />
+          <text x="32" y="44" fill="#1e3a8a" font-size="18" font-weight="800">ตัวจำลอง S17: วางแผนขนาดตัวอย่างและ Power</text>
+
+          <rect x="530" y="22" width="76" height="28" fill="#1d4ed8" rx="14" />
+          <text x="568" y="41" fill="#ffffff" font-size="15" font-weight="700" text-anchor="middle">S17</text>
+
+          {/* 3 sliders */}
+          {[
+            { label: 'n', x: 140, y: 90 },
+            { label: 'δ', x: 180, y: 160 },
+            { label: 'SD', x: 120, y: 230 },
+          ].map((s) => (
+            <g>
+              <text x="42" y={s.y} fill="#0f172a" font-size="16" font-weight="700">{s.label}</text>
+              <line x1="84" y1={s.y - 5} x2="250" y2={s.y - 5} stroke="#cbd5e1" stroke-width="6" stroke-linecap="round" />
+              <line x1="84" y1={s.y - 5} x2={s.x} y2={s.y - 5} stroke="#0284c7" stroke-width="6" stroke-linecap="round" />
+              <circle cx={s.x} cy={s.y - 5} r="10" fill="#0284c7" stroke="#ffffff" stroke-width="2" />
+            </g>
+          ))}
+
+          {/* Cue 1: Power-vs-n sketch curve + 80% dashed line */}
+          <g data-cue="1">
+            <rect x="284" y="70" width="320" height="240" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.5" rx="10" />
+            <line x1="314" y1="274" x2="584" y2="274" stroke="#64748b" stroke-width="1.5" />
+            <line x1="314" y1="94" x2="314" y2="274" stroke="#64748b" stroke-width="1.5" />
+
+            <line x1="314" y1="130" x2="584" y2="130" stroke="#0284c7" stroke-width="1.8" stroke-dasharray="6 4" />
+            <text x="576" y="122" fill="#0369a1" font-size="14.5" font-weight="700" text-anchor="end">เป้า 80%</text>
+
+            <path d="M 320 264 Q 380 245, 430 165 T 576 102" fill="none" stroke="#1d4ed8" stroke-width="3" />
+            <text x="450" y="298" fill="#334155" font-size="14.5" font-weight="600" text-anchor="middle">ขนาดตัวอย่าง n → power</text>
+          </g>
+        </g>
+      )}
+    </svg>
+    <figcaption class="mt-2 text-center text-sm text-slate-600">{spec.caption}</figcaption>
+  </figure>
+)}
