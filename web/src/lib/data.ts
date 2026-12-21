@@ -3,6 +3,7 @@ import rawBeforeAfterCsv from '../../../data/ht_before_after.csv?raw';
 import rawThreeMachinesCsv from '../../../data/ht_three_machines.csv?raw';
 import rawCrdShiftCsv from '../../../data/ht_crd_shift.csv?raw';
 import rawRcbdCsv from '../../../data/ht_rcbd.csv?raw';
+import rawSkewedCsv from '../../../data/ht_skewed.csv?raw';
 
 export interface MachineAbData {
   unit: 'mm';
@@ -267,3 +268,57 @@ export function parseRcbdCsv(csvText: string): RcbdData {
 }
 
 export const RCBD_DATA: RcbdData = parseRcbdCsv(rawRcbdCsv);
+
+export interface SkewedData {
+  unit: 'min';
+  a: number[];
+  b: number[];
+}
+
+export function parseSkewedCsv(csvText: string): SkewedData {
+  const lines = csvText
+    .split(/\r?\n/)
+    .map((line) => line.trim())
+    .filter((line) => line.length > 0 && !line.startsWith('#'));
+
+  if (lines.length === 0) {
+    throw new Error('ht_skewed.csv is empty');
+  }
+
+  const header = lines[0].toLowerCase();
+  if (header !== 'group,value_min') {
+    throw new Error(`Unexpected CSV header: ${lines[0]}`);
+  }
+
+  const a: number[] = [];
+  const b: number[] = [];
+
+  for (let i = 1; i < lines.length; i++) {
+    const parts = lines[i].split(',').map((s) => s.trim());
+    if (parts.length !== 2) {
+      throw new Error(`Invalid CSV row at line ${i + 1}: ${lines[i]}`);
+    }
+    const [group, rawVal] = parts;
+    const val = Number(rawVal);
+    if (!Number.isFinite(val)) {
+      throw new Error(`Invalid numeric value at line ${i + 1}: ${rawVal}`);
+    }
+    if (group === 'A') {
+      a.push(val);
+    } else if (group === 'B') {
+      b.push(val);
+    } else {
+      throw new Error(`Unknown group "${group}" at line ${i + 1}`);
+    }
+  }
+
+  if (a.length !== 15 || b.length !== 15) {
+    throw new Error(
+      `Expected 15 rows for A and 15 rows for B, got A=${a.length}, B=${b.length}`,
+    );
+  }
+
+  return { unit: 'min', a, b };
+}
+
+export const SKEWED_DATA: SkewedData = parseSkewedCsv(rawSkewedCsv);

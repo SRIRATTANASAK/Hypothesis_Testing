@@ -257,7 +257,7 @@ export const MODULES: Module[] = [
     code: 'H7',
     title: 'บทเสริม: วางแผนและตรวจสอบ',
     goal: 'วางแผนขนาดตัวอย่างและ power ตรวจข้อสมมติ และเปรียบเทียบรายคู่หลัง ANOVA ก่อนและหลังการทดลองจริง',
-    minutes: 25,
+    minutes: 50,
     lessons: [
       {
         id: 'h7-1',
@@ -268,6 +268,15 @@ export const MODULES: Module[] = [
         data: 'ht_sample_size.csv',
         quizCount: 6,
       },
+      {
+        id: 'h7-2',
+        number: '7.2',
+        title: 'ตรวจข้อสมมติและข้อมูลไม่ปกติ',
+        minutes: 25,
+        sims: ['S18'],
+        data: 'ht_skewed.csv',
+        quizCount: 6,
+      },
     ],
   },
 ];
@@ -275,7 +284,7 @@ export const MODULES: Module[] = [
 export const ALL_LESSONS: Lesson[] = MODULES.flatMap((m) => m.lessons);
 export const TOTAL_LESSONS = ALL_LESSONS.length;
 export const TOTAL_MINUTES = MODULES.reduce((sum, m) => sum + m.minutes, 0);
-export const TOTAL_SIMS = 8; // ในแคตตาล็อกเหลือ S10–S17 (S01–S09 ถูกตัดออกเพราะ H1–H3 เป็นบททบทวน)
+export const TOTAL_SIMS = 9; // ในแคตตาล็อกเหลือ S10–S18 (S01–S09 ถูกตัดออกเพราะ H1–H3 เป็นบททบทวน)
 /** เวลาแบบฝึกหัดเสริม (H1–H3 เป็นบททบทวน 30 นาที, H4–H6 225 นาที = 255 นาที) */
 export const PRACTICE_MINUTES = 0;
 /** เวลาเรียนรวมทั้งหลักสูตร ≈ 4.25 ชม. */

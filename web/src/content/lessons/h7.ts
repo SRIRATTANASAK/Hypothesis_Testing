@@ -200,6 +200,173 @@ export const H7_LESSONS: H7LessonContent[] = [
     ],
     summaryKeywords: ['power', 'β (Type II error)', 'δ/SD', 'sample size', 'noncentral t', 'CI half-width'],
   },
+  {
+    id: 'h7-2',
+    code: '7.2',
+    title: 'ตรวจข้อสมมติและข้อมูลไม่ปกติ',
+    simId: 'S18',
+    screens: [
+      {
+        key: 's1',
+        title: 'เวลาซ่อมกะ B ช้ากว่าจริงหรือ?',
+        paragraphs: [
+          'ลองดูข้อมูลเวลาซ่อมต่อเคส (นาที) ของ 2 กะ คือ กะ A และกะ B กะละ 15 เคส (ชุดข้อมูล ht_skewed ในภาพและตัวจำลอง) กะ B มีค่าหนึ่งสูงโดดเด่นคือ 57.8 นาที ขณะที่ค่าที่เหลือของกะ B อยู่ราว 22.7 ถึง 28.7 นาที ค่านี้อาจทำให้ค่าเฉลี่ยและผลทดสอบเปลี่ยนไปได้',
+        ],
+        bullets: [
+          'ดู histogram, boxplot และ normal Q-Q แล้วตัดสินได้ว่าเหมาะกับ t หรือ ANOVA หรือไม่',
+          'จัดการค่าสุดโต่งอย่างมีวินัย หาสาเหตุก่อน ไม่ลบเงียบ ๆ',
+          'รู้ว่าเมื่อไรใช้ Welch ต่อได้ และเมื่อไรควรพิจารณา Mann-Whitney, Kruskal-Wallis หรือการแปลงข้อมูล',
+        ],
+        enReference:
+          'Consider repair time per case (minutes) for two shifts, A and B, with 15 cases each (the ht_skewed dataset shown in the visuals and simulator). Shift B has one extreme value at 57.8 minutes while the remaining values lie around 22.7 to 28.7 minutes. After this lesson you can inspect histograms, boxplots, and normal Q-Q plots to judge suitability for t/ANOVA, handle outliers with discipline by investigating causes rather than silently deleting them, and know when to keep Welch or switch to Mann-Whitney, Kruskal-Wallis, or a data transformation.',
+      },
+      {
+        key: 's2',
+        title: 'ข้อสมมติของ t และ ANOVA ในภาษาง่าย',
+        paragraphs: [
+          'การทดสอบ t และ ANOVA อาศัยข้อสมมติหลัก 3 ข้อก่อนเชื่อผล p-value และช่วงความเชื่อมั่น',
+        ],
+        bullets: [
+          '1) ข้อมูลแต่ละค่าเป็นอิสระต่อกัน (ไม่มีการจับคู่หรือวัดซ้ำโดยไม่จัดบล็อก)',
+          '2) ข้อมูลใกล้เคียงการแจกแจงปกติ ซึ่งสำคัญมากเมื่อขนาดตัวอย่าง n น้อย',
+          '3) ความแปรปรวนของแต่ละกลุ่มไม่ต่างกันมาก เมื่อใช้ pooled t-test หรือ ANOVA',
+          'หมายเหตุสำคัญ: Welch t-test ผ่อนปรนเฉพาะข้อ (3) เรื่องความแปรปรวนไม่เท่ากันเท่านั้น ไม่ได้ผ่อนปรนข้อ (1) และข้อ (2)',
+        ],
+        enReference:
+          'The t-test and ANOVA rely on three core assumptions: (1) observations are independent, (2) data are approximately normal, which matters most when n is small, and (3) group variances are similar when using pooled t or ANOVA. Note that Welch t-test relaxes only assumption (3), not independence or normality.',
+      },
+      {
+        key: 's3',
+        title: 'อ่านภาพก่อนทดสอบ',
+        paragraphs: [
+          'ก่อนกดทดสอบสมมติฐาน ให้ดูภาพ 3 แบบ: histogram เพื่อดูรูปร่างและความเบ้, boxplot เพื่อดูค่ากลาง การกระจาย และค่าสุดโต่ง, และ normal Q-Q plot เพื่อดูว่าจุดเรียงตามเส้นตรงปกติหรือไม่',
+          'สำหรับข้อมูลชุดนี้ ค่าบรรยายของกะ A (n = 15): ค่าเฉลี่ย 17.30, มัธยฐาน 15.3, SD 5.40, skewness 0.90 ส่วนกะ B (n = 15): ค่าเฉลี่ย 27.78, มัธยฐาน 25.8, SD 8.53, skewness 3.53 ใน boxplot ของกะ B ได้ Q1 = 24.1, Q3 = 27.5, IQR = 3.4 รั้วบนอยู่ที่ 32.6 ดังนั้นค่า 57.8 นาทีจึงอยู่นอกรั้วชัดเจน',
+          'ค่า Shapiro–Wilk p-value ของกะ A = 0.195 และกะ B = 3.5e-6 ใช้เป็น "ข้อมูลประกอบ" เท่านั้น ไม่ใช่ตัวตัดสินเพียงอย่างเดียว ต้องดูภาพประกอบและขนาดตัวอย่างร่วมด้วยเสมอ',
+        ],
+        formulas: ['รั้วบน = Q3 + 1.5 × IQR = 27.5 + 1.5 × 3.4 = 32.6'],
+        enReference:
+          'Before running a test, inspect three plots: histogram for shape and skewness, boxplot for spread and outliers, and normal Q-Q plot for alignment with normality. For ht_skewed, Shift A has mean 17.30, median 15.3, SD 5.40, skewness 0.90; Shift B has mean 27.78, median 25.8, SD 8.53, skewness 3.53. Shift B boxplot gives Q1 = 24.1, Q3 = 27.5, IQR = 3.4, and upper fence 32.6, placing 57.8 outside the fence. Shapiro–Wilk p-values (A = 0.195, B = 3.5e-6) serve only as supporting information alongside plots and sample size.',
+      },
+      {
+        key: 's4',
+        title: 'ค่าสุดโต่งและทางเลือก',
+        paragraphs: [
+          'แนวทางจัดการค่าสุดโต่งอย่างมีวินัย: หาสาเหตุก่อนเสมอ → ถ้ามีเหตุผลทางกายภาพชัดเจน (เช่น เครื่องหยุดหรือบันทึกผิด) ให้บันทึกเหตุผลและวิเคราะห์เปรียบเทียบทั้งแบบมีและไม่มีค่านั้น → ทางเลือกอื่นคือแปลงข้อมูลด้วย ln หรือใช้วิธีอิงอันดับ (Mann-Whitney สำหรับ 2 กลุ่ม, Kruskal-Wallis สำหรับตั้งแต่ 3 กลุ่มขึ้นไป)',
+        ],
+        bullets: [
+          'ข้อมูลดิบ (A − B): Welch t = −4.02, p = 0.000511, CI [−15.864, −5.096] นาที',
+          'ตัด 57.8 ออก: กะ B ค่าเฉลี่ย 25.64, SD 2.02, Shapiro p = 0.424, Welch t = −5.58, p = 2.7e-5, CI [−11.476, −5.196] นาที',
+          'แปลง ln ทุกค่า: Welch t = −5.05, p = 3.0e-5 (Shapiro ของ ln(B) p = 3.3e-5 ยังไม่ปกติเพราะค่าสุดโต่งยังอยู่)',
+          'Mann-Whitney (2 กลุ่มอิงอันดับ): U = 19, p = 0.000114 (ขีดจำกัด: ไม่ได้ตอบเรื่องผลต่างค่าเฉลี่ยโดยตรง แต่เปรียบเทียบอันดับ/การเลื่อนของการกระจาย)',
+          'บทเรียนสำคัญ: ข้อสรุปว่า "กะ B ช้ากว่ากะ A" ทนต่อทุกวิธี แต่ขนาดผลต่างและความกว้าง CI ขึ้นกับการจัดการค่าสุดโต่ง จึงต้องรายงานทั้งสองแบบ',
+          'ตัวอย่าง Kruskal-Wallis (3 กลุ่มขึ้นไป) จากข้อมูล 3 เครื่องในบท 6.1: H = 14.327, p = 0.000774 สอดคล้องกับผล ANOVA F = 36.48',
+        ],
+        enReference:
+          'To handle outliers with discipline: investigate the cause first; if a physical cause exists (such as machine stoppage), document it and analyze both with and without the point; alternatives include a log (ln) transform or rank-based tests (Mann-Whitney for 2 groups, Kruskal-Wallis for 3 or more). Across methods, Shift B is consistently slower than Shift A (raw Welch t = −4.02, p = 0.000511, CI [−15.864, −5.096]; trimmed Welch t = −5.58, p = 2.7e-5, CI [−11.476, −5.196]; ln Welch t = −5.05, p = 3.0e-5; Mann-Whitney U = 19, p = 0.000114). Note that Mann-Whitney compares ranks/distribution shift rather than mean difference directly, and both effect size and CI width depend on outlier handling. For 3+ groups on the H6 3-machine dataset, Kruskal-Wallis gives H = 14.327, p = 0.000774, consistent with ANOVA F = 36.48.',
+      },
+      {
+        key: 's5',
+        title: 'ตัวจำลอง S18 + แบบฝึกหัด + สรุป',
+        paragraphs: [
+          'ลองใช้ตัวจำลอง S18 โหลดชุดข้อมูล ht_skewed เพื่อดู histogram, boxplot และ normal Q-Q ของกะ A และ B ใช้ปุ่มตัดค่าสุดโต่ง 57.8 และปุ่มแปลง ln เพื่อเปรียบเทียบผล Welch กับ Mann-Whitney พร้อมดูค่า Shapiro–Wilk เป็นข้อมูลประกอบ และจำไว้ว่าหากตัวอย่างน้อยต้องดูภาพประกอบเสมอ',
+        ],
+        enReference:
+          'Use simulator S18 with ht_skewed to inspect histograms, boxplots, and normal Q-Q plots for shifts A and B. Toggle outlier trimming (57.8) and log transformation, compare Welch against Mann-Whitney, treat Shapiro–Wilk as supporting context, and always inspect plots when sample size is small.',
+      },
+    ],
+    exercise: {
+      guided: 'ในตัวจำลอง S18 ใช้ข้อมูลดิบ อ่านผล Welch เทียบกับ Mann-Whitney แล้วบอกว่าข้อสรุปว่ากะ B ต่างจากกะ A ตรงกันหรือไม่',
+      independent: 'เขียน 3 บรรทัดว่าจะรายงานค่า 57.8 ของกะ B ในรายงานอย่างไร',
+    },
+    answerKey: {
+      guided: 'ตรงกัน: Welch p = 0.000511 และ Mann-Whitney p = 0.000114 ต่ำกว่า 0.05 ทั้งคู่ สรุปว่ากะ B ใช้เวลาซ่อมนานกว่ากะ A',
+      independent: 'ตัวอย่างคำตอบ: (1) บอกว่ามีค่า 57.8 นาที และตรวจสอบสาเหตุแล้ว (เช่น เครื่องหยุด) (2) รายงานผลทั้งแบบมีและไม่มีค่านี้ (CI ของ A − B ดิบ [−15.864, −5.096] และเมื่อตัดออก [−11.476, −5.196] นาที) (3) สรุปว่าข้อสรุปเดิมไม่เปลี่ยนแต่ขนาดผลต่างและความกว้าง CI ขึ้นกับค่านี้ · ไม่ลบค่าเงียบ ๆ',
+    },
+    quiz: [
+      {
+        id: 'h7-2-q1',
+        question: 'พบค่า 57.8 นาทีโดดเด่นในข้อมูลกะ B ควรทำอะไรก่อน?',
+        choices: [
+          'ลบค่า 57.8 ออกทันทีเพื่อไม่ให้รบกวนค่าเฉลี่ย',
+          'เปลี่ยนไปใช้ pooled t-test แทน Welch',
+          'สอบสวนหาสาเหตุ (เช่น เครื่องหยุด หรือบันทึกผิด) ก่อนตัดสินใจจัดการค่านั้น',
+          'เพิ่มขนาดตัวอย่างกะ A ให้เท่ากับ 57.8 ชิ้น',
+        ],
+        answer: 2,
+        why: 'ต้องสอบสวนหาสาเหตุทางกายภาพหรือการบันทึกก่อนเสมอ เพื่อตัดสินใจอย่างมีหลักฐานและรายงานได้โปร่งใส',
+      },
+      {
+        id: 'h7-2-q2',
+        question: 'Shapiro–Wilk p เล็กมาก เช่น 3.5e-6 บอกอะไร?',
+        choices: [
+          'ข้อมูลเบี่ยงจากการแจกแจงปกติ ต้องดูภาพประกอบและขนาดตัวอย่างด้วย ไม่ใช่ตัวตัดสินเพียงอย่างเดียว',
+          'ค่าเฉลี่ยของทั้งสองกลุ่มเท่ากันพอดี',
+          'ความแปรปรวนของทั้งสองกลุ่มเท่ากันทุกประการ',
+          'ห้ามใช้สถิติใด ๆ กับข้อมูลชุดนี้โดยเด็ดขาด',
+        ],
+        answer: 0,
+        why: 'ค่า p ที่เล็กมากใน Shapiro–Wilk ชี้ว่าข้อมูลเบี่ยงเบนจากความปกติ แต่ควรใช้เป็นข้อมูลประกอบร่วมกับ histogram, Q-Q plot และขนาดตัวอย่าง',
+      },
+      {
+        id: 'h7-2-q3',
+        question: 'เมื่อใช้ Mann-Whitney แทน t-test เป็นการเปรียบเทียบอะไรเป็นหลัก?',
+        choices: [
+          'เปรียบเทียบผลต่างของค่าเฉลี่ยเลขคณิตโดยตรง',
+          'เปรียบเทียบความแปรปรวนของประชากรทั้งสองกลุ่ม',
+          'เปรียบเทียบสัดส่วนของข้อมูลที่เกินค่าเป้าหมาย',
+          'เปรียบเทียบอันดับ (การเลื่อนของการกระจาย) ไม่ใช่ผลต่างค่าเฉลี่ยโดยตรง',
+        ],
+        answer: 3,
+        why: 'Mann-Whitney เป็นการทดสอบแบบอิงอันดับ (non-parametric) จึงเปรียบเทียบตำแหน่ง/การเลื่อนของการกระจายผ่านอันดับ ไม่ใช่ผลต่างค่าเฉลี่ยโดยตรง',
+      },
+      {
+        id: 'h7-2-q4',
+        question: 'ใน boxplot รั้วบนคำนวณจาก Q3 + 1.5×IQR เมื่อ Q3 = 27.5 และ IQR = 3.4 รั้วบนมีค่าเท่าใด?',
+        choices: [
+          '30.9',
+          '32.6',
+          '29.0',
+          '37.7',
+        ],
+        answer: 1,
+        why: 'รั้วบน = 27.5 + 1.5 × 3.4 = 27.5 + 5.1 = 32.6 (ส่วน 30.9 เกิดจากการลืมคูณ 1.5)',
+      },
+      {
+        id: 'h7-2-q5',
+        question: 'ทำไมไม่ควรลบค่าสุดโต่งออกเงียบ ๆ?',
+        choices: [
+          'เพราะโปรแกรมสถิติจะคำนวณค่าเฉลี่ยไม่ได้',
+          'เพราะจะทำให้ค่า p เพิ่มขึ้นเป็น 1.0 เสมอ',
+          'ค่านั้นอาจบอกปัญหาจริงของกระบวนการ และการลบเงียบ ๆ ทำให้ SD/CI ดูแคบเกินจริงและตรวจย้อนไม่ได้ ต้องบันทึกเหตุผลและรายงานให้ชัด',
+          'เพราะจะทำให้จำนวนกลุ่มลดลงเหลือ 1 กลุ่ม',
+        ],
+        answer: 2,
+        why: 'ค่าสุดโต่งอาจสะท้อนปัญหาจริงของกระบวนการ การลบเงียบ ๆ บิดเบือนความแปรปรวนและช่วงความเชื่อมั่น รวมถึงขาดความโปร่งใสในการตรวจสอบย้อนหลัง',
+      },
+      {
+        id: 'h7-2-q6',
+        question: 'เมื่อเปรียบเทียบ 3 กลุ่มขึ้นไปและข้อมูลเบ้มาก ทางเลือกแบบอิงอันดับแทน One-Way ANOVA คืออะไร?',
+        choices: [
+          'Kruskal-Wallis',
+          'Welch t-test',
+          'Mann-Whitney สำหรับ 2 กลุ่ม',
+          'Shapiro–Wilk',
+        ],
+        answer: 0,
+        why: 'Kruskal-Wallis เป็นการทดสอบแบบอิงอันดับสำหรับเปรียบเทียบตั้งแต่ 3 กลุ่มขึ้นไป แทน One-Way ANOVA เมื่อข้อมูลไม่ปกติหรือเบ้มาก',
+      },
+    ],
+    summaryKeywords: [
+      'assumptions',
+      'boxplot (1.5×IQR)',
+      'normal Q-Q',
+      'Shapiro–Wilk',
+      'outlier',
+      'Mann-Whitney',
+      'Kruskal-Wallis',
+      'log transform',
+    ],
+  },
 ];
 
 export const H7_LESSON_MAP = new Map<string, H7LessonContent>(

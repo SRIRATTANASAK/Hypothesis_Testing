@@ -53,6 +53,56 @@
       "audioId": "AUD-H7-01-05",
       "audioFile": "/audio/h7/AUD-H7-01-05.mp3",
       "enReference": "Let us try simulator S17: adjust n, δ, and SD, switch between two-sample and paired designs, and watch power and CI half-width. Then complete the guided and independent exercises, review with the 6 quiz questions, and remember: never conclude no difference from p > 0.05 alone, and always plan n from δ divided by SD before collecting data."
+    },
+    {
+      "index": 5,
+      "title": "เริ่มบทเรียน",
+      "displayScriptTh": "ยินดีต้อนรับเข้าสู่บทที่ 7.2 ตรวจข้อสมมติและข้อมูลไม่ปกติ ลองดูข้อมูลเวลาซ่อมต่อเคสของกะ A และกะ B กะละ 15 เคส กะ B มีค่าหนึ่งสูงโดดเด่นคือ 57.8 นาที ขณะที่ค่าอื่นอยู่ราว 22.7 ถึง 28.7 นาที ค่านี้อาจเปลี่ยนผลทดสอบได้",
+      "ttsCleanTh": "ยินดีต้อนรับเข้าสู่บทที่ เจ็ด จุด สอง ตรวจข้อสมมติและข้อมูลไม่ปกติ ลองดูข้อมูลเวลาซ่อมต่อเคสของกะ เอ และกะ บี กะละ สิบห้า เคส กะ บี มีค่าหนึ่งสูงโดดเด่นคือ ห้าสิบเจ็ด จุด แปด นาที ขณะที่ค่าอื่นอยู่ราว ยี่สิบสอง จุด เจ็ด ถึง ยี่สิบแปด จุด เจ็ด นาที ค่านี้อาจเปลี่ยนผลทดสอบได้",
+      "seconds": 23,
+      "audioId": "AUD-H7-02-01",
+      "audioFile": "/audio/h7/AUD-H7-02-01.mp3",
+      "enReference": "Welcome to Lesson 7.2 on checking assumptions and non-normal data. Look at the repair time per case for Shift A and Shift B, 15 cases each. Shift B has one extreme value at 57.8 minutes while the rest lie around 22.7 to 28.7 minutes, which can shift test results."
+    },
+    {
+      "index": 6,
+      "title": "ข้อสมมติของ t และ ANOVA",
+      "displayScriptTh": "การทดสอบ t และ ANOVA มีข้อสมมติ 3 ข้อ คือ ข้อมูลแต่ละค่าอิสระต่อกัน ข้อมูลใกล้ปกติซึ่งสำคัญเมื่อตัวอย่างน้อย และความแปรปรวนแต่ละกลุ่มไม่ต่างกันมาก จำไว้ว่า Welch ผ่อนปรนให้เฉพาะข้อ 3 เรื่องความแปรปรวนเท่านั้น ไม่ได้ผ่อนปรนเรื่องความอิสระและความปกติ จากนั้นไปต่อที่หน้า “อ่านภาพก่อนทดสอบ” กัน",
+      "ttsCleanTh": "การทดสอบ ที และ อโนวา มีข้อสมมติ สาม ข้อ คือ ข้อมูลแต่ละค่าอิสระต่อกัน ข้อมูลใกล้ปกติซึ่งสำคัญเมื่อตัวอย่างน้อย และความแปรปรวนแต่ละกลุ่มไม่ต่างกันมาก จำไว้ว่า เวลช์ ผ่อนปรนให้เฉพาะข้อสามเรื่องความแปรปรวนเท่านั้น ไม่ได้ผ่อนปรนเรื่องความอิสระและความปกติ จากนั้นไปต่อที่หน้า “อ่านภาพก่อนทดสอบ” กัน",
+      "seconds": 24,
+      "audioId": "AUD-H7-02-02",
+      "audioFile": "/audio/h7/AUD-H7-02-02.mp3",
+      "enReference": "The t-test and ANOVA assume three things: independent observations, approximate normality especially when sample size is small, and similar group variances. Remember that Welch relaxes only the equal-variance assumption, not independence or normality. Next, let us go to Inspect Plots Before Testing."
+    },
+    {
+      "index": 7,
+      "title": "อ่านภาพก่อนทดสอบ",
+      "displayScriptTh": "ก่อนกดรันทดสอบ ควรมองภาพ histogram, boxplot และ normal Q-Q plot ก่อนเสมอ ใน boxplot ของกะ B ค่า Q1 = 24.1, Q3 = 27.5, IQR = 3.4 รั้วบนจึงอยู่ที่ 32.6 ค่า 57.8 จึงอยู่นอกรั้ว ส่วนค่า p ของ Shapiro-Wilk ใช้เป็นข้อมูลประกอบ ไม่ใช่ตัวตัดสินเด็ดขาด จากนั้นไปต่อที่หน้า “ค่าสุดโต่งและทางเลือก” กัน",
+      "ttsCleanTh": "ก่อนกดรันทดสอบ ควรมองภาพ ฮิสโทแกรม บ็อกซ์พล็อต และ นอร์มอล คิวคิว พล็อต ก่อนเสมอ ในบ็อกซ์พล็อตของกะ บี ค่า คิวหนึ่ง เท่ากับ ยี่สิบสี่ จุด หนึ่ง คิวสาม เท่ากับ ยี่สิบเจ็ด จุด ห้า ไอคิวอาร์ เท่ากับ สาม จุด สี่ รั้วบนจึงอยู่ที่ สามสิบสอง จุด หก ค่า ห้าสิบเจ็ด จุด แปด จึงอยู่นอกรั้ว ส่วนค่า พี ของ ชาปิโร วิลก์ ใช้เป็นข้อมูลประกอบ ไม่ใช่ตัวตัดสินเด็ดขาด จากนั้นไปต่อที่หน้า “ค่าสุดโต่งและทางเลือก” กัน",
+      "seconds": 33,
+      "audioId": "AUD-H7-02-03",
+      "audioFile": "/audio/h7/AUD-H7-02-03.mp3",
+      "enReference": "Before running a test, always inspect the histogram, boxplot, and normal Q-Q plot. In Shift B's boxplot, Q1 = 24.1, Q3 = 27.5, and IQR = 3.4, putting the upper fence at 32.6 so 57.8 sits outside. Treat Shapiro-Wilk p-values as supporting context rather than a sole verdict. Next, let us go to Outliers and Alternatives."
+    },
+    {
+      "index": 8,
+      "title": "ค่าสุดโต่งและทางเลือก",
+      "displayScriptTh": "เมื่อเจอค่าสุดโต่ง ต้องหาสาเหตุก่อน ห้ามลบเงียบ ถ้ามีเหตุผลจริงให้รายงานผลทั้งแบบมีและไม่มีค่านั้น ในข้อมูลนี้ Welch แบบดิบให้ p = 0.000511 เมื่อตัด 57.8 ออก p เป็น 2.7e-5 ส่วน Mann-Whitney ให้ U = 19 และ p = 0.000114 ข้อสรุปจึงตรงกันทุกวิธี แต่ถ้ามีตั้งแต่ 3 กลุ่มขึ้นไป ให้ใช้ Kruskal-Wallis แทน จากนั้นไปต่อที่หน้า “ตัวจำลอง แบบฝึกหัด และสรุปบทที่ 7.2” กัน",
+      "ttsCleanTh": "เมื่อเจอค่าสุดโต่ง ต้องหาสาเหตุก่อน ห้ามลบเงียบ ถ้ามีเหตุผลจริงให้รายงานผลทั้งแบบมีและไม่มีค่านั้น ในข้อมูลนี้ เวลช์ แบบดิบให้ พี เท่ากับ ศูนย์ จุด ศูนย์ ศูนย์ ศูนย์ ห้า หนึ่ง หนึ่ง เมื่อตัดค่า ห้าสิบเจ็ด จุด แปด ออก พี เป็น สอง จุด เจ็ด คูณ สิบยกกำลังลบห้า ส่วน แมนน์วิทนีย์ ให้ ยู เท่ากับ สิบเก้า และ พี เท่ากับ ศูนย์ จุด ศูนย์ ศูนย์ ศูนย์ หนึ่ง หนึ่ง สี่ ข้อสรุปจึงตรงกันทุกวิธี แต่ถ้ามีตั้งแต่ สาม กลุ่มขึ้นไป ให้ใช้ ครัสคัล วอลลิส แทน จากนั้นไปต่อที่หน้า “ตัวจำลอง แบบฝึกหัด และสรุปบทที่ เจ็ด จุด สอง” กัน",
+      "seconds": 42,
+      "audioId": "AUD-H7-02-04",
+      "audioFile": "/audio/h7/AUD-H7-02-04.mp3",
+      "enReference": "When you spot an outlier, investigate its cause first and never delete it silently. If a real cause exists, report results both with and without it. Here raw Welch gives p = 0.000511, trimmed Welch gives p = 2.7e-5, and Mann-Whitney gives U = 19, p = 0.000114, so all methods agree; for 3 or more groups, use Kruskal-Wallis instead. Next, let us go to Simulator, Exercise, and Lesson 7.2 Summary."
+    },
+    {
+      "index": 9,
+      "title": "ตัวจำลอง แบบฝึกหัด และสรุปบทที่ 7.2",
+      "displayScriptTh": "มาลองเล่นตัวจำลอง S18 กัน โหลดชุดข้อมูล ht_skewed แล้วดู histogram, boxplot และ normal Q-Q ลองกดปุ่มตัดค่าสุดโต่งและแปลง ln เทียบผล Welch กับ Mann-Whitney จากนั้นทำแบบฝึกหัดและควิซ 6 ข้อ สรุปสั้นคือดูภาพก่อนเสมอ อย่าลบค่าสุดโต่งเงียบ และเลือกวิธีอิงอันดับเมื่อข้อมูลเบ้มาก",
+      "ttsCleanTh": "มาลองเล่นตัวจำลอง เอสสิบแปด กัน โหลดชุดข้อมูล เอชที สกิว แล้วดู ฮิสโทแกรม บ็อกซ์พล็อต และ นอร์มอล คิวคิว ลองกดปุ่มตัดค่าสุดโต่งและแปลง ลอการิทึม เทียบผล เวลช์ กับ แมนน์วิทนีย์ จากนั้นทำแบบฝึกหัดและควิซ หก ข้อ สรุปสั้นคือดูภาพก่อนเสมอ อย่าลบค่าสุดโต่งเงียบ และเลือกวิธีอิงอันดับเมื่อข้อมูลเบ้มาก",
+      "seconds": 24,
+      "audioId": "AUD-H7-02-05",
+      "audioFile": "/audio/h7/AUD-H7-02-05.mp3",
+      "enReference": "Let us try simulator S18: load ht_skewed, inspect the histogram, boxplot, and normal Q-Q plot, toggle outlier trimming and log transform, and compare Welch with Mann-Whitney. Then complete the exercises and 6 quiz questions, and remember: always inspect plots first, never delete outliers silently, and use rank-based tests when data are heavily skewed."
     }
   ]
 }
