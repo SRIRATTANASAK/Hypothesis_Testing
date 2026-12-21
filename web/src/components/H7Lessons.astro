@@ -4,6 +4,7 @@ import { H7_LESSON_MAP, H7_SAMPLE_SIZE_TABLE } from '../content/lessons/h7';
 import H7SlideVisual from './figures/H7SlideVisual.astro';
 import SimSampleSize from './SimSampleSize';
 import SimAssumptionChecker from './SimAssumptionChecker';
+import SimPairwise from './SimPairwise';
 import Quiz from './Quiz';
 
 interface Props {
@@ -95,6 +96,7 @@ const { lessons } = Astro.props;
                 <div class="mt-4 space-y-4">
                   {content.simId === 'S17' && <SimSampleSize client:load />}
                   {content.simId === 'S18' && <SimAssumptionChecker client:load />}
+                  {content.simId === 'S13' && <SimPairwise client:load />}
 
                   <div class="grid gap-3 text-sm sm:grid-cols-2">
                     <div class="rounded-lg border border-slate-200 bg-white p-3">

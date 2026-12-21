@@ -1,6 +1,8 @@
 ---
-import { SKEWED_DATA } from '../../lib/data';
+import { SKEWED_DATA, THREE_MACHINES_DATA } from '../../lib/data';
 import { boxplotStats } from '../../lib/assumptions';
+import { mean } from '../../lib/stats';
+import { tukeyPairwise } from '../../lib/tukey';
 
 interface Props {
   lessonId: string;
@@ -59,6 +61,28 @@ const meta: Record<string, Record<string, VisualMeta>> = {
       caption: 'ภาพ 7.2.5: ตัวจำลอง S18 สำหรับตรวจข้อสมมติฐานและเทียบ Welch กับ Mann-Whitney',
     },
   },
+  'h7-3': {
+    s1: {
+      alt: 'Group means of machines A (12.183 mm), B (12.700 mm), and C (12.403 mm) on a millimeter axis, with F = 36.48, df = (2, 15), p < 0.001, and question marks between all pairs asking which pairs differ.',
+      caption: 'ภาพ 7.3.1: ANOVA บอกว่าอย่างน้อย 1 เครื่องต่างกัน แต่ยังไม่บอกว่าคู่ไหนต่าง',
+    },
+    s2: {
+      alt: 'Comparison of overall false alarm risk across 3 pairs (A-B, A-C, B-C): pairwise t-tests at 5% each inflate overall risk up to about 14.3%, while Tukey keeps overall risk at 5%.',
+      caption: 'ภาพ 7.3.2: การทำ t-test ทีละคู่ทำให้ความเสี่ยงฟ้องผิดรวมพุ่งถึง ≈ 14.3% ขณะที่ Tukey คุมรวมที่ 5%',
+    },
+    s3: {
+      alt: 'Tukey HSD formula breakdown: MSW = 0.011058 from ANOVA Within row, q = 3.6734 for k = 3 and df = 15, yielding HSD = q * sqrt(MSW/n) = 0.1577 mm.',
+      caption: 'ภาพ 7.3.3: สูตรคำนวณผลต่างน้อยสุดที่ถือว่าต่าง (HSD) จาก MSW และตัวคูณ q',
+    },
+    s4: {
+      alt: 'Forest plot of 95% Tukey confidence intervals for A-B [-0.6744, -0.3590], A-C [-0.3777, -0.0623], and B-C [+0.1390, +0.4544] relative to the zero line, noting that CIs not crossing zero indicate a difference.',
+      caption: 'ภาพ 7.3.4: กราฟ 95% CI รายคู่ของ Tukey เทียบเส้น 0 — ทั้ง 3 คู่ไม่คร่อม 0',
+    },
+    s5: {
+      alt: 'Preview of Simulator S13 pairwise mode showing sliders for machines A, B, and C, a sketch forest plot, and a note that q changes with the number of groups.',
+      caption: 'ภาพ 7.3.5: ตัวจำลอง S13 โหมดรายคู่ (Tukey) สำหรับทดลองเลื่อนค่าเฉลี่ยและดู 95% CI',
+    },
+  },
 };
 
 const cueAtMap: Record<string, string> = {
@@ -72,12 +96,31 @@ const cueAtMap: Record<string, string> = {
   'h7-2-s3': '0,0.3,0.6,0.85',
   'h7-2-s4': '0,0.3,0.6,0.85',
   'h7-2-s5': '0,0.5',
+  'h7-3-s1': '0,0.35,0.7',
+  'h7-3-s2': '0,0.25,0.5,0.75',
+  'h7-3-s3': '0,0.25,0.5,0.75',
+  'h7-3-s4': '0,0.25,0.5,0.75',
+  'h7-3-s5': '0,0.5',
 };
 
 const skewedBoxA = boxplotStats(SKEWED_DATA.a);
 const skewedBoxB = boxplotStats(SKEWED_DATA.b);
 const skewedX = (v: number) => 110 + ((v - 10) / 50) * 470;
 const skewedMaxB = Math.max(...SKEWED_DATA.b);
+
+const h73Means = {
+  a: mean(THREE_MACHINES_DATA.a),
+  b: mean(THREE_MACHINES_DATA.b),
+  c: mean(THREE_MACHINES_DATA.c),
+};
+const h73Tukey = tukeyPairwise([
+  THREE_MACHINES_DATA.a,
+  THREE_MACHINES_DATA.b,
+  THREE_MACHINES_DATA.c,
+]);
+const h73MeanX = (v: number) => 90 + ((v - 12.0) / 0.9) * 460;
+const h73ForestX = (v: number) => 180 + ((v - -0.8) / 1.4) * 390;
+const h73Fmt = (v: number) => `${v > 0 ? '+' : ''}${v.toFixed(4)}`;
 
 const key = `${lessonId}-${screenKey}`;
 const spec = meta[lessonId]?.[screenKey];
@@ -547,6 +590,242 @@ const cueAt = cueAtMap[key] ?? '0';
             <rect x="140" y="268" width="360" height="52" fill="#eff6ff" stroke="#2563eb" stroke-width="1.8" rx="10" />
             <text x="320" y="300" fill="#1e3a8a" font-size="16" font-weight="800" text-anchor="middle">
               Welch vs Mann-Whitney
+            </text>
+          </g>
+        </g>
+      )}
+
+      {/* ==================== h7-3-s1: ANOVA บอกว่าต่าง แล้วเครื่องไหนล่ะ? ==================== */}
+      {key === 'h7-3-s1' && (
+        <g font-family="system-ui, -apple-system, sans-serif">
+          <rect x="16" y="14" width="608" height="332" fill="#ffffff" stroke="#e2e8f0" stroke-width="1.5" rx="10" />
+          <text x="32" y="44" fill="#1e3a8a" font-size="18" font-weight="800">ANOVA บอกว่าต่าง แล้วเครื่องไหนล่ะ?</text>
+
+          {/* Base: Means of A, B, C on mm axis */}
+          <line x1="70" y1="165" x2="570" y2="165" stroke="#64748b" stroke-width="2" />
+          {[12.0, 12.2, 12.4, 12.6, 12.8].map((t) => (
+            <g>
+              <line x1={h73MeanX(t)} y1="165" x2={h73MeanX(t)} y2="173" stroke="#64748b" stroke-width="1.5" />
+              <text x={h73MeanX(t)} y="192" fill="#475569" font-size="14.5" text-anchor="middle" font-family="ui-monospace, monospace">
+                {t.toFixed(1)}
+              </text>
+            </g>
+          ))}
+          <text x="580" y="170" fill="#475569" font-size="14.5" font-weight="700">mm</text>
+
+          {[
+            { label: 'A', val: h73Means.a, color: '#2563eb' },
+            { label: 'C', val: h73Means.c, color: '#0d9488' },
+            { label: 'B', val: h73Means.b, color: '#d97706' },
+          ].map((m) => (
+            <g>
+              <circle cx={h73MeanX(m.val)} cy="165" r="10" fill={m.color} stroke="#ffffff" stroke-width="2" />
+              <text x={h73MeanX(m.val)} y="140" fill="#0f172a" font-size="15" font-weight="800" text-anchor="middle">
+                {m.label} ({m.val.toFixed(3)})
+              </text>
+            </g>
+          ))}
+
+          {/* Cue 1: F, df, p */}
+          <g data-cue="1">
+            <rect x="130" y="64" width="380" height="42" fill="#eff6ff" stroke="#3b82f6" stroke-width="1.5" rx="8" />
+            <text x="320" y="91" fill="#1e3a8a" font-size="15.5" font-weight="800" text-anchor="middle">
+              F = 36.48 · df = (2, 15) · p &lt; 0.001
+            </text>
+          </g>
+
+          {/* Cue 2: Question marks between pairs */}
+          <g data-cue="2">
+            <text x={0.5 * (h73MeanX(h73Means.a) + h73MeanX(h73Means.c))} y="228" fill="#dc2626" font-size="18" font-weight="800" text-anchor="middle">
+              A–C ?
+            </text>
+            <text x={0.5 * (h73MeanX(h73Means.c) + h73MeanX(h73Means.b))} y="228" fill="#dc2626" font-size="18" font-weight="800" text-anchor="middle">
+              C–B ?
+            </text>
+            <text x="320" y="256" fill="#dc2626" font-size="16" font-weight="800" text-anchor="middle">
+              A–B ?
+            </text>
+            <rect x="130" y="276" width="380" height="46" fill="#fef2f2" stroke="#dc2626" stroke-width="1.5" rx="10" />
+            <text x="320" y="305" fill="#991b1b" font-size="16" font-weight="800" text-anchor="middle">
+              อย่างน้อย 1 เครื่องต่าง แต่คู่ไหน?
+            </text>
+          </g>
+        </g>
+      )}
+
+      {/* ==================== h7-3-s2: ความเสี่ยงฟ้องผิดรวม ==================== */}
+      {key === 'h7-3-s2' && (
+        <g font-family="system-ui, -apple-system, sans-serif">
+          <rect x="16" y="14" width="608" height="332" fill="#ffffff" stroke="#e2e8f0" stroke-width="1.5" rx="10" />
+          <text x="32" y="44" fill="#1e3a8a" font-size="18" font-weight="800">ทำไมไม่ใช้ t-test ทีละคู่?</text>
+
+          {/* Base: 3 pairs */}
+          <rect x="36" y="66" width="568" height="48" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.5" rx="8" />
+          <text x="320" y="96" fill="#0f172a" font-size="16" font-weight="700" text-anchor="middle">
+            3 คู่ที่ต้องเทียบ: A−B · A−C · B−C
+          </text>
+
+          {/* Cue 1: t-test 5% each */}
+          <g data-cue="1">
+            <rect x="36" y="130" width="568" height="46" fill="#fffbeb" stroke="#f59e0b" stroke-width="1.5" rx="8" />
+            <text x="320" y="159" fill="#92400e" font-size="16" font-weight="700" text-anchor="middle">
+              t-test ทีละคู่ คู่ละ 5%
+            </text>
+          </g>
+
+          {/* Cue 2: Overall risk bar ~14.3% */}
+          <g data-cue="2">
+            <text x="40" y="212" fill="#991b1b" font-size="15.5" font-weight="800">ความเสี่ยงรวมสูงสุด ≈ 14.3%</text>
+            <rect x="40" y="222" width="420" height="26" fill="#fee2e2" stroke="#dc2626" stroke-width="1.5" rx="6" />
+            <rect x="40" y="222" width="320" height="26" fill="#ef4444" rx="6" />
+            <text x="472" y="241" fill="#7f1d1d" font-size="14.5" font-weight="700" font-family="ui-monospace, monospace">
+              1 − 0.95³
+            </text>
+          </g>
+
+          {/* Cue 3: Tukey keeps 5% */}
+          <g data-cue="3">
+            <text x="40" y="280" fill="#065f46" font-size="15.5" font-weight="800">Tukey คุมรวมที่ 5%</text>
+            <rect x="40" y="290" width="420" height="26" fill="#ecfdf5" stroke="#059669" stroke-width="1.5" rx="6" />
+            <rect x="40" y="290" width="112" height="26" fill="#10b981" rx="6" />
+          </g>
+        </g>
+      )}
+
+      {/* ==================== h7-3-s3: สูตร HSD ==================== */}
+      {key === 'h7-3-s3' && (
+        <g font-family="system-ui, -apple-system, sans-serif">
+          <rect x="16" y="14" width="608" height="332" fill="#ffffff" stroke="#e2e8f0" stroke-width="1.5" rx="10" />
+          <text x="32" y="46" fill="#1e3a8a" font-size="18" font-weight="800">ผลต่างน้อยสุดที่ถือว่าต่าง (HSD)</text>
+
+          {/* Cue 1: MSW */}
+          <g data-cue="1">
+            <rect x="40" y="72" width="560" height="62" fill="#f8fafc" stroke="#94a3b8" stroke-width="1.5" rx="10" />
+            <text x="60" y="109" fill="#0f172a" font-size="16" font-weight="700">
+              MSW = {h73Tukey.msw.toFixed(6)} (จากแถว Within ของ ANOVA)
+            </text>
+          </g>
+
+          {/* Cue 2: q */}
+          <g data-cue="2">
+            <rect x="40" y="150" width="560" height="62" fill="#eff6ff" stroke="#3b82f6" stroke-width="1.5" rx="10" />
+            <text x="60" y="187" fill="#1e3a8a" font-size="16" font-weight="700">
+              q = {h73Tukey.qCrit.toFixed(4)} (k = 3, df = {h73Tukey.dfWithin} ซอฟต์แวร์ให้ค่า)
+            </text>
+          </g>
+
+          {/* Cue 3: HSD formula */}
+          <g data-cue="3">
+            <rect x="40" y="232" width="560" height="86" fill="#ecfdf5" stroke="#059669" stroke-width="2" rx="10" />
+            <text x="320" y="268" fill="#065f46" font-size="16" font-weight="800" text-anchor="middle">
+              HSD = q × √(MSW/n)
+            </text>
+            <text x="320" y="298" fill="#047857" font-size="15.5" font-weight="800" text-anchor="middle" font-family="ui-monospace, monospace">
+              = {h73Tukey.qCrit.toFixed(4)} × √({h73Tukey.msw.toFixed(6)}/6) = {(h73Tukey.hsd ?? 0).toFixed(4)} mm
+            </text>
+          </g>
+        </g>
+      )}
+
+      {/* ==================== h7-3-s4: Forest plot 3 คู่ ==================== */}
+      {key === 'h7-3-s4' && (
+        <g font-family="system-ui, -apple-system, sans-serif">
+          <rect x="16" y="14" width="608" height="332" fill="#ffffff" stroke="#e2e8f0" stroke-width="1.5" rx="10" />
+          <text x="32" y="44" fill="#1e3a8a" font-size="18" font-weight="800">ช่วงความเชื่อมั่น 95% รายคู่ (Tukey)</text>
+
+          {/* Base: axis & zero line */}
+          <line x1="180" y1="246" x2="570" y2="246" stroke="#64748b" stroke-width="1.8" />
+          <line x1={h73ForestX(0)} y1="68" x2={h73ForestX(0)} y2="246" stroke="#dc2626" stroke-width="2" stroke-dasharray="5 4" />
+          {[-0.8, -0.4, 0, 0.4, 0.6].map((t) => (
+            <g>
+              <line x1={h73ForestX(t)} y1="246" x2={h73ForestX(t)} y2="254" stroke="#64748b" stroke-width="1.5" />
+              <text x={h73ForestX(t)} y="272" fill="#334155" font-size="14.5" text-anchor="middle" font-family="ui-monospace, monospace">
+                {t === 0 ? '0' : t.toFixed(1)}
+              </text>
+            </g>
+          ))}
+
+          {/* Cue 1: A - B */}
+          <g data-cue="1">
+            <text x="164" y="102" fill="#0f172a" font-size="15.5" font-weight="800" text-anchor="end">A − B</text>
+            <line x1={h73ForestX(h73Tukey.pairs[0].ci[0])} y1="96" x2={h73ForestX(h73Tukey.pairs[0].ci[1])} y2="96" stroke="#0284c7" stroke-width="4" />
+            <circle cx={h73ForestX(h73Tukey.pairs[0].diff)} cy="96" r="6" fill="#0369a1" />
+            <text x="390" y="102" fill="#0369a1" font-size="14.5" font-weight="700" font-family="ui-monospace, monospace">
+              {h73Fmt(h73Tukey.pairs[0].diff)} [{h73Fmt(h73Tukey.pairs[0].ci[0])}, {h73Fmt(h73Tukey.pairs[0].ci[1])}]
+            </text>
+          </g>
+
+          {/* Cue 2: A - C */}
+          <g data-cue="2">
+            <text x="164" y="156" fill="#0f172a" font-size="15.5" font-weight="800" text-anchor="end">A − C</text>
+            <line x1={h73ForestX(h73Tukey.pairs[1].ci[0])} y1="150" x2={h73ForestX(h73Tukey.pairs[1].ci[1])} y2="150" stroke="#0284c7" stroke-width="4" />
+            <circle cx={h73ForestX(h73Tukey.pairs[1].diff)} cy="150" r="6" fill="#0369a1" />
+            <text x="390" y="156" fill="#0369a1" font-size="14.5" font-weight="700" font-family="ui-monospace, monospace">
+              {h73Fmt(h73Tukey.pairs[1].diff)} [{h73Fmt(h73Tukey.pairs[1].ci[0])}, {h73Fmt(h73Tukey.pairs[1].ci[1])}]
+            </text>
+          </g>
+
+          {/* Cue 3: B - C */}
+          <g data-cue="3">
+            <text x="164" y="210" fill="#0f172a" font-size="15.5" font-weight="800" text-anchor="end">B − C</text>
+            <line x1={h73ForestX(h73Tukey.pairs[2].ci[0])} y1="204" x2={h73ForestX(h73Tukey.pairs[2].ci[1])} y2="204" stroke="#0284c7" stroke-width="4" />
+            <circle cx={h73ForestX(h73Tukey.pairs[2].diff)} cy="204" r="6" fill="#0369a1" />
+            <text x="172" y="210" fill="#0369a1" font-size="14.5" font-weight="700" font-family="ui-monospace, monospace">
+              {h73Fmt(h73Tukey.pairs[2].diff)} [{h73Fmt(h73Tukey.pairs[2].ci[0])}, {h73Fmt(h73Tukey.pairs[2].ci[1])}]
+            </text>
+          </g>
+
+          {/* Cue 4: Badge */}
+          <g data-cue="4">
+            <rect x="170" y="290" width="300" height="40" fill="#ecfdf5" stroke="#059669" stroke-width="1.8" rx="8" />
+            <text x="320" y="316" fill="#065f46" font-size="16" font-weight="800" text-anchor="middle">
+              CI ไม่คร่อม 0 = ต่าง
+            </text>
+          </g>
+        </g>
+      )}
+
+      {/* ==================== h7-3-s5: แนะนำตัวจำลอง S13 · รายคู่ (ห้ามเฉลย +0.0800) ==================== */}
+      {key === 'h7-3-s5' && (
+        <g font-family="system-ui, -apple-system, sans-serif">
+          <rect x="16" y="14" width="608" height="332" fill="#ffffff" stroke="#e2e8f0" stroke-width="1.5" rx="10" />
+          <text x="32" y="42" fill="#1e3a8a" font-size="17" font-weight="800">เปิด S13 โหมดรายคู่เพื่อลองเลื่อนค่าเฉลี่ย</text>
+
+          <rect x="430" y="20" width="170" height="30" fill="#e0f2fe" stroke="#0284c7" stroke-width="1.5" rx="8" />
+          <text x="515" y="40" fill="#0369a1" font-size="15" font-weight="800" text-anchor="middle">S13 · รายคู่</text>
+
+          {/* Sliders sketch for A, B, C */}
+          {[
+            { label: 'เครื่อง A', y: 86, thumb: 140 },
+            { label: 'เครื่อง B', y: 142, thumb: 185 },
+            { label: 'เครื่อง C', y: 198, thumb: 158 },
+          ].map((s) => (
+            <g>
+              <text x="38" y={s.y} fill="#0f172a" font-size="15" font-weight="700">{s.label}</text>
+              <line x1="38" y1={s.y + 18} x2="228" y2={s.y + 18} stroke="#cbd5e1" stroke-width="6" stroke-linecap="round" />
+              <circle cx={s.thumb} cy={s.y + 18} r="9" fill="#0284c7" />
+            </g>
+          ))}
+
+          {/* Forest plot sketch */}
+          <rect x="260" y="74" width="340" height="172" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.5" rx="10" />
+          <line x1="430" y1="90" x2="430" y2="230" stroke="#dc2626" stroke-width="1.5" stroke-dasharray="4 4" />
+          {[
+            { y: 118, x1: 300, x2: 375, cx: 338 },
+            { y: 160, x1: 345, x2: 415, cx: 380 },
+            { y: 202, x1: 455, x2: 535, cx: 495 },
+          ].map((r) => (
+            <g>
+              <line x1={r.x1} y1={r.y} x2={r.x2} y2={r.y} stroke="#0284c7" stroke-width="4" stroke-linecap="round" />
+              <circle cx={r.cx} cy={r.y} r="6" fill="#0369a1" />
+            </g>
+          ))}
+
+          {/* Cue 1: q changes with number of groups */}
+          <g data-cue="1">
+            <rect x="130" y="270" width="380" height="50" fill="#eff6ff" stroke="#2563eb" stroke-width="1.8" rx="10" />
+            <text x="320" y="301" fill="#1e3a8a" font-size="16" font-weight="800" text-anchor="middle">
+              ตัวคูณ q เปลี่ยนตามจำนวนกลุ่ม
             </text>
           </g>
         </g>
