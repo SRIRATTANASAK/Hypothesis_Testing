@@ -294,11 +294,11 @@ export const ALL_LESSONS: Lesson[] = MODULES.flatMap((m) => m.lessons);
 export const TOTAL_LESSONS = ALL_LESSONS.length;
 export const TOTAL_MINUTES = MODULES.reduce((sum, m) => sum + m.minutes, 0);
 export const TOTAL_SIMS = 9; // ในแคตตาล็อกเหลือ S10–S18 (S01–S09 ถูกตัดออกเพราะ H1–H3 เป็นบททบทวน)
-/** เวลาแบบฝึกหัดเสริม (H1–H3 เป็นบททบทวน 30 นาที, H4–H6 225 นาที = 255 นาที) */
+/** เวลาแบบฝึกหัดเสริม (H1–H3 เป็นบททบทวน 30 นาที, H4–H7 300 นาที = 330 นาที) */
 export const PRACTICE_MINUTES = 0;
-/** เวลาเรียนรวมทั้งหลักสูตร ≈ 4.25 ชม. */
+/** เวลาเรียนรวมทั้งหลักสูตร ≈ 5.5 ชม. */
 export const TOTAL_HOURS = Math.round((TOTAL_MINUTES / 60) * 100) / 100;
-/** เวลาเฉพาะบทเรียน ≈ 4.25 ชม. */
+/** เวลาเฉพาะบทเรียน ≈ 5.5 ชม. */
 export const LESSON_HOURS = Math.round((TOTAL_MINUTES / 60) * 100) / 100;
 export const QUIZ_TOTAL = ALL_LESSONS.reduce((sum, l) => sum + l.quizCount, 0);
 

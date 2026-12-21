@@ -365,7 +365,7 @@ export async function initDeck() {
           <p class="lp-panel-title">หลักสูตร</p>
           <ul class="lp-links">
             <li><a href="${base}">หน้าแรก</a></li>
-            <li><a href="${base}path/">แผนการเรียน H1–H6</a></li>
+            <li><a href="${base}path/">แผนการเรียน H1–H7</a></li>
             <li><a href="https://srirattanasak.github.io/DOE_Training/">หลักสูตร DOE Training</a></li>
             <li><a href="https://srirattanasak.github.io/SPC_Training/">หลักสูตร SPC Training</a></li>
           </ul>
