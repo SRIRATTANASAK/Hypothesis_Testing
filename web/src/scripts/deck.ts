@@ -381,6 +381,7 @@ export async function initDeck() {
             <li><a href="${base}path/">ลำดับการเรียนที่แนะนำ</a></li>
             <li><a href="https://srirattanasak.github.io/DOE_Training/plan-sheet/">ใบวางแผนการทดลอง (DOE)</a></li>
             <li><a href="https://srirattanasak.github.io/DOE_Training/glossary/">คำศัพท์และตัวย่อ (DOE)</a></li>
+            <li><a href="${base}certificate/">ใบประกาศ (HT)</a></li>
             <li><a href="https://srirattanasak.github.io/DOE_Training/certificate/">ใบประกาศ (DOE)</a></li>
             <li><a href="${base}cheatsheet/">ใบสรุป HT หนึ่งหน้า (A4 พิมพ์ได้)</a></li>
             <li><a href="${base}downloads/HT_workbook.xlsx">สมุด Excel ตัวอย่าง (ใช้สูตร)</a></li>
