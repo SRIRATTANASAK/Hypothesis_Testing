@@ -46,10 +46,18 @@ const EXPECTED_CATALOG = [
       { number: '6.4', title: 'เลือกวิธีไหนดี (decision guide)', minutes: 25, sims: ['S16'], data: null, quizCount: 6 },
     ],
   },
+  {
+    code: 'H7',
+    recap: false,
+    spcCount: 0,
+    lessons: [
+      { number: '7.1', title: 'ขนาดตัวอย่างและ power', minutes: 25, sims: ['S17'], data: 'ht_sample_size.csv', quizCount: 6 },
+    ],
+  },
 ];
 
 describe('Hypothesis Testing course catalog', () => {
-  it('matches H1-H3 recap and H4-H6 lessons in order', () => {
+  it('matches H1-H3 recap and H4-H7 lessons in order', () => {
     expect(MODULES).toHaveLength(EXPECTED_CATALOG.length);
     MODULES.forEach((mod, mi) => {
       const expMod = EXPECTED_CATALOG[mi];
@@ -85,15 +93,15 @@ describe('Hypothesis Testing course catalog', () => {
     });
   });
 
-  it('matches updated totals (9 lessons, 255 min, 4.25 h, 48 quiz, 7 sims, 5 outcomes)', () => {
-    expect(TOTAL_LESSONS).toBe(9);
-    expect(ALL_LESSONS).toHaveLength(9);
-    expect(TOTAL_MINUTES).toBe(255);
+  it('matches updated totals (10 lessons, 280 min, 4.67 h, 54 quiz, 8 sims, 5 outcomes)', () => {
+    expect(TOTAL_LESSONS).toBe(10);
+    expect(ALL_LESSONS).toHaveLength(10);
+    expect(TOTAL_MINUTES).toBe(280);
     expect(PRACTICE_MINUTES).toBe(0);
-    expect(LESSON_HOURS).toBe(4.25);
-    expect(TOTAL_HOURS).toBe(4.25);
-    expect(QUIZ_TOTAL).toBe(48);
-    expect(TOTAL_SIMS).toBe(7);
+    expect(LESSON_HOURS).toBe(4.67);
+    expect(TOTAL_HOURS).toBe(4.67);
+    expect(QUIZ_TOTAL).toBe(54);
+    expect(TOTAL_SIMS).toBe(8);
     expect(OUTCOMES).toHaveLength(5);
   });
 });

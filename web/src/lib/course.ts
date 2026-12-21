@@ -1,4 +1,4 @@
-/** แคตตาล็อกหลักสูตร Hypothesis Testing (H1–H6, 19 บท) — ที่เดียวที่หน้าเว็บอ่านโครงสร้าง */
+/** แคตตาล็อกหลักสูตร Hypothesis Testing (H1–H7) — ที่เดียวที่หน้าเว็บอ่านโครงสร้าง */
 
 export interface Lesson {
   id: string;
@@ -251,12 +251,31 @@ export const MODULES: Module[] = [
       },
     ],
   },
+  {
+    id: 'h7',
+    slug: 'h7',
+    code: 'H7',
+    title: 'บทเสริม: วางแผนและตรวจสอบ',
+    goal: 'วางแผนขนาดตัวอย่างและ power ตรวจข้อสมมติ และเปรียบเทียบรายคู่หลัง ANOVA ก่อนและหลังการทดลองจริง',
+    minutes: 25,
+    lessons: [
+      {
+        id: 'h7-1',
+        number: '7.1',
+        title: 'ขนาดตัวอย่างและ power',
+        minutes: 25,
+        sims: ['S17'],
+        data: 'ht_sample_size.csv',
+        quizCount: 6,
+      },
+    ],
+  },
 ];
 
 export const ALL_LESSONS: Lesson[] = MODULES.flatMap((m) => m.lessons);
 export const TOTAL_LESSONS = ALL_LESSONS.length;
 export const TOTAL_MINUTES = MODULES.reduce((sum, m) => sum + m.minutes, 0);
-export const TOTAL_SIMS = 7; // ในแคตตาล็อกเหลือ S10–S16 (S01–S09 ถูกตัดออกเพราะ H1–H3 เป็นบททบทวน)
+export const TOTAL_SIMS = 8; // ในแคตตาล็อกเหลือ S10–S17 (S01–S09 ถูกตัดออกเพราะ H1–H3 เป็นบททบทวน)
 /** เวลาแบบฝึกหัดเสริม (H1–H3 เป็นบททบทวน 30 นาที, H4–H6 225 นาที = 255 นาที) */
 export const PRACTICE_MINUTES = 0;
 /** เวลาเรียนรวมทั้งหลักสูตร ≈ 4.25 ชม. */
