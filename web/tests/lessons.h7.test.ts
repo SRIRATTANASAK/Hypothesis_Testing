@@ -1,10 +1,10 @@
 import { describe, expect, it } from 'vitest';
 import { H7_LESSON_MAP, H7_LESSONS } from '../src/content/lessons/h7';
 
-describe('lessons/h7.ts — H7.1 & H7.2 content, quiz & guards', () => {
-  it('exports 2 lessons (h7-1, h7-2) with 5 non-empty screens s1–s5 and enReference', () => {
-    expect(H7_LESSONS).toHaveLength(2);
-    const expectedIds = ['h7-1', 'h7-2'];
+describe('lessons/h7.ts — H7.1, H7.2 & H7.3 content, quiz & guards', () => {
+  it('exports 3 lessons (h7-1, h7-2, h7-3) with 5 non-empty screens s1–s5 and enReference', () => {
+    expect(H7_LESSONS).toHaveLength(3);
+    const expectedIds = ['h7-1', 'h7-2', 'h7-3'];
     const expectedKeys = ['s1', 's2', 's3', 's4', 's5'];
 
     H7_LESSONS.forEach((lesson, li) => {
@@ -24,6 +24,7 @@ describe('lessons/h7.ts — H7.1 & H7.2 content, quiz & guards', () => {
     const expectedAnswersByLesson: Record<string, number[]> = {
       'h7-1': [1, 3, 0, 2, 1, 3],
       'h7-2': [2, 0, 3, 1, 2, 0],
+      'h7-3': [1, 2, 0, 3, 1, 2],
     };
 
     H7_LESSONS.forEach((lesson) => {
@@ -57,6 +58,16 @@ describe('lessons/h7.ts — H7.1 & H7.2 content, quiz & guards', () => {
     const h72Text = `${h72.exercise.guided} ${h72.exercise.independent}`;
     expect(h72Text).not.toContain('0.000114');
     expect(h72Text).not.toContain('0.000511');
+
+    const h73 = H7_LESSONS[2];
+    expect(h73.exercise.guided.trim().length).toBeGreaterThan(0);
+    expect(h73.exercise.independent.trim().length).toBeGreaterThan(0);
+    expect(h73.answerKey.guided.trim().length).toBeGreaterThan(0);
+    expect(h73.answerKey.independent.trim().length).toBeGreaterThan(0);
+
+    const h73Text = `${h73.exercise.guided} ${h73.exercise.independent}`;
+    expect(h73Text).not.toContain('0.0800');
+    expect(h73Text).not.toContain('คร่อม 0 ส่วน');
   });
 
   it('exposes H7_LESSON_MAP.get("h7-1") and H7_LESSON_MAP.get("h7-2")', () => {

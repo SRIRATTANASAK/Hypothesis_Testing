@@ -257,7 +257,7 @@ export const MODULES: Module[] = [
     code: 'H7',
     title: 'บทเสริม: วางแผนและตรวจสอบ',
     goal: 'วางแผนขนาดตัวอย่างและ power ตรวจข้อสมมติ และเปรียบเทียบรายคู่หลัง ANOVA ก่อนและหลังการทดลองจริง',
-    minutes: 50,
+    minutes: 75,
     lessons: [
       {
         id: 'h7-1',
@@ -275,6 +275,15 @@ export const MODULES: Module[] = [
         minutes: 25,
         sims: ['S18'],
         data: 'ht_skewed.csv',
+        quizCount: 6,
+      },
+      {
+        id: 'h7-3',
+        number: '7.3',
+        title: 'เปรียบเทียบรายคู่หลัง ANOVA (Tukey)',
+        minutes: 25,
+        sims: ['S13'],
+        data: 'ht_three_machines.csv',
         quizCount: 6,
       },
     ],

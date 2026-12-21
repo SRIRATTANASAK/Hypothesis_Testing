@@ -103,6 +103,56 @@
       "audioId": "AUD-H7-02-05",
       "audioFile": "/audio/h7/AUD-H7-02-05.mp3",
       "enReference": "Let us try simulator S18: load ht_skewed, inspect the histogram, boxplot, and normal Q-Q plot, toggle outlier trimming and log transform, and compare Welch with Mann-Whitney. Then complete the exercises and 6 quiz questions, and remember: always inspect plots first, never delete outliers silently, and use rank-based tests when data are heavily skewed."
+    },
+    {
+      "index": 10,
+      "title": "เริ่มบทเรียน",
+      "displayScriptTh": "ยินดีต้อนรับเข้าสู่บทที่ 7.3 เปรียบเทียบรายคู่หลัง ANOVA ด้วย Tukey จากบท 6.1 ข้อมูล 3 เครื่อง เครื่องละ 6 ชิ้น ให้ค่า F = 36.48 และ p น้อยกว่า 0.001 ซึ่งบอกเพียงว่าอย่างน้อย 1 เครื่องต่าง แต่ยังไม่รู้ว่าคู่ไหนต่าง บทนี้จะพาไปอ่านผลรายคู่และช่วงความเชื่อมั่นให้ชัด",
+      "ttsCleanTh": "ยินดีต้อนรับเข้าสู่บทที่ เจ็ด จุด สาม เปรียบเทียบรายคู่หลัง อโนวา ด้วย ทูกีย์ จากบท หก จุด หนึ่ง ข้อมูล สาม เครื่อง เครื่องละ หก ชิ้น ให้ค่า เอฟ เท่ากับ สามสิบหก จุด สี่แปด และ พี น้อยกว่า ศูนย์ จุด ศูนย์ ศูนย์ หนึ่ง ซึ่งบอกเพียงว่าอย่างน้อย หนึ่ง เครื่องต่าง แต่ยังไม่รู้ว่าคู่ไหนต่าง บทนี้จะพาไปอ่านผลรายคู่และช่วงความเชื่อมั่นให้ชัด",
+      "seconds": 28,
+      "audioId": "AUD-H7-03-01",
+      "audioFile": "/audio/h7/AUD-H7-03-01.mp3",
+      "enReference": "Welcome to Lesson 7.3 on post-ANOVA pairwise comparisons with Tukey. In Lesson 6.1, three machines with 6 parts each gave F = 36.48 and p < 0.001, telling us at least one machine differs without naming which pair. This lesson shows how to read pairwise differences and confidence intervals clearly."
+    },
+    {
+      "index": 11,
+      "title": "ทำไมไม่ทดสอบ t ทีละคู่",
+      "displayScriptTh": "เมื่อเทียบ 3 เครื่องจะมีทั้งหมด 3 คู่ ถ้าเราใช้ t-test ทีละคู่ที่ α = 0.05 ความเสี่ยงฟ้องผิดรวมจะพุ่งสูงสุดราว 14.3% จากสูตร 1 ลบ 0.95 ยกกำลัง 3 แต่ Tukey HSD ช่วยคุมความเสี่ยงรวมของทั้ง 3 คู่ไว้ที่ 5% ตามเดิม จากนั้นไปต่อที่หน้า “หลักการ Tukey แบบใช้เป็น” กัน",
+      "ttsCleanTh": "เมื่อเทียบ สาม เครื่องจะมีทั้งหมด สาม คู่ ถ้าเราใช้ ทีเทสต์ ทีละคู่ที่ แอลฟา เท่ากับ ศูนย์ จุด ศูนย์ ห้า ความเสี่ยงฟ้องผิดรวมจะพุ่งสูงสุดราว สิบสี่ จุด สาม เปอร์เซ็นต์ จากสูตร หนึ่ง ลบ ศูนย์ จุด เก้าห้า ยกกำลัง สาม แต่ ทูกีย์ เอชเอสดี ช่วยคุมความเสี่ยงรวมของทั้ง สาม คู่ไว้ที่ ห้า เปอร์เซ็นต์ ตามเดิม จากนั้นไปต่อที่หน้า “หลักการ ทูกีย์ แบบใช้เป็น” กัน",
+      "seconds": 29,
+      "audioId": "AUD-H7-03-02",
+      "audioFile": "/audio/h7/AUD-H7-03-02.mp3",
+      "enReference": "Comparing 3 machines means 3 pairs. Running separate t-tests at α = 0.05 inflates the overall false-positive risk to about 14.3% via 1 minus 0.95 cubed. Tukey HSD controls the family-wise error rate across all 3 pairs at 5%. Next, let us go to Tukey Principles in Practice."
+    },
+    {
+      "index": 12,
+      "title": "หลักการ Tukey แบบใช้เป็น",
+      "displayScriptTh": "Tukey ใช้ค่า MSW = 0.011058 จากแถว Within ของตาราง ANOVA ร่วมกับตัวคูณ q = 3.6734 จากซอฟต์แวร์ ได้ผลต่างน้อยสุดที่ถือว่าต่าง หรือ HSD = 0.1577 มิลลิเมตร คู่ใดต่างเกินค่านี้ถือว่าต่างที่ระดับ 5% แต่ถ้าความแปรปรวนต่างกันมากให้ใช้ Games-Howell แทน จากนั้นไปต่อที่หน้า “อ่านผลรายคู่” กัน",
+      "ttsCleanTh": "ทูกีย์ ใช้ค่า เอ็มเอสดับเบิลยู เท่ากับ ศูนย์ จุด ศูนย์ หนึ่ง หนึ่ง ศูนย์ ห้า แปด จากแถว วิทอิน ของตาราง อโนวา ร่วมกับตัวคูณ คิว เท่ากับ สาม จุด หก เจ็ด สาม สี่ จากซอฟต์แวร์ ได้ผลต่างน้อยสุดที่ถือว่าต่าง หรือ เอชเอสดี เท่ากับ ศูนย์ จุด หนึ่ง ห้า เจ็ด เจ็ด มิลลิเมตร คู่ใดต่างเกินค่านี้ถือว่าต่างที่ระดับ ห้า เปอร์เซ็นต์ แต่ถ้าความแปรปรวนต่างกันมากให้ใช้ เกมส์ โฮเวลล์ แทน จากนั้นไปต่อที่หน้า “อ่านผลรายคู่” กัน",
+      "seconds": 34,
+      "audioId": "AUD-H7-03-03",
+      "audioFile": "/audio/h7/AUD-H7-03-03.mp3",
+      "enReference": "Tukey combines MSW = 0.011058 from the ANOVA Within row with the software critical value q = 3.6734 to get HSD = 0.1577 mm. Any pair differing by more than this is significant at 5%; if variances differ greatly, use Games-Howell instead. Next, let us go to Reading Pairwise Results."
+    },
+    {
+      "index": 13,
+      "title": "อ่านผลรายคู่",
+      "displayScriptTh": "ดูช่วงความเชื่อมั่น 95% ของแต่ละคู่ ถ้าไม่คร่อม 0 แปลว่าต่างกัน ข้อมูล 3 เครื่องนี้ได้ A ลบ B = -0.5167, A ลบ C = -0.2200 และ B ลบ C = +0.2967 ซึ่งทุกคู่ไม่คร่อม 0 จึงต่างกันทั้งหมด ใช้ Tukey เมื่อ ANOVA มีนัยสำคัญและข้อมูลใกล้ปกติ จากนั้นไปต่อที่หน้า “ตัวจำลอง แบบฝึกหัด และสรุปบทที่ 7.3” กัน",
+      "ttsCleanTh": "ดูช่วงความเชื่อมั่น เก้าสิบห้า เปอร์เซ็นต์ ของแต่ละคู่ ถ้าไม่คร่อม ศูนย์ แปลว่าต่างกัน ข้อมูล สาม เครื่องนี้ได้ เอ ลบ บี เท่ากับ ลบ ศูนย์ จุด ห้า หนึ่ง หก เจ็ด เอ ลบ ซี เท่ากับ ลบ ศูนย์ จุด สอง สอง ศูนย์ ศูนย์ และ บี ลบ ซี เท่ากับ บวก ศูนย์ จุด สอง เก้า หก เจ็ด ซึ่งทุกคู่ไม่คร่อม ศูนย์ จึงต่างกันทั้งหมด ใช้ ทูกีย์ เมื่อ อโนวา มีนัยสำคัญและข้อมูลใกล้ปกติ จากนั้นไปต่อที่หน้า “ตัวจำลอง แบบฝึกหัด และสรุปบทที่ เจ็ด จุด สาม” กัน",
+      "seconds": 36,
+      "audioId": "AUD-H7-03-04",
+      "audioFile": "/audio/h7/AUD-H7-03-04.mp3",
+      "enReference": "Check each 95% confidence interval: if it excludes 0, the pair differs. Here A minus B is -0.5167, A minus C is -0.2200, and B minus C is +0.2967, so all three pairs differ significantly. Use Tukey after a significant ANOVA when data are approximately normal. Next, let us go to Simulator, Exercise, and Lesson 7.3 Summary."
+    },
+    {
+      "index": 14,
+      "title": "ตัวจำลอง แบบฝึกหัด และสรุปบทที่ 7.3",
+      "displayScriptTh": "มาลองเล่นตัวจำลอง S13 โหมดรายคู่ กัน ลองเลื่อนค่าเฉลี่ยของเครื่อง A, B และ C แล้วสังเกต CI รายคู่ของ Tukey และค่า HSD จากนั้นทำแบบฝึกหัดทั้งสองข้อและควิซ 6 ข้อ สรุปสั้นคืออย่าใช้ t-test ทีละคู่หลัง ANOVA ให้ใช้ Tukey เพื่อคุมความเสี่ยงรวมและดูว่า CI คร่อม 0 หรือไม่",
+      "ttsCleanTh": "มาลองเล่นตัวจำลอง เอสสิบสาม โหมดรายคู่ กัน ลองเลื่อนค่าเฉลี่ยของเครื่อง เอ บี และ ซี แล้วสังเกต ซีไอ รายคู่ของ ทูกีย์ และค่า เอชเอสดี จากนั้นทำแบบฝึกหัดทั้งสองข้อและควิซ หก ข้อ สรุปสั้นคืออย่าใช้ ทีเทสต์ ทีละคู่หลัง อโนวา ให้ใช้ ทูกีย์ เพื่อคุมความเสี่ยงรวมและดูว่า ซีไอ คร่อม ศูนย์ หรือไม่",
+      "seconds": 24,
+      "audioId": "AUD-H7-03-05",
+      "audioFile": "/audio/h7/AUD-H7-03-05.mp3",
+      "enReference": "Let us try simulator S13 in pairwise mode: shift the means of machines A, B, and C and watch Tukey pairwise CIs and HSD update. Then complete both exercises and the 6 quiz questions, and remember: avoid separate t-tests after ANOVA, use Tukey to control overall error, and check whether each CI excludes 0."
     }
   ]
 }

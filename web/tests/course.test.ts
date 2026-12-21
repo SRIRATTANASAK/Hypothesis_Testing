@@ -53,6 +53,7 @@ const EXPECTED_CATALOG = [
     lessons: [
       { number: '7.1', title: 'ขนาดตัวอย่างและ power', minutes: 25, sims: ['S17'], data: 'ht_sample_size.csv', quizCount: 6 },
       { number: '7.2', title: 'ตรวจข้อสมมติและข้อมูลไม่ปกติ', minutes: 25, sims: ['S18'], data: 'ht_skewed.csv', quizCount: 6 },
+      { number: '7.3', title: 'เปรียบเทียบรายคู่หลัง ANOVA (Tukey)', minutes: 25, sims: ['S13'], data: 'ht_three_machines.csv', quizCount: 6 },
     ],
   },
 ];
@@ -94,14 +95,14 @@ describe('Hypothesis Testing course catalog', () => {
     });
   });
 
-  it('matches updated totals (11 lessons, 305 min, 5.08 h, 60 quiz, 9 sims, 5 outcomes)', () => {
-    expect(TOTAL_LESSONS).toBe(11);
-    expect(ALL_LESSONS).toHaveLength(11);
-    expect(TOTAL_MINUTES).toBe(305);
+  it('matches updated totals (12 lessons, 330 min, 5.5 h, 66 quiz, 9 sims, 5 outcomes)', () => {
+    expect(TOTAL_LESSONS).toBe(12);
+    expect(ALL_LESSONS).toHaveLength(12);
+    expect(TOTAL_MINUTES).toBe(330);
     expect(PRACTICE_MINUTES).toBe(0);
-    expect(LESSON_HOURS).toBe(5.08);
-    expect(TOTAL_HOURS).toBe(5.08);
-    expect(QUIZ_TOTAL).toBe(60);
+    expect(LESSON_HOURS).toBe(5.5);
+    expect(TOTAL_HOURS).toBe(5.5);
+    expect(QUIZ_TOTAL).toBe(66);
     expect(TOTAL_SIMS).toBe(9);
     expect(OUTCOMES).toHaveLength(5);
   });

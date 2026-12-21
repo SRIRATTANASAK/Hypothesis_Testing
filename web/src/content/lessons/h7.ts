@@ -367,6 +367,163 @@ export const H7_LESSONS: H7LessonContent[] = [
       'log transform',
     ],
   },
+  {
+    id: 'h7-3',
+    code: '7.3',
+    title: 'เปรียบเทียบรายคู่หลัง ANOVA (Tukey)',
+    simId: 'S13',
+    screens: [
+      {
+        key: 's1',
+        title: 'ANOVA บอกว่าต่าง แล้วเครื่องไหนล่ะ?',
+        paragraphs: [
+          'ทบทวนผล ANOVA จากบท 6.1 สำหรับข้อมูล 3 เครื่อง (A, B, C) เครื่องละ 6 ชิ้น ที่มีค่าเฉลี่ย A = 12.183, B = 12.700 และ C = 12.403 mm: เราได้ F = 36.48, df = (2, 15), p < 0.001 ซึ่งบอกเพียงว่าอย่างน้อย 1 เครื่องต่าง แต่ไม่ได้ระบุว่าคู่ไหนต่างกัน',
+        ],
+        bullets: [
+          'ต่อจาก ANOVA ไปตอบได้ว่าเครื่องไหนต่างจากเครื่องไหนอย่างชัดเจน',
+          'อ่านผล Tukey เป็น ทั้งผลต่างค่าเฉลี่ย ช่วงความเชื่อมั่น (CI) รายคู่ และค่า p ที่ปรับแล้ว',
+          'เข้าใจว่าทำไมจึงไม่ควรใช้ t-test ทีละคู่หลัง ANOVA',
+        ],
+        enReference:
+          'Reviewing the ANOVA result from Lesson 6.1 for three machines (A, B, C) with 6 parts each (means 12.183, 12.700, and 12.403 mm): F = 36.48, df = (2, 15), p < 0.001 tells us at least one machine differs, not which pair. After this lesson, you will be able to identify which pairs differ after ANOVA, read Tukey pairwise differences, confidence intervals, and adjusted p-values, and understand why running separate t-tests is inappropriate.',
+      },
+      {
+        key: 's2',
+        title: 'ทำไมไม่ t-test ทีละคู่',
+        paragraphs: [
+          'เมื่อมี 3 เครื่องจะมีคู่ที่ต้องเทียบทั้งหมด 3 คู่ หากทำ t-test ทีละคู่ที่ α = 0.05 ต่อคู่ ความเสี่ยงฟ้องผิดรวม (FWER) จะพุ่งสูงสุดราว 14.3% แทนที่จะคุมไว้ที่ 5%',
+          'วิธี Tukey HSD ช่วยคุมความเสี่ยงฟ้องผิดรวมของทั้ง 3 คู่ให้อยู่ที่ 5% ตามที่ตั้งใจไว้ ต่อยอดจากบท 6.1 โดยตรง',
+        ],
+        formulas: ['1 − 0.95³ ≈ 0.1426'],
+        enReference:
+          'With 3 machines there are 3 pairs to compare. Running separate t-tests at α = 0.05 per pair inflates the family-wise error rate (FWER) up to about 14.3%. Tukey HSD controls the overall false-positive risk across all 3 pairs at 5%, building directly on Lesson 6.1.',
+      },
+      {
+        key: 's3',
+        title: 'หลักการ Tukey แบบใช้เป็น',
+        paragraphs: [
+          'Tukey ใช้ค่า MSW จากตาราง ANOVA แถว Within ร่วมกับตัวคูณ q จากการแจกแจง studentized range (ซึ่งซอฟต์แวร์คำนวณให้) เพื่อหา "ผลต่างน้อยสุดที่ถือว่าต่าง" หรือ HSD',
+          'สำหรับข้อมูล 3 เครื่อง (MSW = 0.011058, k = 3, df = 15, n = 6 ต่อกลุ่ม) ผลต่างค่าเฉลี่ยของคู่ใดที่ใหญ่กว่า 0.1577 mm ถือว่าต่างกันที่ระดับนัยสำคัญ 5% (กรณีกลุ่มขนาดเท่ากัน) หากความแปรปรวนของแต่ละกลุ่มต่างกันมาก ให้เลือกใช้ Games-Howell แทน',
+        ],
+        formulas: ['HSD = q × √(MSW / n) = 3.6734 × √(0.011058 / 6) = 0.1577 mm'],
+        enReference:
+          'Tukey uses MSW from the ANOVA Within row and the critical value q from the studentized range distribution (provided by software) to compute the Honestly Significant Difference (HSD). With MSW = 0.011058, k = 3, df = 15, and n = 6 per group, any pairwise mean difference larger than 0.1577 mm is significant at the 5% level for equal group sizes. When group variances differ substantially, use Games-Howell instead.',
+      },
+      {
+        key: 's4',
+        title: 'อ่านผลรายคู่',
+        paragraphs: [
+          'วิธีอ่านผล Tukey ให้ดูที่ช่วงความเชื่อมั่น 95% ของแต่ละคู่: ถ้า CI ไม่คร่อม 0 แปลว่าคู่นั้นต่างกันอย่างมีนัยสำคัญ จากข้อมูล 3 เครื่องพบว่าทั้ง 3 คู่ต่างกันทั้งหมด',
+          'หากเทียบกับ t-test ทีละคู่แบบไม่ปรับค่าจะได้ p = 1.2e-5, 0.0029 และ 0.00066 ซึ่งตัวเลขใกล้เคียงกันแต่ความเสี่ยงฟ้องผิดรวมสูงกว่า ทั้งนี้ควรใช้ Tukey หลัง ANOVA มีนัยสำคัญ ข้อมูลใกล้ปกติ และความแปรปรวนใกล้เคียงกัน',
+        ],
+        bullets: [
+          'A − B = −0.5167; CI 95% [−0.6744, −0.3590]; p < 0.001',
+          'A − C = −0.2200; CI 95% [−0.3777, −0.0623]; p = 0.0066',
+          'B − C = +0.2967; CI 95% [+0.1390, +0.4544]; p < 0.001',
+        ],
+        enReference:
+          'To read Tukey output, check whether each 95% CI excludes 0; here all three pairs are significant: A − B = −0.5167 [−0.6744, −0.3590], p < 0.001; A − C = −0.2200 [−0.3777, −0.0623], p = 0.0066; B − C = +0.2967 [+0.1390, +0.4544], p < 0.001. Unadjusted pairwise t-tests give p = 1.2e-5, 0.0029, and 0.00066 with higher overall error risk. Use Tukey after a significant ANOVA when data are approximately normal with similar variances.',
+      },
+      {
+        key: 's5',
+        title: 'ตัวจำลอง S13 โหมดรายคู่ แบบฝึกหัด และสรุป',
+        paragraphs: [
+          'ใช้ตัวจำลอง S13 โหมดรายคู่ เพื่อลองเลื่อนค่าเฉลี่ยของเครื่อง A, B และ C แล้วสังเกตการเปลี่ยนแปลงของ CI รายคู่ของ Tukey ค่า HSD และตัวคูณ q แบบทันที',
+        ],
+        enReference:
+          'Use simulator S13 in pairwise mode to shift the means of machines A, B, and C and observe how Tukey pairwise CIs, HSD, and the critical q value update.',
+      },
+    ],
+    exercise: {
+      guided:
+        'ในตัวจำลอง S13 โหมดรายคู่ ใช้ค่าตั้งต้น ดู CI ของแต่ละคู่ แล้วบอกว่าคู่ใดต่างกันโดยดูว่า CI คร่อม 0 หรือไม่',
+      independent:
+        'เลื่อนเครื่อง C ลง 0.30 mm ในตัวจำลอง แล้วบอกว่าคู่ใดเปลี่ยนจากต่างเป็นไม่ต่าง พร้อมอธิบายเหตุผลด้วยค่า HSD',
+    },
+    answerKey: {
+      guided: 'ทั้ง 3 คู่ (A−B, A−C, B−C) ต่างกัน เพราะ CI ของทุกคู่ไม่คร่อม 0',
+      independent:
+        'คู่ A−C เปลี่ยนเป็นไม่ต่าง: ผลต่างเหลือ +0.0800 mm น้อยกว่า HSD 0.1577 mm และ CI [−0.0777, +0.2377] คร่อม 0 ส่วน A−B และ B−C ยังต่าง',
+    },
+    quiz: [
+      {
+        id: 'h7-3-q1',
+        question: 'ANOVA ได้ F = 36.48, p < 0.001 บอกอะไร?',
+        choices: [
+          'ทุกเครื่องมีค่าเฉลี่ยต่างกันทั้งหมดทุกคู่',
+          'อย่างน้อยหนึ่งเครื่องต่าง แต่ไม่ได้ระบุว่าคู่ไหน',
+          'เครื่อง B มีค่าเฉลี่ยสูงกว่าเครื่อง A และ C แน่นอน',
+          'ข้อมูลไม่ปกติและต้องใช้ Kruskal-Wallis ทันที',
+        ],
+        answer: 1,
+        why: 'F-test ใน ANOVA ทดสอบสมมติฐานรวมว่าอย่างน้อยหนึ่งกลุ่มต่างกัน แต่ไม่ได้บอกว่าคู่ใดบ้างที่ต่าง จึงต้องทำ post-hoc ต่อ',
+      },
+      {
+        id: 'h7-3-q2',
+        question: 'ทำ t-test ทีละ 3 คู่ที่ α = 0.05 ต่อคู่ ความเสี่ยงฟ้องผิดรวมสูงสุดประมาณเท่าใด?',
+        choices: ['5%', '10%', '14.3%', '15.0%'],
+        answer: 2,
+        why: 'ความเสี่ยงฟ้องผิดรวมคำนวณจาก 1 − (1 − 0.05)³ = 1 − 0.95³ ≈ 0.1426 หรือราว 14.3% ไม่ใช่การนำ 3 × 5% มาบวกกันตรง ๆ',
+      },
+      {
+        id: 'h7-3-q3',
+        question: 'HSD = 0.1577 mm แปลว่าอะไร (กรณีกลุ่มขนาดเท่ากัน)?',
+        choices: [
+          'ผลต่างค่าเฉลี่ยของคู่ใดที่ใหญ่กว่า 0.1577 mm ถือว่าต่างที่ระดับ 5%',
+          'ค่าเบี่ยงเบนมาตรฐานรวมของทุกเครื่องเท่ากับ 0.1577 mm',
+          'ค่าเฉลี่ยของเครื่อง A ต้องไม่เกิน 0.1577 mm',
+          'ความน่าจะเป็นที่ข้อมูลจะผิดพลาดเท่ากับ 0.1577',
+        ],
+        answer: 0,
+        why: 'HSD (Honestly Significant Difference) คือเกณฑ์ผลต่างค่าเฉลี่ยขั้นต่ำที่ถือว่าแตกต่างกันอย่างมีนัยสำคัญทางสถิติที่ระดับ α = 0.05',
+      },
+      {
+        id: 'h7-3-q4',
+        question: 'CI ของ Tukey สำหรับ A − C = [−0.3777, −0.0623] อ่านว่าอย่างไร?',
+        choices: [
+          'คร่อม 0 จึงไม่ต่างกันอย่างมีนัยสำคัญ',
+          'ไม่คร่อม 0 จึงต่าง และ A สูงกว่า C',
+          'ไม่สามารถสรุปได้เพราะค่าติดลบทั้งหมด',
+          'ไม่คร่อม 0 จึงต่าง และ A ต่ำกว่า C',
+        ],
+        answer: 3,
+        why: 'ช่วง [−0.3777, −0.0623] อยู่ฝั่งลบทั้งหมดและไม่คร่อม 0 แสดงว่า A − C < 0 อย่างมีนัยสำคัญ นั่นคือ A ต่ำกว่า C',
+      },
+      {
+        id: 'h7-3-q5',
+        question: 'ค่า MSW ที่ใช้ในการคำนวณ Tukey ได้มาจากไหน?',
+        choices: [
+          'ตาราง ANOVA แถวระหว่างกลุ่ม (Between)',
+          'ตาราง ANOVA แถวภายในกลุ่ม (Within)',
+          'ค่าเฉลี่ยของส่วนเบี่ยงเบนมาตรฐานทั้ง 3 กลุ่ม',
+          'ผลต่างระหว่างค่าสูงสุดกับค่าต่ำสุดของข้อมูลทั้งหมด',
+        ],
+        answer: 1,
+        why: 'MSW (Mean Square Within) มาจากแถวภายในกลุ่มของตาราง ANOVA ซึ่งสะท้อนความแปรปรวนของความคลาดเคลื่อนรวม',
+      },
+      {
+        id: 'h7-3-q6',
+        question: 'Tukey ใช้ได้ดีเมื่อไร?',
+        choices: [
+          'ก่อนทำ ANOVA ทุกครั้งเพื่อลดจำนวนการทดสอบ',
+          'เมื่อมีเพียง 2 กลุ่มและข้อมูลเบ้มาก',
+          'หลัง ANOVA มีนัยสำคัญ ข้อมูลใกล้ปกติ และความแปรปรวนของกลุ่มใกล้เคียงกัน',
+          'เมื่อความแปรปรวนของแต่ละกลุ่มต่างกันมากเป็นพิเศษ',
+        ],
+        answer: 2,
+        why: 'Tukey HSD เหมาะสำหรับเปรียบเทียบรายคู่หลัง ANOVA มีนัยสำคัญ ภายใต้ข้อสมมติข้อมูลใกล้ปกติและความแปรปรวนใกล้เคียงกัน',
+      },
+    ],
+    summaryKeywords: [
+      'Tukey HSD',
+      'post-hoc',
+      'FWER',
+      'studentized range',
+      'MSW',
+      'pairwise CI',
+      'Games-Howell',
+    ],
+  },
 ];
 
 export const H7_LESSON_MAP = new Map<string, H7LessonContent>(
