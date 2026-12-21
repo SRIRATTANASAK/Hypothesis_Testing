@@ -1,4 +1,7 @@
 ---
+import { SKEWED_DATA } from '../../lib/data';
+import { boxplotStats } from '../../lib/assumptions';
+
 interface Props {
   lessonId: string;
   screenKey: 's1' | 's2' | 's3' | 's4' | 's5';
@@ -34,6 +37,28 @@ const meta: Record<string, Record<string, VisualMeta>> = {
       caption: 'ภาพ 7.1.5: ตัวจำลอง S17 สำหรับทดลองปรับ n, δ, SD และดูเส้นโค้ง power เทียบเป้า 80%',
     },
   },
+  'h7-2': {
+    s1: {
+      alt: 'Horizontal dot plot of repair time per case for Shift A and Shift B (15 cases each) on a 10 to 60 minute axis, highlighting the 57.8 minute outlier in Shift B and asking whether this value pulls the test result.',
+      caption: 'ภาพ 7.2.1: เวลาซ่อมต่อเคส กะ A กับกะ B (15 เคสต่อกะ) และค่าสุดโต่ง 57.8 นาทีในกะ B',
+    },
+    s2: {
+      alt: 'Three assumption cards: 1 Independence, 2 Approximate normality (important when n is small), and 3 Equal variance (pooled t / ANOVA), with a callout on card 3 noting that Welch relaxes only assumption 3.',
+      caption: 'ภาพ 7.2.2: ข้อสมมติฐาน 3 ข้อของการทดสอบค่าเฉลี่ย และขอบเขตที่ Welch ผ่อนปรนให้',
+    },
+    s3: {
+      alt: 'Side-by-side horizontal boxplots of Shift A and Shift B on a 10 to 60 minute axis showing Shift B Q1 = 24.1, Q3 = 27.5, IQR = 3.4, upper fence at 32.6 with outlier 57.8 outside, and Shapiro-Wilk p chips.',
+      caption: 'ภาพ 7.2.3: Boxplot กะ A และกะ B พร้อมรั้วบน 32.6, จุด 57.8 นอกรั้ว และ Shapiro–Wilk p',
+    },
+    s4: {
+      alt: 'Decision flowchart: 1 Investigate cause first then 2 Record and report both with and without the outlier, three alternative paths (ln transform, Mann-Whitney for 2 groups, Kruskal-Wallis for 3+ groups), and a mini CI table comparing raw [-15.864, -5.096] vs trimmed [-11.476, -5.196].',
+      caption: 'ภาพ 7.2.4: ผังตัดสินใจเมื่อพบค่าสุดโต่งหรือข้อมูลเบ้ พร้อมเปรียบเทียบ 95% CI แบบดิบกับแบบตัด 57.8',
+    },
+    s5: {
+      alt: 'Preview of Simulator S18 showing toggle buttons for trimming 57.8 and ln transform, a sketch histogram, and a comparison badge for Welch vs Mann-Whitney.',
+      caption: 'ภาพ 7.2.5: ตัวจำลอง S18 สำหรับตรวจข้อสมมติฐานและเทียบ Welch กับ Mann-Whitney',
+    },
+  },
 };
 
 const cueAtMap: Record<string, string> = {
@@ -42,7 +67,17 @@ const cueAtMap: Record<string, string> = {
   'h7-1-s3': '0,0.25,0.5,0.75',
   'h7-1-s4': '0,0.5',
   'h7-1-s5': '0,0.5',
+  'h7-2-s1': '0,0.35,0.7',
+  'h7-2-s2': '0,0.2,0.4,0.6,0.8',
+  'h7-2-s3': '0,0.3,0.6,0.85',
+  'h7-2-s4': '0,0.3,0.6,0.85',
+  'h7-2-s5': '0,0.5',
 };
+
+const skewedBoxA = boxplotStats(SKEWED_DATA.a);
+const skewedBoxB = boxplotStats(SKEWED_DATA.b);
+const skewedX = (v: number) => 110 + ((v - 10) / 50) * 470;
+const skewedMaxB = Math.max(...SKEWED_DATA.b);
 
 const key = `${lessonId}-${screenKey}`;
 const spec = meta[lessonId]?.[screenKey];
@@ -281,6 +316,238 @@ const cueAt = cueAtMap[key] ?? '0';
 
             <path d="M 320 264 Q 380 245, 430 165 T 576 102" fill="none" stroke="#1d4ed8" stroke-width="3" />
             <text x="450" y="298" fill="#334155" font-size="14.5" font-weight="600" text-anchor="middle">ขนาดตัวอย่าง n → power</text>
+          </g>
+        </g>
+      )}
+
+      {/* ==================== h7-2-s1: dot plot กะ A กับกะ B ==================== */}
+      {key === 'h7-2-s1' && (
+        <g font-family="system-ui, -apple-system, sans-serif">
+          <rect x="16" y="14" width="608" height="332" fill="#ffffff" stroke="#e2e8f0" stroke-width="1.5" rx="10" />
+          <text x="32" y="44" fill="#1e3a8a" font-size="17" font-weight="800">เวลาซ่อมต่อเคส กะ A กับกะ B (15 เคสต่อกะ)</text>
+
+          {/* Axis 10-60 */}
+          <line x1="110" y1="226" x2="580" y2="226" stroke="#64748b" stroke-width="1.5" />
+          {[10, 20, 30, 40, 50, 60].map((tick) => (
+            <g>
+              <line x1={skewedX(tick)} y1="226" x2={skewedX(tick)} y2="233" stroke="#64748b" stroke-width="1.5" />
+              <text x={skewedX(tick)} y="252" fill="#334155" font-size="14.5" font-weight="600" text-anchor="middle">{tick}</text>
+            </g>
+          ))}
+          <text x="345" y="274" fill="#475569" font-size="14.5" font-weight="600" text-anchor="middle">นาที</text>
+
+          {/* Shift A dots */}
+          <text x="42" y="114" fill="#0369a1" font-size="16" font-weight="700">กะ A</text>
+          <line x1="110" y1="108" x2="580" y2="108" stroke="#e2e8f0" stroke-width="1.5" />
+          {SKEWED_DATA.a.map((v, idx) => (
+            <circle cx={skewedX(v)} cy={108 + ((idx % 3) - 1) * 8} r="5.5" fill="#0284c7" opacity="0.88" />
+          ))}
+
+          {/* Shift B dots */}
+          <text x="42" y="180" fill="#b45309" font-size="16" font-weight="700">กะ B</text>
+          <line x1="110" y1="174" x2="580" y2="174" stroke="#e2e8f0" stroke-width="1.5" />
+          {SKEWED_DATA.b.map((v, idx) => (
+            <circle cx={skewedX(v)} cy={174 + ((idx % 3) - 1) * 8} r="5.5" fill="#d97706" opacity="0.88" />
+          ))}
+
+          {/* Cue 1: Highlight 57.8 outlier */}
+          <g data-cue="1">
+            <circle cx={skewedX(skewedMaxB)} cy="174" r="14" fill="none" stroke="#dc2626" stroke-width="2.5" />
+            <rect x="478" y="122" width="118" height="32" fill="#fef2f2" stroke="#dc2626" stroke-width="1.5" rx="8" />
+            <text x="537" y="143" fill="#b91c1c" font-size="15" font-weight="800" text-anchor="middle">57.8 นาที</text>
+          </g>
+
+          {/* Cue 2: Warning question */}
+          <g data-cue="2">
+            <rect x="48" y="290" width="544" height="42" fill="#fff7ed" stroke="#f59e0b" stroke-width="1.8" rx="10" />
+            <text x="320" y="317" fill="#9a3412" font-size="15.5" font-weight="800" text-anchor="middle">
+              ค่านี้ดึงผลทดสอบหรือไม่? ต้องตรวจก่อนเชื่อ
+            </text>
+          </g>
+        </g>
+      )}
+
+      {/* ==================== h7-2-s2: การ์ดข้อสมมติฐาน 3 ข้อ ==================== */}
+      {key === 'h7-2-s2' && (
+        <g font-family="system-ui, -apple-system, sans-serif">
+          <rect x="16" y="14" width="608" height="332" fill="#ffffff" stroke="#e2e8f0" stroke-width="1.5" rx="10" />
+          <text x="32" y="44" fill="#1e3a8a" font-size="17" font-weight="800">ข้อสมมติฐาน 3 ข้อของการทดสอบค่าเฉลี่ย</text>
+
+          <g data-cue="1">
+            <rect x="36" y="68" width="176" height="176" fill="#eff6ff" stroke="#3b82f6" stroke-width="1.8" rx="12" />
+            <text x="124" y="114" fill="#1e3a8a" font-size="17" font-weight="800" text-anchor="middle">1 อิสระต่อกัน</text>
+            <text x="124" y="150" fill="#334155" font-size="14.5" text-anchor="middle">เคสไม่ขึ้นต่อกัน</text>
+            <text x="124" y="174" fill="#334155" font-size="14.5" text-anchor="middle">และไม่วัดซ้ำ</text>
+          </g>
+
+          <g data-cue="2">
+            <rect x="232" y="68" width="176" height="176" fill="#f0fdf4" stroke="#16a34a" stroke-width="1.8" rx="12" />
+            <text x="320" y="114" fill="#166534" font-size="17" font-weight="800" text-anchor="middle">2 ใกล้ปกติ</text>
+            <text x="320" y="150" fill="#334155" font-size="14.5" text-anchor="middle">สำคัญเมื่อ n น้อย</text>
+            <text x="320" y="174" fill="#334155" font-size="14.5" text-anchor="middle">ไม่มีค่าสุดโต่งแรง</text>
+          </g>
+
+          <g data-cue="3">
+            <rect x="428" y="68" width="176" height="176" fill="#fffbeb" stroke="#d97706" stroke-width="1.8" rx="12" />
+            <text x="516" y="108" fill="#92400e" font-size="17" font-weight="800" text-anchor="middle">3 ความแปรปรวน</text>
+            <text x="516" y="132" fill="#92400e" font-size="16" font-weight="800" text-anchor="middle">ไม่ต่างมาก</text>
+            <text x="516" y="168" fill="#334155" font-size="14.5" text-anchor="middle">(pooled t / ANOVA)</text>
+          </g>
+
+          <g data-cue="4">
+            <rect x="380" y="264" width="224" height="52" fill="#fef2f2" stroke="#dc2626" stroke-width="2" rx="10" />
+            <text x="492" y="296" fill="#b91c1c" font-size="15.5" font-weight="800" text-anchor="middle">Welch ผ่อนเฉพาะข้อ 3</text>
+          </g>
+        </g>
+      )}
+
+      {/* ==================== h7-2-s3: Boxplot + รั้วบน + Shapiro-Wilk ==================== */}
+      {key === 'h7-2-s3' && (
+        <g font-family="system-ui, -apple-system, sans-serif">
+          <rect x="16" y="14" width="608" height="332" fill="#ffffff" stroke="#e2e8f0" stroke-width="1.5" rx="10" />
+          <text x="32" y="42" fill="#1e3a8a" font-size="17" font-weight="800">Boxplot กะ A และกะ B (แกน 10–60 นาที)</text>
+
+          {/* Axis */}
+          <line x1="110" y1="224" x2="580" y2="224" stroke="#64748b" stroke-width="1.5" />
+          {[10, 20, 30, 40, 50, 60].map((tick) => (
+            <g>
+              <line x1={skewedX(tick)} y1="224" x2={skewedX(tick)} y2="231" stroke="#64748b" stroke-width="1.5" />
+              <text x={skewedX(tick)} y="249" fill="#334155" font-size="14.5" font-weight="600" text-anchor="middle">{tick}</text>
+            </g>
+          ))}
+
+          {/* Base Boxplots */}
+          {[
+            { label: 'กะ A', y: 92, box: skewedBoxA, stroke: '#0284c7', fill: '#e0f2fe' },
+            { label: 'กะ B', y: 170, box: skewedBoxB, stroke: '#d97706', fill: '#fef3c7' },
+          ].map((row) => (
+            <g>
+              <text x="42" y={row.y + 6} fill="#0f172a" font-size="16" font-weight="700">{row.label}</text>
+              <line x1={skewedX(row.box.whiskerLow)} y1={row.y} x2={skewedX(row.box.q1)} y2={row.y} stroke={row.stroke} stroke-width="2.5" />
+              <line x1={skewedX(row.box.q3)} y1={row.y} x2={skewedX(row.box.whiskerHigh)} y2={row.y} stroke={row.stroke} stroke-width="2.5" />
+              <line x1={skewedX(row.box.whiskerLow)} y1={row.y - 10} x2={skewedX(row.box.whiskerLow)} y2={row.y + 10} stroke={row.stroke} stroke-width="2.5" />
+              <line x1={skewedX(row.box.whiskerHigh)} y1={row.y - 10} x2={skewedX(row.box.whiskerHigh)} y2={row.y + 10} stroke={row.stroke} stroke-width="2.5" />
+              <rect
+                x={skewedX(row.box.q1)}
+                y={row.y - 16}
+                width={Math.max(4, skewedX(row.box.q3) - skewedX(row.box.q1))}
+                height="32"
+                fill={row.fill}
+                stroke={row.stroke}
+                stroke-width="2.5"
+                rx="4"
+              />
+              <line x1={skewedX(row.box.median)} y1={row.y - 16} x2={skewedX(row.box.median)} y2={row.y + 16} stroke={row.stroke} stroke-width="3.5" />
+            </g>
+          ))}
+
+          {/* Cue 1: Q1, Q3, IQR of B */}
+          <g data-cue="1">
+            <rect x="130" y="118" width="290" height="32" fill="#fffbeb" stroke="#d97706" stroke-width="1.5" rx="8" />
+            <text x="275" y="139" fill="#92400e" font-size="14.5" font-weight="700" text-anchor="middle">
+              Q1 = 24.1, Q3 = 27.5, IQR = 3.4
+            </text>
+          </g>
+
+          {/* Cue 2: Upper fence 32.6 + outlier 57.8 */}
+          <g data-cue="2">
+            <line x1={skewedX(skewedBoxB.upperFence)} y1="138" x2={skewedX(skewedBoxB.upperFence)} y2="210" stroke="#dc2626" stroke-width="2" stroke-dasharray="5 4" />
+            <text x={skewedX(skewedBoxB.upperFence) + 6} y="208" fill="#b91c1c" font-size="14.5" font-weight="800">
+              รั้วบน 32.6
+            </text>
+            <circle cx={skewedX(skewedMaxB)} cy="170" r="7" fill="#dc2626" stroke="#ffffff" stroke-width="1.5" />
+            <text x={skewedX(skewedMaxB) - 10} y="150" fill="#b91c1c" font-size="14.5" font-weight="800" text-anchor="end">
+              57.8
+            </text>
+          </g>
+
+          {/* Cue 3: Shapiro-Wilk chip */}
+          <g data-cue="3">
+            <rect x="36" y="268" width="568" height="58" fill="#f8fafc" stroke="#94a3b8" stroke-width="1.5" rx="10" />
+            <text x="320" y="292" fill="#0f172a" font-size="15" font-weight="800" text-anchor="middle">
+              Shapiro–Wilk p: A = 0.195 · B = 3.5e-6
+            </text>
+            <text x="320" y="314" fill="#475569" font-size="14.5" font-weight="600" text-anchor="middle">
+              ข้อมูลประกอบ ไม่ใช่ตัวตัดสิน
+            </text>
+          </g>
+        </g>
+      )}
+
+      {/* ==================== h7-2-s4: ผังตัดสินใจ + ตาราง CI ==================== */}
+      {key === 'h7-2-s4' && (
+        <g font-family="system-ui, -apple-system, sans-serif">
+          <rect x="16" y="14" width="608" height="332" fill="#ffffff" stroke="#e2e8f0" stroke-width="1.5" rx="10" />
+          <text x="32" y="42" fill="#1e3a8a" font-size="17" font-weight="800">แนวทางรับมือค่าสุดโต่งและข้อมูลเบ้</text>
+
+          <g data-cue="1">
+            <rect x="36" y="60" width="190" height="48" fill="#eff6ff" stroke="#2563eb" stroke-width="1.8" rx="10" />
+            <text x="131" y="89" fill="#1e3a8a" font-size="15" font-weight="800" text-anchor="middle">1 หาสาเหตุก่อน</text>
+
+            <line x1="226" y1="84" x2="258" y2="84" stroke="#1d4ed8" stroke-width="2" marker-end={`url(#arrow-blue-${key})`} />
+
+            <rect x="266" y="60" width="338" height="48" fill="#eff6ff" stroke="#2563eb" stroke-width="1.8" rx="10" />
+            <text x="435" y="89" fill="#1e3a8a" font-size="14.5" font-weight="800" text-anchor="middle">
+              2 บันทึกและรายงานทั้งแบบมีและไม่มีค่านั้น
+            </text>
+          </g>
+
+          <g data-cue="2">
+            <rect x="36" y="126" width="150" height="48" fill="#f0fdf4" stroke="#16a34a" stroke-width="1.5" rx="10" />
+            <text x="111" y="155" fill="#166534" font-size="15" font-weight="700" text-anchor="middle">แปลง ln</text>
+
+            <rect x="200" y="126" width="192" height="48" fill="#f0fdf4" stroke="#16a34a" stroke-width="1.5" rx="10" />
+            <text x="296" y="155" fill="#166534" font-size="15" font-weight="700" text-anchor="middle">Mann-Whitney (2 กลุ่ม)</text>
+
+            <rect x="406" y="126" width="198" height="48" fill="#f0fdf4" stroke="#16a34a" stroke-width="1.5" rx="10" />
+            <text x="505" y="155" fill="#166534" font-size="14.5" font-weight="700" text-anchor="middle">Kruskal-Wallis (ตั้งแต่ 3 กลุ่ม)</text>
+          </g>
+
+          <g data-cue="3">
+            <rect x="36" y="192" width="568" height="76" fill="#f8fafc" stroke="#94a3b8" stroke-width="1.5" rx="10" />
+            <text x="54" y="218" fill="#0f172a" font-size="15" font-weight="800">95% CI ของ A − B (นาที):</text>
+            <text x="54" y="248" fill="#334155" font-size="15" font-weight="700">ดิบ [−15.864, −5.096]</text>
+            <text x="320" y="248" fill="#0369a1" font-size="15" font-weight="700">ตัด 57.8 [−11.476, −5.196]</text>
+          </g>
+
+          <g data-cue="4">
+            <rect x="130" y="282" width="380" height="46" fill="#fffbeb" stroke="#d97706" stroke-width="1.8" rx="10" />
+            <text x="320" y="311" fill="#92400e" font-size="16" font-weight="800" text-anchor="middle">
+              ข้อสรุปเหมือนเดิม แต่ CI ต่าง
+            </text>
+          </g>
+        </g>
+      )}
+
+      {/* ==================== h7-2-s5: แนะนำตัวจำลอง S18 (ห้ามเฉลย p) ==================== */}
+      {key === 'h7-2-s5' && (
+        <g font-family="system-ui, -apple-system, sans-serif">
+          <rect x="16" y="14" width="608" height="332" fill="#ffffff" stroke="#e2e8f0" stroke-width="1.5" rx="10" />
+          <text x="32" y="42" fill="#1e3a8a" font-size="17" font-weight="800">เปิด S18 เพื่อลองตัดค่าสุดโต่งและแปลง ln</text>
+
+          <rect x="380" y="22" width="70" height="30" fill="#e0f2fe" stroke="#0284c7" stroke-width="1.5" rx="8" />
+          <text x="415" y="42" fill="#0369a1" font-size="15" font-weight="800" text-anchor="middle">S18</text>
+
+          {/* Toggle buttons sketch */}
+          <rect x="36" y="76" width="190" height="44" fill="#0284c7" rx="10" />
+          <text x="131" y="104" fill="#ffffff" font-size="15" font-weight="700" text-anchor="middle">ตัด 57.8</text>
+
+          <rect x="36" y="136" width="190" height="44" fill="#f8fafc" stroke="#94a3b8" stroke-width="1.5" rx="10" />
+          <text x="131" y="164" fill="#0f172a" font-size="15" font-weight="700" text-anchor="middle">แปลง ln</text>
+
+          {/* Histogram sketch */}
+          <rect x="256" y="76" width="344" height="170" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.5" rx="10" />
+          <line x1="286" y1="222" x2="574" y2="222" stroke="#64748b" stroke-width="1.5" />
+          {[36, 78, 120, 96, 52, 26, 18].map((h, i) => (
+            <rect x={296 + i * 38} y={222 - h} width="26" height={h} fill="#0284c7" opacity="0.8" rx="3" />
+          ))}
+
+          {/* Cue 1: Welch vs Mann-Whitney badge (no p-values) */}
+          <g data-cue="1">
+            <rect x="140" y="268" width="360" height="52" fill="#eff6ff" stroke="#2563eb" stroke-width="1.8" rx="10" />
+            <text x="320" y="300" fill="#1e3a8a" font-size="16" font-weight="800" text-anchor="middle">
+              Welch vs Mann-Whitney
+            </text>
           </g>
         </g>
       )}
