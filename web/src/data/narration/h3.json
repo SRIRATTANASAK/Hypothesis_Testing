@@ -19,7 +19,7 @@
    "title": "หน้า 2",
    "displayScriptTh": "สรุปประเด็นทบทวน H0 และ H1 คืออะไร Type I error (α) กับ Type II error (β) p-value บอกอะไร และไม่ได้บอกขนาดของผล นัยสำคัญทางสถิติไม่เท่ากับนัยสำคัญทางธุรกิจ, power คือโอกาสจับผลต่างได้จริงเมื่อมีอยู่ ทิศทางของ Ha กำหนดวิธีนับ p-value: ทางเดียว (ซ้ายหรือขวา) หรือสองทาง ต้องเลือกก่อนเก็บข้อมูล ไม่ใช่หลังเห็นผล",
    "ttsCleanTh": "สรุปประเด็นทบทวน เอชศูนย์ และ เอชหนึ่ง คืออะไร ไทป์ วัน เออร์เรอร์ ( แอลฟา ) กับ ไทป์ ทู เออร์เรอร์ ( บีตา ) พีแวลู บอกอะไร และไม่ได้บอกขนาดของผล นัยสำคัญทางสถิติไม่เท่ากับนัยสำคัญทางธุรกิจ, พาวเวอร์ คือโอกาสจับผลต่างได้จริงเมื่อมีอยู่ ทิศทางของ เอชเอ กำหนดวิธีนับ พีแวลู: ทางเดียว (ซ้ายหรือขวา) หรือสองทาง ต้องเลือกก่อนเก็บข้อมูล ไม่ใช่หลังเห็นผล",
-   "seconds": 26,
+   "seconds": 31,
    "audioId": "AUD-H3-02",
    "audioFile": "/audio/h3/AUD-H3-02.mp3",
    "enReference": "Review summary: what H0 and H1 are, Type I error (alpha) versus Type II error (beta), what p-value tells you without showing effect size, statistical significance is not business significance, power is the chance to detect a real difference, and Ha direction sets one-tailed or two-tailed testing before collecting data."
@@ -39,7 +39,7 @@
    "title": "หน้า 4",
    "displayScriptTh": "ลิงก์ตรงไปยังบทเรียนในหลักสูตร SPC_Training (เปิดหลักสูตรอื่น) H0 / H1 (SPC M3L3-S01) ↗ Alpha Type I error (SPC M3L3-S02) ↗ Beta & Power (SPC M3L3-S03) ↗ p-value (SPC M3L3-S04) ↗ Statistical vs Practical significance (SPC M3L3-S05) ↗",
    "ttsCleanTh": "ลิงก์ตรงไปยังบทเรียนในหลักสูตร เอส พี ซี เทรนนิง (เปิดหลักสูตรอื่น) เอชศูนย์ หรือ เอชหนึ่ง (เอส พี ซี เอ็มสามแอลสามเอสศูนย์หนึ่ง) แอลฟา ไทป์ วัน เออร์เรอร์ (เอส พี ซี เอ็มสามแอลสามเอสศูนย์สอง) บีตา และ พาวเวอร์ (เอส พี ซี เอ็มสามแอลสามเอสศูนย์สาม) พีแวลู (เอส พี ซี เอ็มสามแอลสามเอสศูนย์สี่) สแตทิสติคอล เทียบกับ แพรคติคอล ซิกนิฟิแคนซ์ (เอส พี ซี เอ็มสามแอลสามเอสศูนย์ห้า)",
-   "seconds": 19,
+   "seconds": 35,
    "audioId": "AUD-H3-04",
    "audioFile": "/audio/h3/AUD-H3-04.mp3",
    "enReference": "Direct links to lessons in SPC_Training: H0 and H1 (SPC M3L3-S01), Alpha Type I error (SPC M3L3-S02), Beta and Power (SPC M3L3-S03), p-value (SPC M3L3-S04), and Statistical vs Practical significance (SPC M3L3-S05)."

@@ -19,7 +19,7 @@
    "title": "หน้า 2",
    "displayScriptTh": "สรุปประเด็นทบทวน variation แบ่งเป็น common cause และ special cause การปรับเครื่องตามความผันผวนแบบ common cause ทีละค่า (tampering) ทำให้ผลแย่ลง ส่วนการแก้ที่ต้นเหตุเชิงระบบเป็นสิ่งที่ควรทำ COPQ คือต้นทุนที่เกิดจากความผันผวน แยกสองชนิดนี้ได้ก่อนจึงจะเลือกเครื่องมือทางสถิติถูก",
    "ttsCleanTh": "สรุปประเด็นทบทวน เวริเอชัน แบ่งเป็น คอมมอนคอส และ สเปเชียลคอส การปรับเครื่องตามความผันผวนแบบ คอมมอนคอส ทีละค่า (แทมเปอริง) ทำให้ผลแย่ลง ส่วนการแก้ที่ต้นเหตุเชิงระบบเป็นสิ่งที่ควรทำ ซีโอพีคิว คือต้นทุนที่เกิดจากความผันผวน แยกสองชนิดนี้ได้ก่อนจึงจะเลือกเครื่องมือทางสถิติถูก",
-   "seconds": 23,
+   "seconds": 26,
    "audioId": "AUD-H1-02",
    "audioFile": "/audio/h1/AUD-H1-02.mp3",
    "enReference": "Review summary: variation splits into common cause and special cause. Adjusting the machine point-by-point for common-cause variation (tampering) makes results worse, while fixing systemic root causes is what should be done. COPQ is the cost of variation. Separate these two causes first so you pick the right statistical tool."
@@ -39,7 +39,7 @@
    "title": "หน้า 4",
    "displayScriptTh": "ลิงก์ตรงไปยังบทเรียนในหลักสูตร SPC_Training (เปิดหลักสูตรอื่น) Common vs Special cause (SPC M2L1-S02) ↗ Cost of Poor Quality COPQ (SPC M1L1-S03) ↗",
    "ttsCleanTh": "ลิงก์ตรงไปยังบทเรียนในหลักสูตร เอส พี ซี เทรนนิง (เปิดหลักสูตรอื่น) คอมมอน เทียบกับ สเปเชียลคอส (เอส พี ซี เอ็มสองแอลหนึ่งเอสศูนย์สอง) คอสต์ ออฟ พัวร์ ควอลิตี ซีโอพีคิว (เอส พี ซี เอ็มหนึ่งแอลหนึ่งเอสศูนย์สาม)",
-   "seconds": 12,
+   "seconds": 19,
    "audioId": "AUD-H1-04",
    "audioFile": "/audio/h1/AUD-H1-04.mp3",
    "enReference": "Direct links to lessons in SPC_Training (opens another course): Common vs Special cause (SPC M2L1-S02), and Cost of Poor Quality COPQ (SPC M1L1-S03)."
