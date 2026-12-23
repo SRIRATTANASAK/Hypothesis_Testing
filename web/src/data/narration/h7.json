@@ -9,7 +9,7 @@
       "title": "เริ่มบทเรียน",
       "displayScriptTh": "ยินดีต้อนรับเข้าสู่บทที่ 7.1 ขนาดตัวอย่างและ power ลองนึกภาพหน้างานจริง ทีมปรับเครื่องจักรเทียบ 2 กลุ่ม กลุ่มละ 6 ชิ้น ได้ p มากกว่า 0.05 แล้วสรุปว่าไม่ต่าง แต่ถ้าต่างจริง 1 เท่าของ SD โอกาสเจอมีเพียงประมาณ 35 เปอร์เซ็นต์ (power = 0.347) เท่านั้น",
       "ttsCleanTh": "ยินดีต้อนรับเข้าสู่บทที่ เจ็ด จุด หนึ่ง ขนาดตัวอย่างและ พาวเวอร์ ลองนึกภาพหน้างานจริง ทีมปรับเครื่องจักรเทียบ สอง กลุ่ม กลุ่มละ หก ชิ้น ได้ พี มากกว่า ศูนย์ จุด ศูนย์ ห้า แล้วสรุปว่าไม่ต่าง แต่ถ้าต่างจริง หนึ่ง เท่าของ เอสดี โอกาสเจอมีเพียงประมาณ สามสิบห้า เปอร์เซ็นต์ พาวเวอร์ เท่ากับ ศูนย์ จุด สาม สี่ เจ็ด เท่านั้น",
-      "seconds": 26,
+      "seconds": 24,
       "audioId": "AUD-H7-01-01",
       "audioFile": "/audio/h7/AUD-H7-01-01.mp3",
       "enReference": "Welcome to Lesson 7.1 on sample size and power. Picture a shop-floor trial comparing two machine settings with 6 parts per group. The test gives p > 0.05 and the team concludes there is no difference, yet if the true difference is 1 SD, the chance of detecting it is only about 35 percent (power = 0.347)."
@@ -19,7 +19,7 @@
       "title": "α β และ power ภาษาโรงงาน",
       "displayScriptTh": "ตารางตัดสินใจ 2 คูณ 2 แยกความจริงเป็นไม่ต่างกับต่างจริง และผลทดสอบเป็นไม่พบกับพบ ถ้าไม่ต่างแต่ฟ้องว่าพบคือ α = 0.05 ถ้าต่างจริงแต่ไม่พบคือ β ส่วน power เท่ากับ 1 ลบ β คือโอกาสเจอเมื่อต่างจริง ซึ่งนิยมตั้งเป้าไว้ที่ 80% หรือ 90% จากนั้นไปต่อที่หน้า “ปัจจัยที่กำหนดขนาดตัวอย่าง” กัน",
       "ttsCleanTh": "ตารางตัดสินใจ สอง คูณ สอง แยกความจริงเป็นไม่ต่างกับต่างจริง และผลทดสอบเป็นไม่พบกับพบ ถ้าไม่ต่างแต่ฟ้องว่าพบคือ แอลฟา เท่ากับ ศูนย์ จุด ศูนย์ ห้า ถ้าต่างจริงแต่ไม่พบคือ เบต้า ส่วน พาวเวอร์ เท่ากับ หนึ่ง ลบ เบต้า คือโอกาสเจอเมื่อต่างจริง ซึ่งนิยมตั้งเป้าไว้ที่ แปดสิบ เปอร์เซ็นต์ หรือ เก้าสิบ เปอร์เซ็นต์ จากนั้นไปต่อที่หน้า “ปัจจัยที่กำหนดขนาดตัวอย่าง” กัน",
-      "seconds": 30,
+      "seconds": 26,
       "audioId": "AUD-H7-01-02",
       "audioFile": "/audio/h7/AUD-H7-01-02.mp3",
       "enReference": "A 2-by-2 decision table crosses reality (no difference vs. true difference) with test results (not detected vs. detected). A false alarm is α = 0.05, a miss is β, and power = 1 minus β is the chance of detecting a true difference, commonly targeted at 80% or 90%. Next, let us go to Factors Determining Sample Size."
@@ -29,7 +29,7 @@
       "title": "ปัจจัยที่กำหนดขนาดตัวอย่าง",
       "displayScriptTh": "ขนาดตัวอย่าง n ขึ้นกับ 4 ปัจจัย ผลต่าง δ เพิ่มทำให้ n ลด SD เพิ่มทำให้ n เพิ่ม power ที่ต้องการเพิ่มทำให้ n เพิ่ม และ α ลดลงทำให้ n เพิ่ม หัวใจคืออัตราส่วน d = δ หาร SD เช่น ลด α จาก 0.05 เป็น 0.01 ที่ d = 1.0 และ power 80% ต้องเพิ่ม n จาก 17 เป็น 26 ต่อกลุ่ม จากนั้นไปต่อที่หน้า “ตัวเลขที่ควรจำ” กัน",
       "ttsCleanTh": "ขนาดตัวอย่าง เอ็น ขึ้นกับ สี่ ปัจจัย ผลต่าง เดลต้า เพิ่มทำให้ เอ็น ลด เอสดี เพิ่มทำให้ เอ็น เพิ่ม พาวเวอร์ ที่ต้องการเพิ่มทำให้ เอ็น เพิ่ม และ แอลฟา ลดลงทำให้ เอ็น เพิ่ม หัวใจคืออัตราส่วน ดี เท่ากับ เดลต้า หาร เอสดี เช่น ลด แอลฟา จาก ศูนย์ จุด ศูนย์ ห้า เป็น ศูนย์ จุด ศูนย์ หนึ่ง ที่ ดี เท่ากับ หนึ่ง จุด ศูนย์ และ พาวเวอร์ แปดสิบ เปอร์เซ็นต์ ต้องเพิ่ม เอ็น จาก สิบเจ็ด เป็น ยี่สิบหก ต่อกลุ่ม จากนั้นไปต่อที่หน้า “ตัวเลขที่ควรจำ” กัน",
-      "seconds": 36,
+      "seconds": 31,
       "audioId": "AUD-H7-01-03",
       "audioFile": "/audio/h7/AUD-H7-01-03.mp3",
       "enReference": "Sample size n depends on four factors: larger δ lowers n, larger SD raises n, higher target power raises n, and smaller α raises n. The key ratio is d = δ divided by SD; for example, tightening α from 0.05 to 0.01 at d = 1.0 and 80% power raises n from 17 to 26 per group. Next, let us go to Numbers to Remember."
@@ -39,7 +39,7 @@
       "title": "ตัวเลขที่ควรจำ",
       "displayScriptTh": "เมื่อ SD = 0.20 มิลลิเมตร อยากเห็นผลต่าง 0.10 มิลลิเมตร (d = 0.5) ใช้ 64 ชิ้นต่อกลุ่มที่ power 80% ถ้าอยากเห็น 0.20 มิลลิเมตร (d = 1.0) ใช้ 17 ชิ้น และครึ่งความกว้าง CI 95% จะแคบลงจาก ±0.2573 ที่ n = 6 เหลือ ±0.0700 ที่ n = 64 จำไว้ว่าตารางเป็นค่าประมาณ SD ต้องมาจากข้อมูลเดิมหรือนำร่อง และห้ามคำนวณ post-hoc power ย้อนหลังเพื่ออธิบายค่า p จากนั้นไปต่อที่หน้า “ตัวจำลอง แบบฝึกหัด และสรุปบทที่ 7.1” กัน",
       "ttsCleanTh": "เมื่อ เอสดี เท่ากับ ศูนย์ จุด สอง ศูนย์ มิลลิเมตร อยากเห็นผลต่าง ศูนย์ จุด หนึ่ง ศูนย์ มิลลิเมตร ดี เท่ากับ ศูนย์ จุด ห้า ใช้ หกสิบสี่ ชิ้นต่อกลุ่มที่ พาวเวอร์ แปดสิบ เปอร์เซ็นต์ ถ้าอยากเห็น ศูนย์ จุด สอง ศูนย์ มิลลิเมตร ดี เท่ากับ หนึ่ง จุด ศูนย์ ใช้ สิบเจ็ด ชิ้น และครึ่งความกว้าง ซีไอ เก้าสิบห้า เปอร์เซ็นต์ จะแคบลงจาก บวกลบ ศูนย์ จุด สอง ห้า เจ็ด สาม ที่ เอ็น เท่ากับ หก เหลือ บวกลบ ศูนย์ จุด ศูนย์ เจ็ด ศูนย์ ศูนย์ ที่ เอ็น เท่ากับ หกสิบสี่ จำไว้ว่าตารางเป็นค่าประมาณ เอสดี ต้องมาจากข้อมูลเดิมหรือนำร่อง และห้ามคำนวณ โพสต์ฮอก พาวเวอร์ ย้อนหลังเพื่ออธิบายค่า พี จากนั้นไปต่อที่หน้า “ตัวจำลอง แบบฝึกหัด และสรุปบทที่ เจ็ด จุด หนึ่ง” กัน",
-      "seconds": 53,
+      "seconds": 46,
       "audioId": "AUD-H7-01-04",
       "audioFile": "/audio/h7/AUD-H7-01-04.mp3",
       "enReference": "With SD = 0.20 mm, detecting a 0.10 mm difference (d = 0.5) requires 64 per group at 80% power, while 0.20 mm (d = 1.0) takes 17, and the 95% CI half-width narrows from ±0.2573 at n = 6 to ±0.0700 at n = 64. Remember that table numbers are approximations, SD must come from historical or pilot data, and never compute post-hoc power to explain p. Next, let us go to Simulator, Exercise, and Lesson 7.1 Summary."
@@ -79,7 +79,7 @@
       "title": "อ่านภาพก่อนทดสอบ",
       "displayScriptTh": "ก่อนกดรันทดสอบ ควรมองภาพ histogram, boxplot และ normal Q-Q plot ก่อนเสมอ ใน boxplot ของกะ B ค่า Q1 = 24.1, Q3 = 27.5, IQR = 3.4 รั้วบนจึงอยู่ที่ 32.6 ค่า 57.8 จึงอยู่นอกรั้ว ส่วนค่า p ของ Shapiro-Wilk ใช้เป็นข้อมูลประกอบ ไม่ใช่ตัวตัดสินเด็ดขาด จากนั้นไปต่อที่หน้า “ค่าสุดโต่งและทางเลือก” กัน",
       "ttsCleanTh": "ก่อนกดรันทดสอบ ควรมองภาพ ฮิสโทแกรม บ็อกซ์พล็อต และ นอร์มอล คิวคิว พล็อต ก่อนเสมอ ในบ็อกซ์พล็อตของกะ บี ค่า คิวหนึ่ง เท่ากับ ยี่สิบสี่ จุด หนึ่ง คิวสาม เท่ากับ ยี่สิบเจ็ด จุด ห้า ไอคิวอาร์ เท่ากับ สาม จุด สี่ รั้วบนจึงอยู่ที่ สามสิบสอง จุด หก ค่า ห้าสิบเจ็ด จุด แปด จึงอยู่นอกรั้ว ส่วนค่า พี ของ ชาปิโร วิลก์ ใช้เป็นข้อมูลประกอบ ไม่ใช่ตัวตัดสินเด็ดขาด จากนั้นไปต่อที่หน้า “ค่าสุดโต่งและทางเลือก” กัน",
-      "seconds": 33,
+      "seconds": 31,
       "audioId": "AUD-H7-02-03",
       "audioFile": "/audio/h7/AUD-H7-02-03.mp3",
       "enReference": "Before running a test, always inspect the histogram, boxplot, and normal Q-Q plot. In Shift B's boxplot, Q1 = 24.1, Q3 = 27.5, and IQR = 3.4, putting the upper fence at 32.6 so 57.8 sits outside. Treat Shapiro-Wilk p-values as supporting context rather than a sole verdict. Next, let us go to Outliers and Alternatives."
@@ -89,7 +89,7 @@
       "title": "ค่าสุดโต่งและทางเลือก",
       "displayScriptTh": "เมื่อเจอค่าสุดโต่ง ต้องหาสาเหตุก่อน ห้ามลบเงียบ ถ้ามีเหตุผลจริงให้รายงานผลทั้งแบบมีและไม่มีค่านั้น ในข้อมูลนี้ Welch แบบดิบให้ p = 0.000511 เมื่อตัด 57.8 ออก p เป็น 2.7e-5 ส่วน Mann-Whitney ให้ U = 19 และ p = 0.000114 ข้อสรุปจึงตรงกันทุกวิธี แต่ถ้ามีตั้งแต่ 3 กลุ่มขึ้นไป ให้ใช้ Kruskal-Wallis แทน จากนั้นไปต่อที่หน้า “ตัวจำลอง แบบฝึกหัด และสรุปบทที่ 7.2” กัน",
       "ttsCleanTh": "เมื่อเจอค่าสุดโต่ง ต้องหาสาเหตุก่อน ห้ามลบเงียบ ถ้ามีเหตุผลจริงให้รายงานผลทั้งแบบมีและไม่มีค่านั้น ในข้อมูลนี้ เวลช์ แบบดิบให้ พี เท่ากับ ศูนย์ จุด ศูนย์ ศูนย์ ศูนย์ ห้า หนึ่ง หนึ่ง เมื่อตัดค่า ห้าสิบเจ็ด จุด แปด ออก พี เป็น สอง จุด เจ็ด คูณ สิบยกกำลังลบห้า ส่วน แมนน์วิทนีย์ ให้ ยู เท่ากับ สิบเก้า และ พี เท่ากับ ศูนย์ จุด ศูนย์ ศูนย์ ศูนย์ หนึ่ง หนึ่ง สี่ ข้อสรุปจึงตรงกันทุกวิธี แต่ถ้ามีตั้งแต่ สาม กลุ่มขึ้นไป ให้ใช้ ครัสคัล วอลลิส แทน จากนั้นไปต่อที่หน้า “ตัวจำลอง แบบฝึกหัด และสรุปบทที่ เจ็ด จุด สอง” กัน",
-      "seconds": 42,
+      "seconds": 39,
       "audioId": "AUD-H7-02-04",
       "audioFile": "/audio/h7/AUD-H7-02-04.mp3",
       "enReference": "When you spot an outlier, investigate its cause first and never delete it silently. If a real cause exists, report results both with and without it. Here raw Welch gives p = 0.000511, trimmed Welch gives p = 2.7e-5, and Mann-Whitney gives U = 19, p = 0.000114, so all methods agree; for 3 or more groups, use Kruskal-Wallis instead. Next, let us go to Simulator, Exercise, and Lesson 7.2 Summary."
@@ -109,7 +109,7 @@
       "title": "เริ่มบทเรียน",
       "displayScriptTh": "ยินดีต้อนรับเข้าสู่บทที่ 7.3 เปรียบเทียบรายคู่หลัง ANOVA ด้วย Tukey จากบท 6.1 ข้อมูล 3 เครื่อง เครื่องละ 6 ชิ้น ให้ค่า F = 36.48 และ p น้อยกว่า 0.001 ซึ่งบอกเพียงว่าอย่างน้อย 1 เครื่องต่าง แต่ยังไม่รู้ว่าคู่ไหนต่าง บทนี้จะพาไปอ่านผลรายคู่และช่วงความเชื่อมั่นให้ชัด",
       "ttsCleanTh": "ยินดีต้อนรับเข้าสู่บทที่ เจ็ด จุด สาม เปรียบเทียบรายคู่หลัง อโนวา ด้วย ทูกีย์ จากบท หก จุด หนึ่ง ข้อมูล สาม เครื่อง เครื่องละ หก ชิ้น ให้ค่า เอฟ เท่ากับ สามสิบหก จุด สี่แปด และ พี น้อยกว่า ศูนย์ จุด ศูนย์ ศูนย์ หนึ่ง ซึ่งบอกเพียงว่าอย่างน้อย หนึ่ง เครื่องต่าง แต่ยังไม่รู้ว่าคู่ไหนต่าง บทนี้จะพาไปอ่านผลรายคู่และช่วงความเชื่อมั่นให้ชัด",
-      "seconds": 28,
+      "seconds": 24,
       "audioId": "AUD-H7-03-01",
       "audioFile": "/audio/h7/AUD-H7-03-01.mp3",
       "enReference": "Welcome to Lesson 7.3 on post-ANOVA pairwise comparisons with Tukey. In Lesson 6.1, three machines with 6 parts each gave F = 36.48 and p < 0.001, telling us at least one machine differs without naming which pair. This lesson shows how to read pairwise differences and confidence intervals clearly."
@@ -119,7 +119,7 @@
       "title": "ทำไมไม่ทดสอบ t ทีละคู่",
       "displayScriptTh": "เมื่อเทียบ 3 เครื่องจะมีทั้งหมด 3 คู่ ถ้าเราใช้ t-test ทีละคู่ที่ α = 0.05 ความเสี่ยงฟ้องผิดรวมจะพุ่งสูงสุดราว 14.3% จากสูตร 1 ลบ 0.95 ยกกำลัง 3 แต่ Tukey HSD ช่วยคุมความเสี่ยงรวมของทั้ง 3 คู่ไว้ที่ 5% ตามเดิม จากนั้นไปต่อที่หน้า “หลักการ Tukey แบบใช้เป็น” กัน",
       "ttsCleanTh": "เมื่อเทียบ สาม เครื่องจะมีทั้งหมด สาม คู่ ถ้าเราใช้ ทีเทสต์ ทีละคู่ที่ แอลฟา เท่ากับ ศูนย์ จุด ศูนย์ ห้า ความเสี่ยงฟ้องผิดรวมจะพุ่งสูงสุดราว สิบสี่ จุด สาม เปอร์เซ็นต์ จากสูตร หนึ่ง ลบ ศูนย์ จุด เก้าห้า ยกกำลัง สาม แต่ ทูกีย์ เอชเอสดี ช่วยคุมความเสี่ยงรวมของทั้ง สาม คู่ไว้ที่ ห้า เปอร์เซ็นต์ ตามเดิม จากนั้นไปต่อที่หน้า “หลักการ ทูกีย์ แบบใช้เป็น” กัน",
-      "seconds": 29,
+      "seconds": 26,
       "audioId": "AUD-H7-03-02",
       "audioFile": "/audio/h7/AUD-H7-03-02.mp3",
       "enReference": "Comparing 3 machines means 3 pairs. Running separate t-tests at α = 0.05 inflates the overall false-positive risk to about 14.3% via 1 minus 0.95 cubed. Tukey HSD controls the family-wise error rate across all 3 pairs at 5%. Next, let us go to Tukey Principles in Practice."
@@ -129,7 +129,7 @@
       "title": "หลักการ Tukey แบบใช้เป็น",
       "displayScriptTh": "Tukey ใช้ค่า MSW = 0.011058 จากแถว Within ของตาราง ANOVA ร่วมกับตัวคูณ q = 3.6734 จากซอฟต์แวร์ ได้ผลต่างน้อยสุดที่ถือว่าต่าง หรือ HSD = 0.1577 มิลลิเมตร คู่ใดต่างเกินค่านี้ถือว่าต่างที่ระดับ 5% แต่ถ้าความแปรปรวนต่างกันมากให้ใช้ Games-Howell แทน จากนั้นไปต่อที่หน้า “อ่านผลรายคู่” กัน",
       "ttsCleanTh": "ทูกีย์ ใช้ค่า เอ็มเอสดับเบิลยู เท่ากับ ศูนย์ จุด ศูนย์ หนึ่ง หนึ่ง ศูนย์ ห้า แปด จากแถว วิทอิน ของตาราง อโนวา ร่วมกับตัวคูณ คิว เท่ากับ สาม จุด หก เจ็ด สาม สี่ จากซอฟต์แวร์ ได้ผลต่างน้อยสุดที่ถือว่าต่าง หรือ เอชเอสดี เท่ากับ ศูนย์ จุด หนึ่ง ห้า เจ็ด เจ็ด มิลลิเมตร คู่ใดต่างเกินค่านี้ถือว่าต่างที่ระดับ ห้า เปอร์เซ็นต์ แต่ถ้าความแปรปรวนต่างกันมากให้ใช้ เกมส์ โฮเวลล์ แทน จากนั้นไปต่อที่หน้า “อ่านผลรายคู่” กัน",
-      "seconds": 34,
+      "seconds": 30,
       "audioId": "AUD-H7-03-03",
       "audioFile": "/audio/h7/AUD-H7-03-03.mp3",
       "enReference": "Tukey combines MSW = 0.011058 from the ANOVA Within row with the software critical value q = 3.6734 to get HSD = 0.1577 mm. Any pair differing by more than this is significant at 5%; if variances differ greatly, use Games-Howell instead. Next, let us go to Reading Pairwise Results."
@@ -139,7 +139,7 @@
       "title": "อ่านผลรายคู่",
       "displayScriptTh": "ดูช่วงความเชื่อมั่น 95% ของแต่ละคู่ ถ้าไม่คร่อม 0 แปลว่าต่างกัน ข้อมูล 3 เครื่องนี้ได้ A ลบ B = -0.5167, A ลบ C = -0.2200 และ B ลบ C = +0.2967 ซึ่งทุกคู่ไม่คร่อม 0 จึงต่างกันทั้งหมด ใช้ Tukey เมื่อ ANOVA มีนัยสำคัญและข้อมูลใกล้ปกติ จากนั้นไปต่อที่หน้า “ตัวจำลอง แบบฝึกหัด และสรุปบทที่ 7.3” กัน",
       "ttsCleanTh": "ดูช่วงความเชื่อมั่น เก้าสิบห้า เปอร์เซ็นต์ ของแต่ละคู่ ถ้าไม่คร่อม ศูนย์ แปลว่าต่างกัน ข้อมูล สาม เครื่องนี้ได้ เอ ลบ บี เท่ากับ ลบ ศูนย์ จุด ห้า หนึ่ง หก เจ็ด เอ ลบ ซี เท่ากับ ลบ ศูนย์ จุด สอง สอง ศูนย์ ศูนย์ และ บี ลบ ซี เท่ากับ บวก ศูนย์ จุด สอง เก้า หก เจ็ด ซึ่งทุกคู่ไม่คร่อม ศูนย์ จึงต่างกันทั้งหมด ใช้ ทูกีย์ เมื่อ อโนวา มีนัยสำคัญและข้อมูลใกล้ปกติ จากนั้นไปต่อที่หน้า “ตัวจำลอง แบบฝึกหัด และสรุปบทที่ เจ็ด จุด สาม” กัน",
-      "seconds": 36,
+      "seconds": 32,
       "audioId": "AUD-H7-03-04",
       "audioFile": "/audio/h7/AUD-H7-03-04.mp3",
       "enReference": "Check each 95% confidence interval: if it excludes 0, the pair differs. Here A minus B is -0.5167, A minus C is -0.2200, and B minus C is +0.2967, so all three pairs differ significantly. Use Tukey after a significant ANOVA when data are approximately normal. Next, let us go to Simulator, Exercise, and Lesson 7.3 Summary."
@@ -149,7 +149,7 @@
       "title": "ตัวจำลอง แบบฝึกหัด และสรุปบทที่ 7.3",
       "displayScriptTh": "มาลองเล่นตัวจำลอง S13 โหมดรายคู่ กัน ลองเลื่อนค่าเฉลี่ยของเครื่อง A, B และ C แล้วสังเกต CI รายคู่ของ Tukey และค่า HSD จากนั้นทำแบบฝึกหัดทั้งสองข้อและควิซ 6 ข้อ สรุปสั้นคืออย่าใช้ t-test ทีละคู่หลัง ANOVA ให้ใช้ Tukey เพื่อคุมความเสี่ยงรวมและดูว่า CI คร่อม 0 หรือไม่",
       "ttsCleanTh": "มาลองเล่นตัวจำลอง เอสสิบสาม โหมดรายคู่ กัน ลองเลื่อนค่าเฉลี่ยของเครื่อง เอ บี และ ซี แล้วสังเกต ซีไอ รายคู่ของ ทูกีย์ และค่า เอชเอสดี จากนั้นทำแบบฝึกหัดทั้งสองข้อและควิซ หก ข้อ สรุปสั้นคืออย่าใช้ ทีเทสต์ ทีละคู่หลัง อโนวา ให้ใช้ ทูกีย์ เพื่อคุมความเสี่ยงรวมและดูว่า ซีไอ คร่อม ศูนย์ หรือไม่",
-      "seconds": 24,
+      "seconds": 22,
       "audioId": "AUD-H7-03-05",
       "audioFile": "/audio/h7/AUD-H7-03-05.mp3",
       "enReference": "Let us try simulator S13 in pairwise mode: shift the means of machines A, B, and C and watch Tukey pairwise CIs and HSD update. Then complete both exercises and the 6 quiz questions, and remember: avoid separate t-tests after ANOVA, use Tukey to control overall error, and check whether each CI excludes 0."
