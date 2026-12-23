@@ -86,21 +86,21 @@ const meta: Record<string, Record<string, VisualMeta>> = {
 };
 
 const cueAtMap: Record<string, string> = {
-  'h7-1-s1': '0,0.4,0.7',
-  'h7-1-s2': '0,0.25,0.5,0.75',
-  'h7-1-s3': '0,0.25,0.5,0.75',
-  'h7-1-s4': '0,0.5',
-  'h7-1-s5': '0,0.5',
-  'h7-2-s1': '0,0.35,0.7',
-  'h7-2-s2': '0,0.2,0.4,0.6,0.8',
-  'h7-2-s3': '0,0.3,0.6,0.85',
-  'h7-2-s4': '0,0.3,0.6,0.85',
-  'h7-2-s5': '0,0.5',
-  'h7-3-s1': '0,0.35,0.7',
-  'h7-3-s2': '0,0.25,0.5,0.75',
-  'h7-3-s3': '0,0.25,0.5,0.75',
-  'h7-3-s4': '0,0.25,0.5,0.75',
-  'h7-3-s5': '0,0.5',
+  'h7-1-s1': '0.53,0.61',
+  'h7-1-s2': '0.27,0.44,0.54',
+  'h7-1-s3': '0.1,0.26,0.35',
+  'h7-1-s4': '0.37',
+  'h7-1-s5': '0.28',
+  'h7-2-s1': '0.5,0.9',
+  'h7-2-s2': '0.15,0.25,0.4,0.52',
+  'h7-2-s3': '0.28,0.52,0.71',
+  'h7-2-s4': '0,0.23,0.54,0.69',
+  'h7-2-s5': '0.49',
+  'h7-3-s1': '0.47,0.78',
+  'h7-3-s2': '0.1,0.29,0.62',
+  'h7-3-s3': '0.02,0.26,0.42',
+  'h7-3-s4': '0.23,0.34,0.48,0.6',
+  'h7-3-s5': '0.4',
 };
 
 const skewedBoxA = boxplotStats(SKEWED_DATA.a);
@@ -210,8 +210,8 @@ const cueAt = cueAtMap[key] ?? '0';
           <rect x="210" y="212" width="190" height="106" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.8" rx="8" />
           <rect x="410" y="212" width="190" height="106" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.8" rx="8" />
 
-          {/* Cue 1: Correct & Power (1 - beta) */}
-          <g data-cue="1">
+          {/* Cue 3: Correct & Power (1 - beta) */}
+          <g data-cue="3">
             <rect x="210" y="96" width="190" height="106" fill="#ecfdf5" stroke="#10b981" stroke-width="2" rx="8" />
             <text x="305" y="155" fill="#065f46" font-size="18" font-weight="800" text-anchor="middle">ถูกต้อง</text>
 
@@ -220,15 +220,15 @@ const cueAt = cueAtMap[key] ?? '0';
             <text x="505" y="282" fill="#047857" font-size="16" font-weight="700" text-anchor="middle">(1 − β)</text>
           </g>
 
-          {/* Cue 2: False alarm alpha */}
-          <g data-cue="2">
+          {/* Cue 1: False alarm alpha */}
+          <g data-cue="1">
             <rect x="410" y="96" width="190" height="106" fill="#fef2f2" stroke="#ef4444" stroke-width="2" rx="8" />
             <text x="505" y="144" fill="#991b1b" font-size="17" font-weight="800" text-anchor="middle">ฟ้องผิด</text>
             <text x="505" y="168" fill="#b91c1c" font-size="16" font-weight="700" text-anchor="middle">α = 0.05</text>
           </g>
 
-          {/* Cue 3: Miss beta */}
-          <g data-cue="3">
+          {/* Cue 2: Miss beta */}
+          <g data-cue="2">
             <rect x="210" y="212" width="190" height="106" fill="#fff7ed" stroke="#f97316" stroke-width="2" rx="8" />
             <text x="305" y="258" fill="#9a3412" font-size="17" font-weight="800" text-anchor="middle">พลาดไม่เจอ</text>
             <text x="305" y="282" fill="#c2410c" font-size="17" font-weight="800" text-anchor="middle">β</text>
@@ -535,7 +535,7 @@ const cueAt = cueAtMap[key] ?? '0';
             </text>
           </g>
 
-          <g data-cue="2">
+          <g data-cue="3">
             <rect x="36" y="126" width="150" height="48" fill="#f0fdf4" stroke="#16a34a" stroke-width="1.5" rx="10" />
             <text x="111" y="155" fill="#166534" font-size="15" font-weight="700" text-anchor="middle">แปลง ln</text>
 
@@ -546,7 +546,7 @@ const cueAt = cueAtMap[key] ?? '0';
             <text x="505" y="155" fill="#166534" font-size="14.5" font-weight="700" text-anchor="middle">Kruskal-Wallis (ตั้งแต่ 3 กลุ่ม)</text>
           </g>
 
-          <g data-cue="3">
+          <g data-cue="2">
             <rect x="36" y="192" width="568" height="76" fill="#f8fafc" stroke="#94a3b8" stroke-width="1.5" rx="10" />
             <text x="54" y="218" fill="#0f172a" font-size="15" font-weight="800">95% CI ของ A − B (นาที):</text>
             <text x="54" y="248" fill="#334155" font-size="15" font-weight="700">ดิบ [−15.864, −5.096]</text>
