@@ -19,7 +19,7 @@
    "title": "ทำไมไม่ทดสอบ ทีเทสต์ ซ้ำ ๆ",
    "displayScriptTh": "ถ้ามี 3 เครื่อง แล้วอยากรู้ว่าต่างกันไหม หลายคนจะทดสอบ t-test ทีละคู่ 3 คู่ แต่ละครั้งยอมให้ฟ้องผิดได้ 5% พอทดสอบ 3 ครั้ง ความเสี่ยงฟ้องผิดรวมจะไม่ใช่ 5% อีกต่อไป แต่สูงขึ้นได้ถึงประมาณ 14% ANOVA จึงตอบคำถามเดียวคือ อย่างน้อย 1 กลุ่มต่างจากกลุ่มอื่นหรือไม่ โดยคุมความเสี่ยงไว้ที่ 5% ครั้งเดียว จากนั้นไปต่อที่หน้า “แนวคิด: แตกความผันผวนเป็นสองกอง” กัน",
    "ttsCleanTh": "ถ้ามีสามเครื่อง แล้วอยากรู้ว่าต่างกันไหม หลายคนจะทดสอบทีเทสต์ทีละคู่ สามคู่ แต่ละครั้งยอมให้ฟ้องผิดได้ห้าเปอร์เซ็นต์ พอทดสอบสามครั้ง ความเสี่ยงฟ้องผิดรวมจะไม่ใช่ห้าเปอร์เซ็นต์อีกต่อไป แต่สูงขึ้นได้ถึงประมาณสิบสี่เปอร์เซ็นต์ อะโนวาจึงตอบคำถามเดียวคือ อย่างน้อยหนึ่งกลุ่มต่างจากกลุ่มอื่นหรือไม่ โดยคุมความเสี่ยงไว้ที่ห้าเปอร์เซ็นต์ครั้งเดียว จากนั้นไปต่อที่หน้า “แนวคิด: แตกความผันผวนเป็นสองกอง” กัน",
-   "seconds": 33,
+   "seconds": 30,
    "audioId": "AUD-H6-01-02",
    "audioFile": "/audio/h6/AUD-H6-01-02.mp3",
    "enReference": "With three machines, many people test every pair separately: three t-tests. Each test allows a five percent false alarm, but three tests do not keep that risk at five percent; it climbs to about fourteen percent. ANOVA answers one question, whether at least one group differs, while holding the risk at five percent once. Next, let us go to Concept: Splitting Variation into Two Piles."
@@ -89,7 +89,7 @@
    "title": "ผลจริงเมื่อใช้ซีอาร์ดี",
    "displayScriptTh": "เมื่อวิเคราะห์ 8 รันนี้แบบ CRD กลุ่ม A เฉลี่ย 49.025 มิลลิเมตร กลุ่ม B เฉลี่ย 49.875 มิลลิเมตร ต่างกัน 0.85 มิลลิเมตร แต่ SSW บวมเป็น 10.255 หารด้วย df 6 ได้ MSW 1.709 ค่า F จึงเหลือเพียง 0.85 และ p-value เท่ากับ 0.393 สรุปว่า CRD ไม่พบความต่าง ทั้งที่ของจริงต่างกัน จากนั้นไปต่อที่หน้า “สรุปบทที่ 6.2 และแบบฝึกหัด” กัน",
    "ttsCleanTh": "เมื่อวิเคราะห์แปดรันนี้แบบซีอาร์ดี กลุ่มเอ เฉลี่ย สี่สิบเก้า จุด ศูนย์ สอง ห้า มิลลิเมตร กลุ่มบี เฉลี่ย สี่สิบเก้า จุด แปด เจ็ด ห้า มิลลิเมตร ต่างกัน ศูนย์ จุด แปด ห้า มิลลิเมตร แต่เอสเอสดับบลิวบวมเป็น สิบ จุด สอง ห้า ห้า หารด้วยดีเอฟ หก ได้เอ็มเอสดับบลิว หนึ่ง จุด เจ็ด ศูนย์ เก้า ค่าเอฟจึงเหลือเพียง ศูนย์ จุด แปด ห้า และพีแวลูเท่ากับ ศูนย์ จุด สาม เก้า สาม สรุปว่าซีอาร์ดีไม่พบความต่าง ทั้งที่ของจริงต่างกัน จากนั้นไปต่อที่หน้า “สรุปบทที่ หก จุด สอง และแบบฝึกหัด” กัน",
-   "seconds": 39,
+   "seconds": 34,
    "audioId": "AUD-H6-02-04",
    "audioFile": "/audio/h6/AUD-H6-02-04.mp3",
    "enReference": "Analyzed as a CRD, group A averages 49.025 mm and group B 49.875 mm, a difference of 0.85 mm. But SSW balloons to 10.255, divided by df 6 giving MSW of 1.709. F falls to only 0.85 with p equal to 0.393, concluding that CRD finds no difference even though a real one exists. Next, let us go to Lesson 6.2 Summary and Exercise."
@@ -99,7 +99,7 @@
    "title": "สรุปบทที่ 6.2 และแบบฝึกหัด",
    "displayScriptTh": "ปิดบทที่ 6.2 ด้วยสรุปสั้น ๆ ก่อนลงมือทำแบบฝึกหัด บทนี้สอน 2 เรื่อง 1 การออกแบบผิดไม่ได้ทำให้คำตอบผิดนิดหน่อย แต่ทำให้มองไม่เห็นของจริง 2 ถ้าเรารู้ว่ามีตัวกวนอยู่ การไม่จัดการมันคือการทิ้งข้อมูลที่ดีไปเปล่า ๆ ลงมือกับตัวจำลอง S14 ตัวเปิดเผยกะที่ซ่อนอยู่ ลองสลับเปิดปิดดูว่า p-value เปลี่ยนจากเท่าไรเป็นเท่าไร แล้วจดตัวเลขที่เห็นไว้ใช้ต่อในบทถัดไป",
    "ttsCleanTh": "ปิดบทที่ หก จุด สอง ด้วยสรุปสั้น ๆ ก่อนลงมือทำแบบฝึกหัด บทนี้สอนสองเรื่อง หนึ่ง การออกแบบผิดไม่ได้ทำให้คำตอบผิดนิดหน่อย แต่ทำให้มองไม่เห็นของจริง สอง ถ้าเรารู้ว่ามีตัวกวนอยู่ การไม่จัดการมันคือการทิ้งข้อมูลที่ดีไปเปล่า ๆ ลงมือกับตัวจำลองเอสสิบสี่ ตัวเปิดเผยกะที่ซ่อนอยู่ ลองสลับเปิดปิดดูว่าพีแวลูเปลี่ยนจากเท่าไรเป็นเท่าไร แล้วจดตัวเลขที่เห็นไว้ใช้ต่อในบทถัดไป",
-   "seconds": 30,
+   "seconds": 28,
    "audioId": "AUD-H6-02-05",
    "audioFile": "/audio/h6/AUD-H6-02-05.mp3",
    "enReference": "Two lessons here. First, a wrong design does not make the answer slightly wrong; it hides the truth. Second, when you know a nuisance factor exists, ignoring it throws good data away. Open simulator S14, the hidden-noise reveal, toggle the shift and note how the p-value moves, then keep those numbers for the next lesson."
@@ -129,7 +129,7 @@
    "title": "ผลจริงเมื่อใช้บล็อก",
    "displayScriptTh": "ข้อมูลชุดเดิม 8 รัน เมื่อวิเคราะห์เป็น RCBD ความต่างของทรีตเมนต์ยังเท่าเดิม SS_treatment เท่ากับ 1.445 แต่คราวนี้แยกความต่างของบล็อกออกไป 10.125 เหลือ SSE เพียง 0.130 MSE เหลือ 0.026 df เท่ากับ (1, 1, 5) ค่า F จึงกระโดดเป็น 55.58 และ p-value เท่ากับ 0.0007 สรุปว่าพบความต่างจริง จากนั้นไปต่อที่หน้า “ข้อจำกัดของบล็อก” กัน",
    "ttsCleanTh": "ข้อมูลชุดเดิมแปดรัน เมื่อวิเคราะห์เป็นอาร์ซีบีดี ความต่างของทรีตเมนต์ยังเท่าเดิม เอสเอสทรีตเมนต์เท่ากับ หนึ่ง จุด สี่ สี่ ห้า แต่คราวนี้แยกความต่างของบล็อกออกไป สิบ จุด หนึ่ง สอง ห้า เหลือเอสเอสอีเพียง ศูนย์ จุด หนึ่ง สาม ศูนย์ เอ็มเอสอีเหลือ ศูนย์ จุด ศูนย์ สอง หก ดีเอฟเท่ากับ (หนึ่ง, หนึ่ง, ห้า) ค่าเอฟจึงกระโดดเป็น ห้าสิบห้า จุด ห้า แปด และพีแวลูเท่ากับ ศูนย์ จุด ศูนย์ ศูนย์ ศูนย์ เจ็ด สรุปว่าพบความต่างจริง จากนั้นไปต่อที่หน้า “ข้อจำกัดของบล็อก” กัน",
-   "seconds": 28,
+   "seconds": 36,
    "audioId": "AUD-H6-03-03",
    "audioFile": "/audio/h6/AUD-H6-03-03.mp3",
    "enReference": "The same eight runs, analysed as an RCBD, keep the treatment sum of squares at 1.445, but the block term now takes 10.125, leaving SSE at only 0.13. MSE drops to 0.026, so F jumps to 55.58 with p equal to 0.0007. Now the difference is found. Next, let us go to Limitations of Blocking."
@@ -139,7 +139,7 @@
    "title": "ข้อจำกัดของบล็อก",
    "displayScriptTh": "RCBD ไม่ใช่ยาวิเศษ มี 4 ข้อควรระวัง 1 ต้องรู้จักบล็อกก่อนเก็บข้อมูล ไม่ใช่รู้ทีหลัง 2 ทุกบล็อกต้องมีทุกทรีตเมนต์ ถ้าขาดจะวิเคราะห์แบบสมบูรณ์ไม่ได้ 3 สมมติฐานสำคัญคือไม่มีอินเทอร์แอกชันระหว่างทรีตเมนต์กับบล็อก ถ้ามีจริงผลจะหลอก 4 ถ้าจำนวนบล็อกมาก จะเสีย df ของความคลาดเคลื่อนค่อนข้างเยอะ จากนั้นไปต่อที่หน้า “สรุปบทที่ 6.3 และแบบฝึกหัด” กัน",
    "ttsCleanTh": "อาร์ซีบีดีไม่ใช่ยาวิเศษ มีสี่ข้อควรระวัง หนึ่ง ต้องรู้จักบล็อกก่อนเก็บข้อมูล ไม่ใช่รู้ทีหลัง สอง ทุกบล็อกต้องมีทุกทรีตเมนต์ ถ้าขาดจะวิเคราะห์แบบสมบูรณ์ไม่ได้ สาม สมมติฐานสำคัญคือไม่มีอินเทอร์แอกชันระหว่างทรีตเมนต์กับบล็อก ถ้ามีจริงผลจะหลอก สี่ ถ้าจำนวนบล็อกมาก จะเสียดีเอฟของความคลาดเคลื่อนค่อนข้างเยอะ จากนั้นไปต่อที่หน้า “สรุปบทที่ หก จุด สาม และแบบฝึกหัด” กัน",
-   "seconds": 30,
+   "seconds": 28,
    "audioId": "AUD-H6-03-04",
    "audioFile": "/audio/h6/AUD-H6-03-04.mp3",
    "enReference": "RCBD is not magic. Four cautions. First, you must know the block before collecting, not after. Second, every block must contain every treatment or the analysis breaks. Third, the key assumption is no treatment by block interaction; if it is real the result misleads. Fourth, many blocks cost you a lot of error degrees of freedom. Next, let us go to Lesson 6.3 Summary and Exercise."
@@ -159,7 +159,7 @@
    "title": "6.4 — เลือกวิธีไหนดี (decision guide)",
    "displayScriptTh": "3 บทที่ผ่านมาเราเรียนเครื่องมือ 3 ชิ้น t-test สำหรับ 2 กลุ่ม ANOVA สำหรับ 3 กลุ่มขึ้นไป และบล็อกสำหรับกำจัด noise ที่รู้ตัว บทสุดท้ายนี้คือตารางตัดสินใจ ว่าเจอโจทย์จริงในโรงงานแล้วควรหยิบเครื่องมือไหนมาใช้ และอะไรคือกับดักที่ทำให้คนเลือกผิดบ่อยที่สุด ตั้ง 3 คำถามก่อนเลือกวิธีทดสอบเสมอ เลือกใช้ Welch t, Paired t, One-Way ANOVA หรือ RCBD ได้ตรงโจทย์ หลีกเลี่ยง 4 กับดักที่พบบ่อยในโรงงาน จากนั้นไปต่อที่หน้า “ถามสามคำถามก่อนเลือกวิธี” กัน",
    "ttsCleanTh": "สามบทที่ผ่านมาเราเรียนเครื่องมือสามชิ้น ทีเทสต์สำหรับสองกลุ่ม อะโนวาสำหรับสามกลุ่มขึ้นไป และบล็อกสำหรับกำจัดนอยซ์ที่รู้ตัว บทสุดท้ายนี้คือตารางตัดสินใจ ว่าเจอโจทย์จริงในโรงงานแล้วควรหยิบเครื่องมือไหนมาใช้ และอะไรคือกับดักที่ทำให้คนเลือกผิดบ่อยที่สุด ตั้ง สาม คำถามก่อนเลือกวิธีทดสอบเสมอ เลือกใช้ เวลช์ ที, แพร์ ที, วันเวย์ อะโนวา หรือ อาร์ซีบีดี ได้ตรงโจทย์ หลีกเลี่ยง สี่ กับดักที่พบบ่อยในโรงงาน จากนั้นไปต่อที่หน้า “ถามสามคำถามก่อนเลือกวิธี” กัน",
-   "seconds": 37,
+   "seconds": 41,
    "audioId": "AUD-H6-04-01",
    "audioFile": "/audio/h6/AUD-H6-04-01.mp3",
    "enReference": "The last three lessons gave you three tools: the t-test for two groups, ANOVA for three or more, and blocking to remove known noise. This final lesson is the decision table: which tool to pick for a real shop-floor question, and the traps that make people choose wrong. Always ask 3 questions before choosing a test method. Choose the right fit among Welch t, Paired t, One-Way ANOVA, or RCBD. Avoid 4 common shop-floor traps. Next, let us go to Ask Three Questions Before Choosing a Method."
@@ -179,7 +179,7 @@
    "title": "ตารางเลือกวิธี",
    "displayScriptTh": "2 กลุ่มและไม่จับคู่ ใช้ Welch t-test เป็นค่าเริ่มต้น เพราะไม่ต้องสมมติความแปรปรวนเท่ากัน 2 กลุ่มและจับคู่ ใช้ Paired t-test 3 กลุ่มขึ้นไปและไม่จับคู่ ใช้ One-Way ANOVA ถ้ามีบล็อกให้ใช้ RCBD ถ้า 2 ปัจจัยพร้อมกัน ให้ไปใช้ดีไซน์แฟกทอเรียลซึ่งอยู่ในหลักสูตร DOE ทุกกรณีควรดูช่วงความเชื่อมั่นประกอบ ไม่ใช่ดู p-value อย่างเดียว 2 กลุ่มอิสระ ไม่มีบล็อก → Welch 2-Sample t-test 2 กลุ่มจับคู่ชิ้นเดิม → Paired t-test 3 กลุ่มขึ้นไป ไม่มีบล็อก → One-Way ANOVA (CRD) มีตัวกวนที่จัดบล็อกได้ → RCBD 2 ปัจจัยหลักพร้อมกัน → Factorial Design (หลักสูตร DOE) จากนั้นไปต่อที่หน้า “กับดักที่พบบ่อย” กัน",
    "ttsCleanTh": "สองกลุ่มและไม่จับคู่ ใช้ เวลช์ ทีเทสต์ เป็นค่าเริ่มต้น เพราะไม่ต้องสมมติความแปรปรวนเท่ากัน สองกลุ่มและจับคู่ ใช้ แพร์ ทีเทสต์ สามกลุ่มขึ้นไปและไม่จับคู่ ใช้ วันเวย์ อะโนวา ถ้ามีบล็อกให้ใช้ อาร์ซีบีดี ถ้าสองปัจจัยพร้อมกัน ให้ไปใช้ดีไซน์แฟกทอเรียลซึ่งอยู่ในหลักสูตร ดีโออี ทุกกรณีควรดูช่วงความเชื่อมั่นประกอบ ไม่ใช่ดูพีแวลูอย่างเดียว สอง กลุ่มอิสระ ไม่มีบล็อก ไปยัง เวลช์ สอง แซมเปิล ทีเทสต์ สอง กลุ่มจับคู่ชิ้นเดิม ไปยัง แพร์ ทีเทสต์ สาม กลุ่มขึ้นไป ไม่มีบล็อก ไปยัง วันเวย์ อะโนวา (ซีอาร์ดี) มีตัวกวนที่จัดบล็อกได้ ไปยัง อาร์ซีบีดี สอง ปัจจัยหลักพร้อมกัน ไปยัง แฟกทอเรียล ดีไซน์ (หลักสูตร ดีโออี) จากนั้นไปต่อที่หน้า “กับดักที่พบบ่อย” กัน",
-   "seconds": 49,
+   "seconds": 55,
    "audioId": "AUD-H6-04-03",
    "audioFile": "/audio/h6/AUD-H6-04-03.mp3",
    "enReference": "Two groups unpaired: use Welch t-test as the default because it does not assume equal variances. Two groups paired: use the paired t-test. Three or more groups unpaired: use one-way ANOVA, or RCBD when a block exists. Two factors at once: use a factorial design, which belongs to the DOE course. In every case, inspect the confidence interval as well, not only the p-value. 2 independent groups, no block -> Welch 2-Sample t-test. 2 paired groups on the same part -> Paired t-test. 3 or more groups, no block -> One-Way ANOVA (CRD). Known nuisance factor that can be blocked -> RCBD. 2 main factors simultaneously -> Factorial Design (DOE course). Next, let us go to Common Traps."
@@ -199,7 +199,7 @@
    "title": "สรุปหลักสูตรและก้าวต่อไป",
    "displayScriptTh": "สรุปสั้น ๆ หลักสูตรและก้าวต่อไป จบหลักสูตร Hypothesis Testing แล้ว คุณมีเครื่องมือครบสำหรับคำถามที่พบบ่อยในโรงงาน ทั้งการเทียบ 2 กลุ่ม การเทียบหลายกลุ่ม และการจัดการ noise ด้วยบล็อก ขั้นต่อไปคือลงมือกับข้อมูลของตัวเอง เลือกปัญหา 1 ข้อในไลน์ เก็บข้อมูลให้พอ แล้วเลือกวิธีตาม 3 คำถามที่เรียนวันนี้ ปิดท้ายด้วยตัวจำลอง S16 ตัวเลือกวิธี ซึ่งจะถามคุณ 3 ข้อแล้วแนะนำวิธีพร้อมเหตุผล",
    "ttsCleanTh": "ก่อนปิดหลักสูตร สรุปภาพรวมและก้าวต่อไปกันอีกครั้ง จบหลักสูตร ไฮโพเทซิส เทสติง แล้ว คุณมีเครื่องมือครบสำหรับคำถามที่พบบ่อยในโรงงาน ทั้งการเทียบสองกลุ่ม การเทียบหลายกลุ่ม และการจัดการนอยซ์ด้วยบล็อก ขั้นต่อไปคือลงมือกับข้อมูลของตัวเอง เลือกปัญหาหนึ่งข้อในไลน์ เก็บข้อมูลให้พอ แล้วเลือกวิธีตามสามคำถามที่เรียนวันนี้ ปิดท้ายด้วยตัวจำลองเอสสิบหก ตัวเลือกวิธี ซึ่งจะถามคุณสามข้อแล้วแนะนำวิธีพร้อมเหตุผล",
-   "seconds": 32,
+   "seconds": 29,
    "audioId": "AUD-H6-04-05",
    "audioFile": "/audio/h6/AUD-H6-04-05.mp3",
    "enReference": "That completes the Hypothesis Testing course. You now have the tools for the common shop-floor questions: comparing two groups, comparing several, and handling noise with blocks. Next, take a real problem from your line, collect enough data, and choose the method with the three questions from today. Finish with simulator S16, the method selector."

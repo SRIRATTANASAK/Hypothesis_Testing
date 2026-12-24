@@ -19,7 +19,7 @@
    "title": "5.1 — ทำไมต้องจับคู่",
    "displayScriptTh": "ชิ้นงานแต่ละชิ้นในสายการผลิตมีขนาดเริ่มต้นไม่เท่ากันอยู่แล้ว ถ้าเราอบชุบแล้ววัดซ้ำบนชิ้นเดิม การวิเคราะห์ผลต่างรายคู่จะช่วยตัดความผันผวนระหว่างชิ้นออกไปได้อย่างไร? จากนั้นไปต่อที่หน้า “วัตถุประสงค์การเรียนรู้” กัน",
    "ttsCleanTh": "ชิ้นงานแต่ละชิ้นในสายการผลิตมีขนาดเริ่มต้นไม่เท่ากันอยู่แล้ว ถ้าเราอบชุบแล้ววัดซ้ำบนชิ้นเดิม การวิเคราะห์ผลต่างรายคู่จะช่วยตัดความผันผวนระหว่างชิ้นออกไปได้อย่างไร? จากนั้นไปต่อที่หน้า “วัตถุประสงค์การเรียนรู้” กัน",
-   "seconds": 18,
+   "seconds": 15,
    "audioId": "AUD-H5-02",
    "audioFile": "/audio/h5/AUD-H5-02.mp3",
    "enReference": "Each part on the production line already has a different starting size. If we heat-treat and re-measure the exact same part, how does analyzing the paired differences remove part-to-part variation? Next, let us go to Learning Objectives."

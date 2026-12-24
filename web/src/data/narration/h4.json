@@ -19,7 +19,7 @@
    "title": "4.1 — แนวคิด ข้อสมมติ และ CI",
    "displayScriptTh": "เครื่องจักร A กับเครื่องจักร B ผลิตชิ้นงานความยาวต่างกันจริง หรือเป็นแค่ความผันผวนตามธรรมชาติของการสุ่มตัวอย่าง? จากนั้นไปต่อที่หน้า “วัตถุประสงค์การเรียนรู้” กัน",
    "ttsCleanTh": "เครื่องจักร เอ กับเครื่องจักร บี ผลิตชิ้นงานความยาวต่างกันจริง หรือเป็นแค่ความผันผวนตามธรรมชาติของการสุ่มตัวอย่าง? จากนั้นไปต่อที่หน้า “วัตถุประสงค์การเรียนรู้” กัน",
-   "seconds": 14,
+   "seconds": 11,
    "audioId": "AUD-H4-02",
    "audioFile": "/audio/h4/AUD-H4-02.mp3",
    "enReference": "Do Machine A and Machine B really produce different part lengths, or is it just natural variation from random sampling? Next, let us go to Learning Objectives."
@@ -99,7 +99,7 @@
    "title": "4.2 — Virtual Production Line (A vs B)",
    "displayScriptTh": "Virtual Production Line เมื่อได้ค่า t ติดลบชัดเจนและค่า p น้อยมากแล้ว เราควรสั่งปรับเครื่องจักรทันทีเลยหรือไม่? จากนั้นไปต่อที่หน้า “วัตถุประสงค์การเรียนรู้” กัน",
    "ttsCleanTh": "เวอร์ชวล โปรดักชัน ไลน์ เมื่อได้ค่า ที ติดลบชัดเจนและค่า พี น้อยมากแล้ว เราควรสั่งปรับเครื่องจักรทันทีเลยหรือไม่? จากนั้นไปต่อที่หน้า “วัตถุประสงค์การเรียนรู้” กัน",
-   "seconds": 14,
+   "seconds": 11,
    "audioId": "AUD-H4-10",
    "audioFile": "/audio/h4/AUD-H4-10.mp3",
    "enReference": "Virtual Production Line. Once we get a clearly negative t value and a very small p-value, should we order a machine adjustment right away? Next, let us go to Learning Objectives."
