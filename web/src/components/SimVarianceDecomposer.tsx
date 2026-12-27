@@ -129,7 +129,7 @@ export default function SimVarianceDecomposer() {
               <td className="px-3 py-2">—</td>
               <td className="px-3 py-2">—</td>
               <td className="px-3 py-2 font-sans text-xs">
-                {res.p < 0.05 ? 'ปฏิเสธ H0 (ต่างกันจริง)' : 'ไม่พอปฏิเสธ H0'}
+                {res.p < 0.05 ? 'ปฏิเสธ H0 (มีหลักฐานว่าต่างกัน)' : 'ไม่พอปฏิเสธ H0'}
               </td>
             </tr>
           </tbody>
